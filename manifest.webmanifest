@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "UTS Coaching App",
+  "short_name": "UTS Coaching",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5fafc",
+  "theme_color": "#f4fafc",
+  "icons": [
+    {
+      "src": "./uts-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
