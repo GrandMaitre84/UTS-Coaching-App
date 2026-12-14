@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V129</title>
+  <title>UTS Coaching App — V130</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2735,6 +2735,28 @@ html.uts-premium .prof50-hero .prof50-avatar{box-shadow:0 0 0 1px #c9a65e,0 0 0 
 /* V127 — Edition individuelle des repas du jour. */
 .nut125-edit.nut127-finish{border-color:#b6e3da;background:linear-gradient(110deg,#e1f7f3,#eafaf5);color:#167c75;}
 #nutritionScreen:not(.nut46-editor) .nut31-toolbar{margin:9px 0 6px;}
+/* V130 — Academy visual hierarchy */
+#academyScreen .academy-weekcard{position:relative;isolation:isolate;overflow:hidden;border-color:#b1e9e3;background:linear-gradient(105deg,#8cdeee 0%,#c6f5ed 48%,#b5f0cb 100%);box-shadow:0 6px 16px #26b4b528}
+#academyScreen .academy-weekcard:before,#academyScreen .academy-weekcard:after{content:'';position:absolute;z-index:-1;pointer-events:none;width:53%;height:72%;bottom:-43%;border-radius:50%;background:#48c8d33b;transform:rotate(12deg);left:-12%}
+#academyScreen .academy-weekcard:after{left:auto;right:-10%;bottom:-27%;background:#36cb8030;transform:rotate(-19deg)}
+#academyScreen .academy-weekcard small{color:#24576b}
+#academyScreen .academy-learning-head strong{display:flex;align-items:center;gap:8px;min-width:0}
+#academyScreen .aca130-learn-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#109a9d;background:linear-gradient(135deg,#d5f7f8,#b5eeef)}
+#academyScreen .aca130-learn-icon svg,#academyScreen .cat-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#academyScreen .academy-category{--accent:#21b8c2;--ink:#119aa2;--soft:#d4f6f5;--wash:#e4f8fa;--wave:#b9eeee;position:relative;overflow:hidden;padding:0;background:linear-gradient(110deg,#fff 20%,var(--wash));border:1px solid var(--soft);border-left:4px solid var(--accent);box-shadow:0 6px 15px #17445c12}
+#academyScreen .academy-category[data-theme="nutrition"]{--accent:#69c979;--ink:#319e52;--soft:#d7f4dc;--wash:#ecfaeb;--wave:#c5efcf}
+#academyScreen .academy-category[data-theme="mental"]{--accent:#a28be3;--ink:#8062bd;--soft:#e7e0fb;--wash:#f0edfd;--wave:#dcd3fa}
+#academyScreen .academy-category-head{position:relative;isolation:isolate;overflow:hidden;min-height:83px;padding:12px 9px 12px 10px;gap:8px}
+#academyScreen .academy-category-head:before{content:'';position:absolute;z-index:-1;right:-15%;bottom:-60%;width:65%;height:140%;border-radius:50%;transform:rotate(-24deg);background:var(--wave);opacity:.47;pointer-events:none}
+#academyScreen .academy-category-head .cat-icon{background:linear-gradient(135deg,#ffffffb0,var(--soft));color:var(--ink);width:40px;height:40px}
+#academyScreen .academy-category-head .cat-text{position:relative;flex:1;min-width:0}
+#academyScreen .academy-category-head strong{font-size:15px;line-height:1.2}
+#academyScreen .academy-category-head small{font-size:11px;line-height:1.35;color:#527589}
+#academyScreen .academy-category-head .cat-chevron{flex:none;width:25px;height:25px;background:#ffffffa8;color:#3d7287;transition:transform .15s}
+#academyScreen .aca130-art{width:66px;height:57px;flex:none;position:relative;display:grid;place-items:center;pointer-events:none}
+#academyScreen .aca130-art svg{width:100%;height:100%;overflow:visible}
+#academyScreen .academy-list{background:#ffffffc9;border-top:1px solid var(--soft);padding:8px 9px 10px}
+@media(max-width:350px){#academyScreen .aca130-art{width:46px;height:43px}#academyScreen .academy-category-head{gap:6px}#academyScreen .academy-category-head strong{font-size:14px}#academyScreen .aca130-learn-icon{width:27px;height:27px}}
 </style>
 </head>
 <body>
@@ -2941,7 +2963,7 @@ html.uts-premium .prof50-hero .prof50-avatar{box-shadow:0 0 0 1px #c9a65e,0 0 0 
 
 <main class="screen academy-screen" id="academyScreen" aria-label="Académie" hidden>
   <section class="academy-learning" id="academyLearningCard" aria-label="Progression de l’apprentissage">
-    <div class="academy-learning-head"><strong>Niveau d’apprentissage</strong><span id="academyLearningPercent" aria-live="polite">0 %</span></div>
+    <div class="academy-learning-head"><strong><span class="aca130-learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span>Niveau d’apprentissage</strong><span id="academyLearningPercent" aria-live="polite">0 %</span></div>
     <div class="academy-learning-track" id="academyLearningProgress" role="progressbar" aria-label="Niveau d’apprentissage" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-valuetext="0 vidéo terminée sur 13"><span id="academyLearningFill"></span></div>
     <div class="academy-learning-foot"><span id="academyLearningCount">0 / 13 vidéos terminées</span><span id="academyLearningGoal">Objectif : 100 %</span></div>
   </section>
@@ -4101,6 +4123,12 @@ function academyOpenVideo(mod,lesson){
  $('academyMarkViewed').textContent='J’ai terminé la vidéo';
  showScreen('academyPlayerScreen');
 }
+const aca130Icons={training:'<path d="M13 2 4 13h7l-1 9 10-12h-7l1-8Z"/>',nutrition:'<path d="M20 4C7 3 3 9 5 15s12 6 15-11Z"/><path d="M4 21 15 10"/>',mental:'<path d="M12 20C5 20 2 15 3 8c5 0 8 4 9 12Zm0 0c7 0 10-5 9-12-5 0-8 4-9 12Zm0 0C7 12 8 6 12 3c4 3 5 9 0 17Z"/>'};
+const aca130Art={
+ training:'<defs><linearGradient id="aca130T" x2=".25" y2="1"><stop stop-color="#a8f5ec"/><stop offset="1" stop-color="#23b6bd"/></linearGradient></defs><ellipse cx="44" cy="61" rx="32" ry="5" fill="#39aab2" opacity=".14"/><g transform="rotate(-23 44 32)" fill="url(#aca130T)" stroke="#37bcc5" stroke-width=".7"><rect x="15" y="26" width="58" height="13" rx="6"/><rect x="9" y="14" width="19" height="37" rx="9"/><rect x="60" y="14" width="19" height="37" rx="9"/><ellipse cx="11" cy="32" rx="5" ry="16" fill="#8ae7e2"/><ellipse cx="62" cy="32" rx="5" ry="16" fill="#a8f4ed"/></g>',
+ nutrition:'<defs><linearGradient id="aca130N" x2="0" y2="1"><stop stop-color="#f6fffc"/><stop offset="1" stop-color="#80d5b5"/></linearGradient></defs><ellipse cx="44" cy="61" rx="29" ry="5" fill="#48ad68" opacity=".13"/><g fill="#79ce79" stroke="#5ab96b" stroke-width=".6"><path d="M42 39C22 40 9 25 13 13c15 0 29 7 29 26Z"/><path d="M43 41C25 25 31 8 42 5c11 10 13 25 1 36Z" fill="#a0de88"/><path d="M44 41C47 16 59 8 72 12c0 15-10 26-28 29Z" fill="#8cd881"/><path d="M42 42C52 28 67 24 78 28c-5 13-19 17-36 14Z"/></g><path d="M10 34Q44 46 78 34c-2 18-14 27-34 27S12 52 10 34Z" fill="url(#aca130N)" stroke="#a1dfc6" stroke-width=".7"/><path d="M10 34Q44 45 78 34" stroke="#effdf7" stroke-width="2" fill="none"/>',
+ mental:'<defs><linearGradient id="aca130M" x2=".3" y2="1"><stop stop-color="#e1dcfa"/><stop offset="1" stop-color="#a098d8"/></linearGradient></defs><ellipse cx="44" cy="62" rx="32" ry="5" fill="#887dc0" opacity=".15"/><g fill="url(#aca130M)" stroke="#c7bfe9" stroke-width=".7"><ellipse cx="44" cy="53" rx="32" ry="12"/><ellipse cx="44" cy="36" rx="24" ry="11"/><ellipse cx="44" cy="21" rx="17" ry="9"/></g>'
+};
 function academyRender(){
  // La progression mesure les leçons validées sur l'ensemble du parcours de 13 vidéos,
  // indépendamment du nombre de leçons actuellement débloquées.
@@ -4123,12 +4151,12 @@ function academyRender(){
  $('academyDemoWeek').value=String(academyWeek);
  const box=$('academyCategories');box.replaceChildren();
  academyModules.forEach(mod=>{
-  const sect=document.createElement('section');sect.className='academy-category';
+  const sect=document.createElement('section');sect.className='academy-category';sect.dataset.theme=mod.id;
   const head=document.createElement('button');head.className='academy-category-head';head.type='button';const expanded=openCategory===mod.id;
   head.setAttribute('aria-expanded',String(expanded));head.setAttribute('aria-label',mod.title+(expanded?' : replier':' : développer'));
-  const icon=document.createElement('span');icon.className='cat-icon';icon.textContent=mod.icon;
+  const icon=document.createElement('span');icon.className='cat-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24">'+aca130Icons[mod.id]+'</svg>';
   const title=document.createElement('span');title.className='cat-text';const strong=document.createElement('strong');strong.textContent=mod.title;const subtitle=document.createElement('small');subtitle.textContent=mod.subtitle;title.append(strong,subtitle);
-  const arrow=document.createElement('span');arrow.className='cat-chevron';arrow.textContent=expanded?'⌃':'⌄';head.append(icon,title,arrow);
+  const arrow=document.createElement('span');arrow.className='cat-chevron';arrow.textContent=expanded?'⌃':'⌄';const art=document.createElement("span");art.className="aca130-art";art.setAttribute("aria-hidden","true");art.innerHTML='<svg viewBox="0 0 88 68" focusable="false">'+aca130Art[mod.id]+'</svg>';head.append(icon,title,art,arrow);
   head.onclick=()=>{openCategory=expanded?'':mod.id;academyRender()};sect.append(head);
   if(expanded){const list=document.createElement('div');list.className='academy-list';mod.lessons.forEach((lesson,index)=>{
    const isLocked=lesson.week>academyWeek;
