@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V130</title>
+  <title>UTS Coaching App — V131</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2757,6 +2757,23 @@ html.uts-premium .prof50-hero .prof50-avatar{box-shadow:0 0 0 1px #c9a65e,0 0 0 
 #academyScreen .aca130-art svg{width:100%;height:100%;overflow:visible}
 #academyScreen .academy-list{background:#ffffffc9;border-top:1px solid var(--soft);padding:8px 9px 10px}
 @media(max-width:350px){#academyScreen .aca130-art{width:46px;height:43px}#academyScreen .academy-category-head{gap:6px}#academyScreen .academy-category-head strong{font-size:14px}#academyScreen .aca130-learn-icon{width:27px;height:27px}}
+/* V131 — PDF resources: themed document cards */
+#academyResourcesScreen .acad43-category{--accent:#21b8c2;--ink:#119aa2;--soft:#d4f6f5;--wash:#e4f8fa;--wave:#b9eeee;position:relative;overflow:hidden;padding:0;background:linear-gradient(110deg,#fff 16%,var(--wash));border:1px solid var(--soft);border-left:4px solid var(--accent);box-shadow:0 6px 15px #17445c12}
+#academyResourcesScreen .acad43-category[data-theme="nutrition"]{--accent:#69c979;--ink:#319e52;--soft:#d7f4dc;--wash:#ecfaeb;--wave:#c5efcf}
+#academyResourcesScreen .acad43-category[data-theme="mental"]{--accent:#a28be3;--ink:#8062bd;--soft:#e7e0fb;--wash:#f0edfd;--wave:#dcd3fa}
+#academyResourcesScreen .academy-category-head{position:relative;isolation:isolate;overflow:hidden;min-height:83px;padding:10px 8px 10px 10px;gap:6px}
+#academyResourcesScreen .academy-category-head:before{content:'';position:absolute;z-index:-1;right:-12%;bottom:-55%;width:70%;height:135%;border-radius:50%;transform:rotate(-23deg);background:var(--wave);opacity:.55;pointer-events:none}
+#academyResourcesScreen .cat-icon{width:38px;height:38px;flex:none;background:linear-gradient(135deg,#ffffffc9,var(--soft));color:var(--ink)}
+#academyResourcesScreen .cat-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#academyResourcesScreen .cat-text{min-width:0;flex:1}
+#academyResourcesScreen .cat-text strong{font-size:14px;line-height:1.2}
+#academyResourcesScreen .cat-text small{font-size:10.5px;line-height:1.35;color:#527589}
+#academyResourcesScreen .aca131-pdf-art{width:53px;height:61px;flex:none;pointer-events:none;color:var(--ink)}
+#academyResourcesScreen .aca131-pdf-art svg{width:100%;height:100%;overflow:visible}
+#academyResourcesScreen .cat-counter{flex:none;color:var(--ink);background:#ffffffb8;border-color:var(--soft);padding:5px 6px}
+#academyResourcesScreen .cat-chevron{flex:none;width:24px;height:24px;background:#ffffffb8;color:#527589}
+#academyResourcesScreen .acad43-list{margin:0;padding:9px;background:#ffffffd9;border-top:1px solid var(--soft)}
+@media(max-width:350px){#academyResourcesScreen .aca131-pdf-art{width:42px;height:51px}#academyResourcesScreen .cat-icon{width:32px;height:32px}#academyResourcesScreen .academy-category-head{gap:4px;padding-inline:7px}#academyResourcesScreen .cat-text strong{font-size:13px}}
 </style>
 </head>
 <body>
@@ -2981,7 +2998,6 @@ html.uts-premium .prof50-hero .prof50-avatar{box-shadow:0 0 0 1px #c9a65e,0 0 0 
  <header class="acad43-top"><button type="button" id="acad43Back" class="acad43-back" aria-label="Retour à l’Académie">‹</button><h1>Ressources</h1><span aria-hidden="true"></span></header>
  <p class="acad43-lead">Toutes les fiches visuelles de tes vidéos, à consulter ou à garder sur ton téléphone.</p>
  <section class="acad43-overview"><div><strong>Ma bibliothèque de fiches</strong><span>Un résumé PDF pour chaque vidéo</span></div><b id="acad43Count">0 / 13</b></section>
- <section class="acad43-coach-control" aria-label="Édition des PDF dans la maquette"><div><strong>Mode coach (démo)</strong><span>Ajouter tes propres fichiers PDF</span></div><button type="button" class="acad43-coach-toggle" id="acad43CoachToggle" aria-pressed="false">Activer</button></section>
  <p id="acad43Notice" class="acad43-notice" role="status" aria-live="polite"></p>
  <div id="acad43Categories" aria-label="Catégories de ressources"></div>
  <p class="acad43-note">Les fiches sont liées aux 13 vidéos de ton parcours. Elles deviennent consultables par le client à la semaine correspondante.</p>
@@ -4221,7 +4237,7 @@ const ACA43_STATIC_PDFS = Object.freeze({
 const ACA43_DB_NAME='coaching-academy-pdfs-v43';
 const ACA43_STORE_NAME='fiches';
 const acad43Files=new Map();
-let acad43Coach=false,acad43OpenCategory='training',acad43UploadKey='',acad43ViewerUrl=null,acad43ViewerKey='';
+let acad43Coach=false,acad43OpenCategory='',acad43UploadKey='',acad43ViewerUrl=null,acad43ViewerKey='';
 function acad43Db(){return new Promise((resolve,reject)=>{
  try{if(!('indexedDB' in window)){reject(new Error('Stockage local indisponible'));return}
  const req=indexedDB.open(ACA43_DB_NAME,1);
@@ -4248,21 +4264,24 @@ function acad43Resource(key){
 }
 function acad43Title(mod,lesson){return 'Fiche · '+lesson.title}
 function acad43SetNotice(message){$('acad43Notice').textContent=message}
+const aca131PdfIcons={training:'<path d="M6 6v12m-3-9v6m15-9v12m3-9v6M6 12h12M3 12H1m20 0h2"/>',nutrition:'<path d="M12 7C4 2 1 11 5 18c2 4 5 3 7 2 2 1 5 2 7-2 4-7 1-16-7-11Zm0 0c-1-4 1-6 5-6 0 3-2 5-5 6Z"/>',mental:aca130Icons.mental};
+function aca131PdfArt(id){
+ return '<svg viewBox="0 0 64 72" focusable="false" aria-hidden="true"><ellipse cx="35" cy="65" rx="25" ry="5" fill="currentColor" opacity=".13"/><g transform="rotate(16 36 35)"><rect x="23" y="12" width="34" height="52" rx="5" fill="#fff" opacity=".68" stroke="currentColor" stroke-opacity=".19"/></g><g transform="rotate(7 31 35)"><rect x="17" y="8" width="36" height="55" rx="5" fill="#fff" stroke="currentColor" stroke-opacity=".15"/><path d="M25 24h19m-19 5h16" stroke="currentColor" opacity=".18"/></g><g transform="rotate(-7 26 35)"><rect x="7" y="5" width="40" height="57" rx="6" fill="#fff" stroke="currentColor" stroke-opacity=".22"/><rect x="12" y="11" width="30" height="15" rx="3" fill="currentColor"/><text x="27" y="21.7" text-anchor="middle" font-size="10" font-weight="850" fill="white" font-family="Arial,sans-serif">PDF</text><g transform="translate(15 32)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+aca131PdfIcons[id]+'</g></g></svg>';
+}
 function acad43Render(){
  const total=academyModules.reduce((n,m)=>n+m.lessons.length,0);
  const n=academyModules.reduce((sum,mod)=>sum+mod.lessons.filter(lesson=>!!acad43Resource(academyLessonKey(mod,lesson))).length,0);
  $('acad43Count').textContent=n+' / '+total;
- const toggle=$('acad43CoachToggle');toggle.classList.toggle('active',acad43Coach);toggle.setAttribute('aria-pressed',String(acad43Coach));toggle.textContent=acad43Coach?'Désactiver':'Activer';
  const list=$('acad43Categories');list.replaceChildren();
  for(const mod of academyModules){
-  const section=document.createElement('section');section.className='acad43-category';
+  const section=document.createElement('section');section.className='acad43-category';section.dataset.theme=mod.id;
   const expanded=acad43OpenCategory===mod.id;
   const head=document.createElement('button');head.className='academy-category-head';head.type='button';head.setAttribute('aria-expanded',String(expanded));
   head.setAttribute('aria-label',mod.title+(expanded?' : replier':' : ouvrir les fiches'));
-  const ico=document.createElement('span');ico.className='cat-icon';ico.textContent=mod.icon;
+  const ico=document.createElement('span');ico.className='cat-icon';ico.setAttribute('aria-hidden','true');ico.innerHTML='<svg viewBox="0 0 24 24">'+aca131PdfIcons[mod.id]+'</svg>';
   const copy=document.createElement('span');copy.className='cat-text';const title=document.createElement('strong');title.textContent=mod.title;const sub=document.createElement('small');sub.textContent=mod.lessons.length+' fiches liées aux vidéos';copy.append(title,sub);
   const count=document.createElement('span');count.className='cat-counter';const added=mod.lessons.filter(x=>!!acad43Resource(academyLessonKey(mod,x))).length;count.textContent=added+'/'+mod.lessons.length;
-  const chev=document.createElement('span');chev.className='cat-chevron';chev.textContent=expanded?'⌃':'⌄';head.append(ico,copy,count,chev);
+  const chev=document.createElement('span');chev.className='cat-chevron';chev.textContent=expanded?'⌃':'⌄';const art=document.createElement('span');art.className='aca131-pdf-art';art.setAttribute('aria-hidden','true');art.innerHTML=aca131PdfArt(mod.id);head.append(ico,copy,art,count,chev);
   head.onclick=()=>{acad43OpenCategory=expanded?'':mod.id;acad43Render()};section.append(head);
   if(expanded){const detail=document.createElement('div');detail.className='acad43-list';
    for(const lesson of mod.lessons){
@@ -4301,10 +4320,9 @@ function acad43OpenPdf(mod,lesson){
  const open=$('acad43PdfOpen'),download=$('acad43PdfDownload');open.href=url;download.href=url;download.download=source.local?source.entry.filename:'resume-semaine-'+String(lesson.week).padStart(2,'0')+'.pdf';
  $('acad43PdfFrame').src=url+'#toolbar=1&navpanes=0';showScreen('academyPdfScreen');
 }
-$('academyResourcesButton').onclick=()=>{acad43OpenCategory='training';acad43Render();showScreen('academyResourcesScreen')};
+$('academyResourcesButton').onclick=()=>{acad43OpenCategory='';acad43Render();showScreen('academyResourcesScreen')};
 $('acad43Back').onclick=()=>{acad43Render();academyRender();showScreen('academyScreen')};
 $('acad43PdfBack').onclick=()=>{acad43ReleaseViewer();acad43Render();showScreen('academyResourcesScreen')};
-$('acad43CoachToggle').onclick=()=>{acad43Coach=!acad43Coach;acad43SetNotice(acad43Coach?'Mode coach de démonstration : associe tes propres PDF à chaque vidéo.':'');acad43Render()};
 $('acad43PdfInput').addEventListener('change',async e=>{
  const file=e.target.files?.[0],key=acad43UploadKey;e.target.value='';
  if(!file||!key)return;
