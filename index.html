@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V141</title>
+  <title>UTS Coaching App — V142</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2946,6 +2946,58 @@ html:not(.uts-premium) #homeScreen .home-hero{
 /* V141 — Bilan : réponses de la séance centrées, sans pastilles radio. */
 #check88Question[data-question="session"] .check88-session-choice{justify-content:center;text-align:center;gap:0}
 #check88Question[data-question="session"] .check88-session-choice::before{content:none;display:none}
+
+/* V142 — Suivi nutritionnel : une seule carte pour la journée programmée. */
+#nut142DayGroup{display:contents}
+#nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup{
+ display:block;position:relative;isolation:isolate;margin-top:13px;padding:12px 10px 14px;
+ border:1px solid #bce8df;border-radius:23px;
+ background:linear-gradient(142deg,#f7fcff 0%,#eaf9f6 49%,#e1f9ef 100%);
+ box-shadow:0 9px 24px #24776d12;
+}
+#nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup::before,
+#nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;
+ right:0;bottom:0;width:57%;height:60px;border-radius:100% 0 22px 0;
+ background:#9be9d23b;
+}
+#nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup::after{
+ width:39%;height:42px;background:#70dfbb31;
+}
+#nut142DayGroup .nut46-selected{margin:0;padding:0 2px 2px;background:none;border:0;border-radius:0}
+#nut142DayGroup .nut46-selected small{color:#477c89}
+#nut142DayGroup .nut46-selected h2{font-size:17px;line-height:1.25}
+#nut142DayGroup .nut46-selected p{font-size:11px;color:#557d8d;overflow-wrap:anywhere}
+#nut142DayGroup .nut46-selection-actions{margin-top:10px}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup .nut31-toolbar{display:none}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup #nut125Summary{
+ margin:12px 0 0;padding:11px 6px 9px;background:#ffffffb8;
+ border:1px solid #d0ebe7;border-radius:16px;box-shadow:0 4px 12px #236d6910;
+}
+#nut142DayGroup .nut125-summary-top{font-size:11px;color:#315d70;padding-bottom:9px}
+#nut142DayGroup .nut125-cell{padding-inline:4px}
+#nut142DayGroup .nut125-cell .nut142-percent{font-size:10px;font-weight:750;color:#55798a}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup .nutrition-section-head{
+ margin:14px 1px 9px;padding-top:12px;border-top:1px solid #cce7e5;gap:5px;
+}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup .nutrition-section-head h2{font-size:15px}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup #nutritionFoodCount{
+ white-space:nowrap;border:1px solid #ccece4;background:#ddf6ed;border-radius:999px;
+ padding:5px 7px;font-size:10px;font-weight:750;color:#397d78;
+}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup .nut31-meal-list{gap:8px}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup .nut31-meal{
+ padding:9px 9px 8px;border-radius:15px;background:#ffffffc4;box-shadow:0 3px 9px #236d690b;
+}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup .nut31-meal.done{background:linear-gradient(115deg,#f8fdfbde,#eafaf6e8);border-color:#bde5d9}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup #nutritionCreateArea{margin-top:12px}
+#nutritionScreen:not(.nut46-editor) #nut142DayGroup .nut34-create-btn{min-height:52px;background:#ffffff75;border-radius:15px;box-shadow:none}
+@media(max-width:350px){
+ #nutritionScreen:not(.nut46-editor) #nut142DayGroup{padding-inline:7px}
+ #nut142DayGroup .nut125-cell{padding-inline:3px}
+ #nutritionScreen:not(.nut46-editor) #nut142DayGroup .nutrition-section-head h2{font-size:13px}
+ #nutritionScreen:not(.nut46-editor) #nut142DayGroup #nutritionFoodCount{font-size:9px;padding-inline:5px}
+}
 </style>
 </head>
 <body>
@@ -3369,7 +3421,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
           <div class="nut46-days" id="nut46WeekDays" role="group" aria-label="Jours du calendrier nutritionnel"></div>
           <div class="nut46-calendar-foot"><label for="nut46JumpDate">Aller à une date</label><input type="date" id="nut46JumpDate" aria-label="Choisir une date du calendrier nutritionnel"></div>
         </div>
-        <section class="nut46-selected" aria-label="Journée sélectionnée"><small>JOUR SÉLECTIONNÉ</small><h2 id="nut46SelectedDate">Aujourd’hui</h2><p id="nut46SelectedName">Aucune journée prévue</p><div class="nut46-selection-actions"><button type="button" class="nut46-primary" id="nut46AssignButton">＋ Ajouter une journée</button><button type="button" class="nut46-danger" id="nut46RemoveAssignment" hidden>Retirer</button></div></section>
+        <section class="nut46-selected" id="nut142Selected" aria-label="Journée sélectionnée"><small>JOUR SÉLECTIONNÉ</small><h2 id="nut46SelectedDate">Aujourd’hui</h2><p id="nut46SelectedName">Aucune journée prévue</p><div class="nut46-selection-actions"><button type="button" class="nut46-primary" id="nut46AssignButton">＋ Ajouter une journée</button><button type="button" class="nut46-danger" id="nut46RemoveAssignment" hidden>Retirer</button></div></section>
         <div class="nut46-empty" id="nut46NoAssignment" hidden><div class="nut46-illustration" aria-hidden="true">🌿</div><strong>Aucun repas programmé pour ce jour</strong><p>Choisis une journée enregistrée ou crée ton propre modèle alimentaire.</p><button type="button" class="nut46-secondary" id="nut46EmptyCreate" data-premium-only>Créer une journée personnalisée</button></div>
       </section>
       <section id="nut51Goals" hidden aria-label="Définir mes objectifs nutritionnels">
@@ -3510,6 +3562,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
           </div>
         </section>
       <div id="nut46Details" hidden>
+      <div id="nut142DayGroup">
       <div class="nut31-toolbar"><span class="nut31-day-tag" id="nutritionDayTag">☘ Mes repas</span></div>
       <div id="nutritionEditInfo" class="nut31-editinfo" hidden><strong>Mode édition</strong><span>Ajoute, renomme ou supprime tes repas et leurs aliments. Sur une date, tes changements n’affectent pas le modèle original.</span></div>
 
@@ -3534,6 +3587,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
           <input type="text" id="nutritionNewMealName" maxlength="45" placeholder="Ex. Collation du soir (facultatif)" autocomplete="off">
           <div class="nut34-new-actions"><button type="button" id="nutritionNewMealCancel">Annuler</button><button type="button" id="nutritionCreateMealConfirm">Créer le repas</button></div>
         </form>
+      </div>
       </div>
       <section class="nut31-note"><strong>À propos des valeurs</strong><p>Le catalogue intégré sert uniquement à tester l’éditeur : ses valeurs sont indicatives et ne constituent pas un extrait officiel vérifié de CIQUAL. Tu peux importer une base nutritionnelle et utiliser les aliments correspondants dans le plan.</p><a href="https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi%3A10.57745%2FRDMHWY" target="_blank" rel="noopener noreferrer">Consulter CIQUAL 2025 (Anses) ↗</a></section>
       <div class="nut31-reset-row" id="nutritionResetRow" hidden><button id="nutritionReset" type="button">Réinitialiser le programme de démonstration</button></div>
@@ -5338,6 +5392,8 @@ function nut46RenderWeek(){const selected=parseISO(nut46Selected),first=mondayOf
  $('nut46WeekLabel').textContent=same?first.getDate()+' – '+last.getDate()+' '+shortMonth.format(first):first.getDate()+' '+shortMonth.format(first)+' – '+last.getDate()+' '+shortMonth.format(last);
  const days=$('nut46WeekDays');days.replaceChildren();for(let i=0;i<7;i++){const d=addDays(first,i),key=localISO(d),selectedDay=key===nut46Selected,b=document.createElement('button');b.type='button';b.className=(selectedDay?'active ':'')+(nut46Assigned(key)?'has-day':'');b.setAttribute('aria-label',nut46DateCaption(key)+(nut46Assigned(key)?' : journée programmée':''));b.setAttribute('aria-pressed',String(selectedDay));const weekday=document.createElement('small');weekday.textContent=['L','M','M','J','V','S','D'][i];const num=document.createElement('b');num.textContent=d.getDate();const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');b.append(weekday,num,dot);b.onclick=()=>{nut46Selected=key;nut31Editing=false;nut46SetView('calendar')};days.append(b)}$('nut46JumpDate').value=nut46Selected;
  $('nut46SelectedDate').textContent=nut46DateCaption(nut46Selected);const template=nut46Assigned();const r=template?nut46ReadRun():null;
+ // V142 — Move the existing day header, keeping the same controls and event handlers.
+ const selectedCard=$('nut142Selected');if(template){$('nut142DayGroup').prepend(selectedCard)}else{$('nut46NoAssignment').before(selectedCard)}
  $('nut46SelectedName').textContent=template?template.name+' · '+r.meals.length+' repas'+(r.meals.some(m=>m.checked)?' · suivi commencé':''):'Aucune journée alimentaire programmée';
  $('nut46AssignButton').textContent=template?'⇄ Changer cette journée':'＋ Ajouter une journée';$('nut46RemoveAssignment').hidden=!template;$('nut46NoAssignment').hidden=!!template;
 }
@@ -5676,6 +5732,7 @@ $('nut112ValidateGoals').onclick=()=>{
  nut46SetView('calendar');
 };
 function nut46SetView(view){if(view==='goals'&&!uts120Premium)return;nut46View=view;const editor=view==='editor',library=view==='library',calendar=view==='calendar',goals=view==='goals';$('nut46CalendarHome').hidden=!calendar;$('nut51Goals').hidden=!goals;$('nut46Library').hidden=!library;$('nut46EditorTop').hidden=!editor;$('nut46Details').hidden=goals||library||(calendar&&!nut46Assigned());$('nut46EditorBottom').hidden=!editor;$('nut114StickySummary').hidden=!editor;$('nutritionScreen').classList.toggle('nut46-editor',editor);$('nutritionScreen').classList.toggle('nut51-goals-view',goals);$('nutritionScreen').classList.toggle('nut61-subpage-view',!calendar);$('nut46MealsTitle').textContent=editor?'Repas à composer':'Repas de la journée';$('nutritionEditInfo').querySelector('span').textContent=editor?'Construis ce modèle : nomme tes repas, ajoute tes aliments et ajuste les quantités.':'Les modifications de cette date ne changent pas le modèle de journée enregistré.';
+ if(!calendar){$('nut46NoAssignment').before($('nut142Selected'))}
  if(calendar){nut125OpenMeals.clear();nut127EditingMeal=null;nut34CloseNewForm();nut31Editing=false;nut46RenderWeek();if(nut46Assigned()){nut31Plan={version:3,meals:nut46Copy(nut46ReadRun().meals)};nut31Render()}}
  else if(library){nut31Editing=false;nut46RenderLibrary()}
  else if(goals){nut31Editing=false;nut51Render();nut52Render()}
@@ -5809,15 +5866,16 @@ function nut125UpdateSummary(targets=nut58Compute()){
  let section=$('nut125Summary');
  if(!section){
   section=document.createElement('section');section.id='nut125Summary';section.setAttribute('aria-label','Résumé nutritionnel de la journée');
-  section.innerHTML='<div class="nut125-summary-top"><span>Consommé / objectif</span></div><div class="nut125-summary-grid"></div>';
+  section.innerHTML='<div class="nut125-summary-top"><span>Consommé / objectif du jour</span></div><div class="nut125-summary-grid"></div>';
   $('nut46Details').querySelector('.nut31-overview').before(section);
   const grid=section.querySelector('.nut125-summary-grid');
-  for(const label of ['Calories','Protéines','Glucides','Lipides']){const cell=document.createElement('div');cell.className='nut125-cell';cell.innerHTML='<small>'+label+'</small><strong></strong><span></span><b><i></i></b>';grid.append(cell)}
+  for(const label of ['Calories','Protéines','Glucides','Lipides']){const cell=document.createElement('div');cell.className='nut125-cell';cell.innerHTML='<small>'+label+'</small><strong></strong><span></span><b><i></i></b><span class="nut142-percent"></span>';grid.append(cell)}
  }
  const total=nut31Summation(nut31Plan.meals.filter(m=>m.checked).flatMap(m=>m.foods));
  const targetValues=[targets.target,targets.proteinG,targets.carbG,targets.fatG];
- section.querySelectorAll('.nut125-cell').forEach((cell,i)=>{const key=['kcal','p','c','f'][i],unit=i?' g':' kcal',n=total[key],t=targetValues[i],valid=Number.isFinite(t)&&t>0;cell.querySelector('strong').textContent=nut31Fmt(n,i?1:0)+unit;cell.querySelector('span').textContent=valid?'/ '+nut31Fmt(t,i?1:0)+unit:'Sans cible';cell.querySelector('i').style.width=valid?Math.max(0,Math.min(100,100*n/t))+'%':'0%'});
+ section.querySelectorAll('.nut125-cell').forEach((cell,i)=>{const key=['kcal','p','c','f'][i],unit=i?' g':' kcal',n=total[key],t=targetValues[i],valid=Number.isFinite(t)&&t>0;cell.querySelector('strong').textContent=nut31Fmt(n,i?1:0)+unit;cell.querySelector('span').textContent=valid?'/ '+nut31Fmt(t,i?1:0)+unit:'Sans cible';cell.querySelector('i').style.width=valid?Math.max(0,Math.min(100,100*n/t))+'%':'0%';cell.querySelector('.nut142-percent').textContent=valid?nut31Fmt(100*n/t)+' %':'—'});
  $('nutritionFoodCount').textContent=nut31Plan.meals.filter(m=>m.checked).length+' / '+nut31Plan.meals.length+' validés';
+ const template=nut46Assigned();if(template)$('nut46SelectedName').textContent=template.name+' · '+nut31Plan.meals.length+' repas'+(nut31Plan.meals.some(m=>m.checked)?' · suivi commencé':'');
 }
 function nut125EnhanceLoggedMeal(card,head,rows,foot,validateWrap,state,m,mealEditing){
  card.classList.add('nut125-collapsible');
