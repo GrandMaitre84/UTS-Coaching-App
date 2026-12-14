@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V132</title>
+  <title>UTS Coaching App — V133</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2774,6 +2774,51 @@ html.uts-premium .prof50-hero .prof50-avatar{box-shadow:0 0 0 1px #c9a65e,0 0 0 
 #academyResourcesScreen .cat-chevron{flex:none;width:24px;height:24px;background:#ffffffb8;color:#527589}
 #academyResourcesScreen .acad43-list{margin:0;padding:9px;background:#ffffffd9;border-top:1px solid var(--soft)}
 @media(max-width:350px){#academyResourcesScreen .aca131-pdf-art{width:42px;height:51px}#academyResourcesScreen .cat-icon{width:32px;height:32px}#academyResourcesScreen .academy-category-head{gap:4px;padding-inline:7px}#academyResourcesScreen .cat-text strong{font-size:13px}}
+
+/* V133 — Accueil : cartes pastel et courbes inspirées de l’Académie. */
+html:not(.uts-premium) #homeScreen .home-hero{
+  background:radial-gradient(ellipse 100% 142% at 110% 152%,#91e7d955 0 65%,transparent 66%),radial-gradient(ellipse 105% 155% at 113% 160%,#a9eee956 0 73%,transparent 74%),linear-gradient(115deg,#fff 8%,#edf8fd 60%,#e0f8f2);
+  border-color:#cfe8ee;box-shadow:0 7px 19px #174e6412;
+}
+#homeScreen .summary{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(119deg,#b8eef8 1%,#c5f5ec 59%,#d2f8df 100%);
+  border:1px solid #e5ffff;box-shadow:0 10px 24px #30c0b61c;
+}
+#homeScreen .summary::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  width:115%;height:102%;right:-39%;bottom:-58%;border-radius:50%;
+  transform:rotate(-20deg);background:#73ddc330;
+}
+#homeScreen .summary .stat{background:#ffffffb8;border-color:#ffffffe0}
+#homeScreen .nav-card{
+  --home-accent:#28b9d2;--home-ink:#328ff4;--home-soft:#d5effb;--home-wash:#e6f7ff;--home-wave:#abe8fa;--home-wave2:#8fdcec;
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(110deg,#fff 15%,var(--home-wash));
+  border:1px solid var(--home-soft);border-left:4px solid var(--home-accent);
+  border-radius:18px;box-shadow:0 6px 17px #17445c15;
+}
+#homeScreen .nav-card[data-target="Training"]{
+  --home-accent:#58c979;--home-ink:#1cae9a;--home-soft:#d5f3e3;--home-wash:#e8faf0;--home-wave:#b3edd1;--home-wave2:#90e3bd;
+}
+#homeScreen .nav-card[data-target="Nutrition"]{
+  --home-accent:#a28be3;--home-ink:#369b91;--home-soft:#e7dffb;--home-wash:#f1edfd;--home-wave:#d9cef8;--home-wave2:#c7baf2;
+}
+#homeScreen .nav-card::before,#homeScreen .nav-card::after{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  width:65%;height:155%;right:-14%;bottom:-93%;border-radius:50%;
+  transform:rotate(-24deg);background:var(--home-wave);opacity:.56;
+}
+#homeScreen .nav-card::after{width:47%;height:125%;right:-13%;bottom:-79%;background:var(--home-wave2);opacity:.42}
+#homeScreen .nav-card .nav-icon{background:linear-gradient(145deg,#ffffffd0,var(--home-soft));color:var(--home-ink)}
+#homeScreen .nav-card .nav-copy strong{color:#15374d;font-weight:800}
+#homeScreen .nav-card .nav-copy span{color:#527589}
+#homeScreen .nav-card .nav-chevron{
+  flex:none;width:28px;height:28px;background:#ffffffbd;color:#477e96;
+  border:1px solid #ffffffd9;box-shadow:0 3px 8px #185c7510;
+}
+#homeScreen .nav-card:active{box-shadow:0 2px 6px #17445c12}
+@media(max-width:350px){#homeScreen .nav-card{gap:9px;padding-inline:9px}#homeScreen .nav-card .nav-icon{width:36px;height:36px}#homeScreen .nav-card .nav-chevron{width:24px;height:24px}}
 </style>
 </head>
 <body>
