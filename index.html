@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V111</title>
+  <title>UTS Coaching App — V112</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2520,6 +2520,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
 #utsUpdateButton:disabled{opacity:.65;cursor:wait;}
 .uts-update-version,.uts-update-status{text-align:center;color:#7895a2;font-size:10px;line-height:1.5;margin:8px 0 0;}
 .uts-update-status{color:#527a8c;font-size:11px;}
+/* V112 — Validation des objectifs nutritionnels. */
+#nut112ValidateGoals{width:100%;min-height:46px;margin:14px 0 0;font-size:13px;}
+#nut112GoalError{font-size:11px;color:#a23a3a;text-align:center;margin:8px 0 0;}
 </style>
 </head>
 <body>
@@ -3053,6 +3056,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
         </div>
         <div class="nut51-status" role="status"><span aria-hidden="true">✓</span> Enregistré automatiquement</div>
         <details class="v76-help"><summary>Précisions sur les besoins estimés</summary><p>Les besoins affichés sont indicatifs : à ajuster selon ton évolution réelle. Les cibles sont utilisées pour comparer les aliments planifiés, mais ne modifient pas automatiquement leur quantité.</p></details>
+        <button type="button" class="nut46-primary nut46-wide" id="nut112ValidateGoals">✓ Valider</button>
+        <p id="nut112GoalError" role="alert" hidden></p>
       </section>
       <section id="nut46Library" hidden aria-label="Mes journées alimentaires">
         <div class="nut46-panelhead"><button type="button" id="nut46LibraryBack" aria-label="Retour au calendrier nutritionnel">‹</button><div><h1 class="nut61-page-title">Mes journées</h1></div><div aria-hidden="true"></div></div>
@@ -5217,6 +5222,17 @@ $('nut59FatPlus').onclick=()=>nut59SetMacro('fatPercent',nut58State.fatPercent+.
 
 $('nut51OpenGoals').onclick=()=>nut46SetView('goals');
 $('nut51Back').onclick=()=>nut46SetView('calendar');
+$('nut112ValidateGoals').onclick=()=>{
+ const error=$('nut112GoalError');error.hidden=true;
+ if(document.activeElement&&document.activeElement.matches('#nut51Goals input,#nut51Goals select'))document.activeElement.blur();
+ try{
+  localStorage.setItem(NUT51_STORE,JSON.stringify(nut51GoalsState));
+  localStorage.setItem(NUT52_STORE,JSON.stringify(nut52State));
+  localStorage.setItem(NUT58_STORE,JSON.stringify(nut58State));
+ }catch(e){error.textContent='Impossible d’enregistrer tes objectifs. Réessaie.';error.hidden=false;return;}
+ nut55Render();
+ nut46SetView('calendar');
+};
 function nut46SetView(view){nut46View=view;const editor=view==='editor',library=view==='library',calendar=view==='calendar',goals=view==='goals';$('nut46CalendarHome').hidden=!calendar;$('nut51Goals').hidden=!goals;$('nut46Library').hidden=!library;$('nut46EditorTop').hidden=!editor;$('nut46Details').hidden=goals||library||(calendar&&!nut46Assigned());$('nut46EditorBottom').hidden=!editor;$('nutritionScreen').classList.toggle('nut46-editor',editor);$('nutritionScreen').classList.toggle('nut51-goals-view',goals);$('nutritionScreen').classList.toggle('nut61-subpage-view',!calendar);$('nut46MealsTitle').textContent=editor?'Repas à composer':'Repas de la journée';$('nutritionEditInfo').querySelector('span').textContent=editor?'Construis ce modèle : nomme tes repas, ajoute tes aliments et ajuste les quantités.':'Les modifications de cette date ne changent pas le modèle de journée enregistré.';
  if(calendar){nut31Editing=false;nut46RenderWeek();if(nut46Assigned()){nut31Plan={version:3,meals:nut46Copy(nut46ReadRun().meals)};nut31Render()}}
  else if(library){nut31Editing=false;nut46RenderLibrary()}
