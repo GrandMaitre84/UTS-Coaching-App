@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V134</title>
+  <title>UTS Coaching App — V135</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2820,6 +2820,25 @@ html:not(.uts-premium) #homeScreen .home-hero{
 }
 #homeScreen .nav-card:active{box-shadow:0 2px 6px #17445c12}
 @media(max-width:350px){#homeScreen .nav-card{gap:9px;padding-inline:9px}#homeScreen .nav-card .nav-icon{width:36px;height:36px}#homeScreen .nav-card .nav-chevron{width:24px;height:24px}}
+
+/* V135 — Bandeau Nutrition harmonisé avec Mon suivi. */
+#nutritionScreen .nutrition-header.v135-nutrition-hero{
+ position:relative;isolation:isolate;min-height:101px;overflow:hidden;
+ border-radius:20px;display:flex;align-items:center;justify-content:center;
+ padding:19px 47px 17px;border:1px solid #ccecf2;
+ background:linear-gradient(116deg,#e5e5fa 0%,#e0f6ff 46%,#c9f5e7 100%);
+ box-shadow:0 8px 19px rgba(34,100,122,.10);
+}
+#nutritionScreen .v135-nutrition-hero::before,#nutritionScreen .v135-nutrition-hero::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ right:-20%;bottom:-88px;width:95%;height:145px;background:#76dcca24;transform:rotate(-8deg);
+}
+#nutritionScreen .v135-nutrition-hero::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb1a;transform:none}
+#nutritionScreen .v135-nutrition-content{display:grid;gap:4px;justify-items:center;text-align:center;min-width:0}
+#nutritionScreen .v135-nutrition-content h1{margin:0;font-size:23px;line-height:1.15;font-weight:790;letter-spacing:-.7px;color:#193e57}
+#nutritionScreen .v135-nutrition-content span{font-size:12px;color:#5a8296;line-height:1.4}
+#nutritionScreen .v135-nutrition-hero .nutrition-back{position:absolute;top:8px;left:8px;z-index:2;background:#ffffffd9;border-color:#d3e5ea}
+@media(max-width:350px){#nutritionScreen .nutrition-header.v135-nutrition-hero{min-height:94px;padding:16px 43px}#nutritionScreen .v135-nutrition-content span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -3229,13 +3248,10 @@ html:not(.uts-premium) #homeScreen .home-hero{
 </main>
 <main class="screen parcours-empty" id="parcoursScreen" hidden><h1>Parcours</h1></main>
     <main class="screen nutrition-screen nutrition-editor-screen" id="nutritionScreen" hidden>
-      <header class="nutrition-header">
+      <header class="nutrition-header v135-nutrition-hero">
        <button class="nutrition-back" id="nutritionBack" type="button" aria-label="Retour à l'accueil">‹</button>
-       <div class="nutrition-header-spacer" aria-hidden="true"></div>
+       <div class="v135-nutrition-content"><h1>Nutrition</h1><span>Plan alimentaire personnalisé</span></div>
       </header>
-      <div class="nutrition-kicker">Plan alimentaire personnalisé</div>
-      <h1 class="nutrition-title">Nutrition</h1>
-      <p class="nutrition-subtitle">Crée tes journées types et organise tes repas au fil du calendrier.</p>
       <section id="nut46CalendarHome" aria-label="Calendrier nutritionnel">
         <button class="nut46-cta nut51-open" id="nut51OpenGoals" data-premium-only type="button"><span class="nut46-cta-ico" aria-hidden="true">◎</span><span><strong>Définir mes objectifs</strong><small>Choisis ton objectif et ton ajustement calorique</small></span><span class="nut46-arrow" aria-hidden="true">›</span></button>
         <button class="nut46-cta" id="nut46OpenLibrary" type="button"><span class="nut46-cta-ico">＋</span><span><strong>Gérer mes journées</strong><small>Crée, modifie et organise tes journées</small></span><span class="nut46-arrow" aria-hidden="true">›</span></button>
