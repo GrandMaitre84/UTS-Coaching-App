@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V124</title>
+  <title>UTS Coaching App — V125</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2520,6 +2520,69 @@
   .nut46-editor .nut114-macro strong{font-size:13px}
   .nut46-editor .nut114-macro .nut114-goal,.nut46-editor .nut114-macro .nut114-gap{font-size:8.5px}
 }
+
+
+/* V125 — Journée nutrition : objectifs compacts + repas dépliables. */
+#nutritionScreen:not(.nut46-editor) .nut31-overview{position:sticky;top:0;z-index:6;padding:12px 12px 10px;border-radius:18px;box-shadow:0 8px 18px rgba(21,90,114,.08);margin-bottom:12px;background:linear-gradient(140deg,#eef8fd 0%,#fbfefe 52%,#f0fbf6 100%)}
+#nutritionScreen:not(.nut46-editor) .nut31-overview-top{align-items:flex-start;gap:8px}
+#nutritionScreen:not(.nut46-editor) .nut31-overview-top small{font-size:9px;letter-spacing:.9px}
+#nutritionScreen:not(.nut46-editor) .nut31-overview-top strong{font-size:22px;margin-top:4px;line-height:1.08}
+#nutritionScreen:not(.nut46-editor) .nut31-target-chip{padding:8px 10px;min-width:auto;font-size:9px}
+#nutritionScreen:not(.nut46-editor) .nut31-macro-row{gap:6px;margin-top:9px}
+#nutritionScreen:not(.nut46-editor) .nut31-macro-row>div.nut62-macro{padding:9px 7px;border-radius:14px}
+#nutritionScreen:not(.nut46-editor) .nut31-macro-row .nut62-macro>strong{font-size:15px}
+#nutritionScreen:not(.nut46-editor) .nut62-macro small{font-size:9px}
+#nutritionScreen:not(.nut46-editor) .nut62-macro-goal,#nutritionScreen:not(.nut46-editor) .nut62-macro-gap{font-size:8.5px}
+#nutritionScreen:not(.nut46-editor) .nut31-overview-foot{margin-top:6px;font-size:9px}
+#nutritionScreen:not(.nut46-editor) .nut31-overview-foot #nutritionEnergyDiff{font-size:10px}
+#nutritionScreen:not(.nut46-editor) .nut31-meal{padding:12px 12px 11px;border-radius:18px}
+#nutritionScreen:not(.nut46-editor) .nut31-meal-header{display:none}
+#nutritionScreen:not(.nut46-editor) .nut31-foods,#nutritionScreen:not(.nut46-editor) .nut31-meal-foot{margin-top:10px}
+#nutritionScreen:not(.nut46-editor) .nut31-food{padding:8px 0;border-top:1px solid #edf3f6}
+#nutritionScreen:not(.nut46-editor) .nut31-food:first-child{padding-top:0;border-top:0}
+#nutritionScreen:not(.nut46-editor) .nut31-food-main strong{font-size:13px}
+#nutritionScreen:not(.nut46-editor) .nut31-food-right{font-size:12px}
+#nutritionScreen:not(.nut46-editor) .nut35-food-kcal{font-size:10px}
+#nutritionScreen:not(.nut46-editor) .nut35-macro{font-size:9px;min-height:18px;padding:3px 5px}
+#nutritionScreen:not(.nut46-editor) .nut31-validate-wrap{margin:0}
+#nutritionScreen:not(.nut46-editor) .nut31-validate{min-height:auto;padding:0;border:0;background:transparent;gap:0}
+#nutritionScreen:not(.nut46-editor) .nut31-validate input{position:absolute;opacity:0;pointer-events:none}
+#nutritionScreen:not(.nut46-editor) .nut31-validate-box{width:28px;height:28px;border-radius:10px;margin-right:0}
+#nutritionScreen:not(.nut46-editor) .nut31-validate-text{display:none}
+.nut125-headbar{display:flex;align-items:center;gap:10px}
+.nut125-main{min-width:0;flex:1;display:flex;align-items:center;gap:10px}
+.nut125-title{min-width:0;display:flex;align-items:center;gap:9px;flex:1}
+.nut125-title .nut31-meal-ico{width:34px;height:34px;border-radius:11px;font-size:16px}
+.nut125-title .nut31-meal-label{text-align:left;min-width:0}
+.nut125-title .nut31-meal-title strong{font-size:16px;text-align:left}
+.nut125-title .nut31-meal-title span{font-size:10px;text-align:left;margin-top:3px;color:#7393a2}
+.nut125-meta{display:flex;align-items:center;gap:8px;flex:none}
+.nut125-kcal{font-size:14px;font-weight:850;color:#163d50;white-space:nowrap}
+.nut125-toggle{width:30px;height:30px;border:0;background:transparent;color:#3c7384;display:grid;place-items:center;padding:0;border-radius:9px}
+.nut125-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}
+.nut125-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nut125-body[hidden]{display:none!important}
+#nutritionScreen:not(.nut46-editor) .nut31-meal-foot{padding-top:0;border-top:0;justify-content:flex-start}
+#nutritionScreen:not(.nut46-editor) .nut31-meal-foot .nut37-total-line{justify-content:flex-start;flex-wrap:wrap}
+#nutritionScreen:not(.nut46-editor) .nut31-meal.done .nut125-headbar{padding-bottom:0}
+@media(max-width:350px){#nutritionScreen:not(.nut46-editor) .nut31-overview{padding:10px 9px 8px}#nutritionScreen:not(.nut46-editor) .nut31-overview-top strong{font-size:19px}.nut125-kcal{font-size:13px}.nut125-title .nut31-meal-title strong{font-size:15px}}
+
+/* V125 — Compact daily tracking, independent meal validation. */
+#nutritionScreen:not(.nut46-editor) .nut31-overview{display:none!important}
+#nutritionScreen.nut46-editor #nut125Summary{display:none!important}
+#nut125Summary{background:linear-gradient(135deg,#edf9fe,#f9fdfd 50%,#eefbf5);border:1px solid #d4eceb;border-radius:16px;padding:10px 8px;margin:12px 0;box-shadow:0 6px 16px #155a720d}
+.nut125-summary-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 3px 8px;color:#557e8e;font-size:10px;font-weight:750}
+#nut125Mode{border:1px solid #d2e6eb;background:#fff;border-radius:8px;color:#267c90;padding:7px;font-size:10px;font-weight:750}
+.nut125-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.nut125-cell{min-width:0;padding:3px 5px;border-left:1px solid #d5e9e9;display:flex;flex-direction:column;gap:4px;--c:#4ba6ca;--bg:#dceef5}
+.nut125-cell:first-child{border:0}.nut125-cell:nth-child(2){--c:#4199db;--bg:#e4f2fc}.nut125-cell:nth-child(3){--c:#22ae8d;--bg:#dcf5ec}.nut125-cell:nth-child(4){--c:#c28d36;--bg:#fcf0dd}
+.nut125-cell small{font-size:10px;font-weight:750;color:#5f8190}.nut125-cell strong{font-size:14px;line-height:1.2;color:var(--c);overflow-wrap:anywhere}.nut125-cell span{font-size:10px;color:#648596;overflow-wrap:anywhere}.nut125-cell b{height:5px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:auto}.nut125-cell i{display:block;height:100%;background:var(--c);border-radius:9px}
+#nutritionScreen:not(.nut46-editor) .nut31-validate{min-width:44px;width:44px;min-height:44px;padding:0;box-shadow:none;background:transparent;border:0;flex:none}
+#nutritionScreen:not(.nut46-editor) .nut31-meal.done{border-color:#bde5d9;background:linear-gradient(110deg,#eefaf5,#f6fcfb)}
+#nutritionScreen:not(.nut46-editor) .nut31-meal:before{display:none}
+.nut125-headbar{gap:5px}.nut125-main{border:0;background:none;text-align:left;padding:0;min-height:44px;color:inherit;cursor:pointer}.nut125-title .nut31-meal-title{display:block}.nut125-title .nut31-meal-title::after,.nut125-title .nut31-meal-ico{display:none}.nut125-title .nut31-meal-title strong{font-size:14px}.nut125-meta{gap:3px}.nut125-kcal{font-size:12px}.nut125-toggle{width:24px;flex:none}.nut125-main[aria-expanded="true"] .nut125-toggle svg{transform:rotate(180deg)}
+.nut125-body{border-top:1px solid #e1edf0;margin-top:9px;padding-top:2px}.nut125-edit{width:100%;min-height:40px;border:1px solid #cbe4ef;background:#edf7fc;border-radius:10px;color:#277e9b;font-weight:800;margin-top:9px;font-size:12px}
+@media(max-width:350px){.nut125-cell{padding-inline:3px}.nut125-cell small,.nut125-cell span{font-size:9px}.nut125-cell strong{font-size:12px}.nut125-headbar{gap:2px}.nut125-title .nut31-meal-title strong{font-size:13px}}
 
 </style>
 <style>
@@ -5421,7 +5484,7 @@ $('nut112ValidateGoals').onclick=()=>{
  nut46SetView('calendar');
 };
 function nut46SetView(view){if(view==='goals'&&!uts120Premium)return;nut46View=view;const editor=view==='editor',library=view==='library',calendar=view==='calendar',goals=view==='goals';$('nut46CalendarHome').hidden=!calendar;$('nut51Goals').hidden=!goals;$('nut46Library').hidden=!library;$('nut46EditorTop').hidden=!editor;$('nut46Details').hidden=goals||library||(calendar&&!nut46Assigned());$('nut46EditorBottom').hidden=!editor;$('nut114StickySummary').hidden=!editor;$('nutritionScreen').classList.toggle('nut46-editor',editor);$('nutritionScreen').classList.toggle('nut51-goals-view',goals);$('nutritionScreen').classList.toggle('nut61-subpage-view',!calendar);$('nut46MealsTitle').textContent=editor?'Repas à composer':'Repas de la journée';$('nutritionEditInfo').querySelector('span').textContent=editor?'Construis ce modèle : nomme tes repas, ajoute tes aliments et ajuste les quantités.':'Les modifications de cette date ne changent pas le modèle de journée enregistré.';
- if(calendar){nut31Editing=false;nut46RenderWeek();if(nut46Assigned()){nut31Plan={version:3,meals:nut46Copy(nut46ReadRun().meals)};nut31Render()}}
+ if(calendar){nut125OpenMeals.clear();nut125Mode='consumed';nut31Editing=false;nut46RenderWeek();if(nut46Assigned()){nut31Plan={version:3,meals:nut46Copy(nut46ReadRun().meals)};nut31Render()}}
  else if(library){nut31Editing=false;nut46RenderLibrary()}
  else if(goals){nut31Editing=false;nut51Render();nut52Render()}
  else if(editor){nut31Editing=true;nut31Plan={version:3,meals:nut46Copy(nut46Draft.meals)};nut31Render();$('nut46DayName').value=nut46Draft.name}
@@ -5468,6 +5531,7 @@ function nut31TotalsRender(){
  if($('nut114ValueF'))$('nut114ValueF').textContent=nut31Fmt(total.f,1)+' g';
  $('nutritionFoodCount').textContent=nut31Plan.meals.reduce((n,m)=>n+m.foods.length,0)+' aliments';
  const targets=nut58Compute();
+ nut125UpdateSummary(targets);
  const calorieTarget=targets.target!==null&&Number.isFinite(targets.target)&&targets.target>0?targets.target:null;
  const energyDiff=$('nutritionEnergyDiff'),energyPct=$('nutritionEnergyPct'),energyFill=$('nutritionEnergyFill');
  const energyTrack=$('nutritionEnergyTrack');
@@ -5524,7 +5588,7 @@ function nut31TotalsRender(){
   help.textContent='Comparaison avec « Mes objectifs » : ce sont des quantités planifiées, pas des aliments déjà consommés.';
   help.classList.remove('is-warning');
  }
- nut31Plan.meals.forEach(m=>{const mac=$('nut31MealMacros-'+m.id);if(!mac)return;const x=nut31Summation(m.foods);const summary=$('nut115MealKcal-'+m.id);if(summary)summary.textContent=nut31Fmt(x.kcal)+' kcal';mac.replaceChildren();mac.className='nut37-total-line';const heading=document.createElement('small');heading.className='nut37-total-title';heading.textContent='Total';mac.append(heading);
+ nut31Plan.meals.forEach(m=>{const mac=$('nut31MealMacros-'+m.id);if(!mac)return;const x=nut31Summation(m.foods);const summary=$('nut115MealKcal-'+m.id);if(summary)summary.textContent=nut31Fmt(x.kcal)+' kcal';const compact=$('nut125Kcal-'+m.id);if(compact)compact.textContent=nut31Fmt(x.kcal)+' kcal';mac.replaceChildren();mac.className='nut37-total-line';const heading=document.createElement('small');heading.className='nut37-total-title';heading.textContent='Total';mac.append(heading);
   const energy=document.createElement('span');energy.className='nut37-total-chip energy';energy.setAttribute('aria-label','Calories du repas : '+nut31Fmt(x.kcal)+' kilocalories');energy.textContent=nut31Fmt(x.kcal)+' kcal';mac.append(energy);
   for(const [letter,key,cls,label] of [['P','p','protein','Protéines'],['G','c','carbs','Glucides'],['L','f','fat','Lipides']]){const chip=document.createElement('span');chip.className='nut37-total-chip '+cls;chip.setAttribute('aria-label',label+' du repas : '+nut31Fmt(x[key])+' grammes');const b=document.createElement('b');b.textContent=letter;const value=document.createElement('span');value.textContent=nut31Fmt(x[key])+' g';chip.append(b,value);mac.append(chip)};});
 }
@@ -5545,6 +5609,45 @@ function nut115EnhanceMeal(card,head,rows,foot,mac,m){
  function sync(){const folded=nut115FoldedMeals.has(m.id);rows.hidden=folded;add.hidden=folded;done.textContent=folded?'Modifier le repas':'✓ Valider le repas';done.setAttribute('aria-expanded',String(!folded))}
  done.onclick=()=>{if(nut115FoldedMeals.has(m.id)){nut115FoldedMeals.delete(m.id)}else{nut31Save();nut115FoldedMeals.add(m.id)}sync()};card.append(done);sync();
 }
+
+const nut125OpenMeals=new Set();
+let nut125Mode='consumed';
+function nut125UpdateSummary(targets=nut58Compute()){
+ if(nut46View!=='calendar')return;
+ let section=$('nut125Summary');
+ if(!section){
+  section=document.createElement('section');section.id='nut125Summary';section.setAttribute('aria-label','Résumé nutritionnel de la journée');
+  section.innerHTML='<div class="nut125-summary-top"><span id="nut125SummaryLabel">Consommé / objectif</span><button type="button" id="nut125Mode">Voir le planifié</button></div><div class="nut125-summary-grid"></div>';
+  $('nut46Details').querySelector('.nut31-overview').before(section);
+  const grid=section.querySelector('.nut125-summary-grid');
+  for(const label of ['Calories','Protéines','Glucides','Lipides']){const cell=document.createElement('div');cell.className='nut125-cell';cell.innerHTML='<small>'+label+'</small><strong></strong><span></span><b><i></i></b>';grid.append(cell)}
+  $('nut125Mode').onclick=()=>{nut125Mode=nut125Mode==='consumed'?'planned':'consumed';nut125UpdateSummary()};
+ }
+ const consumed=nut125Mode==='consumed';const total=nut31Summation(nut31Plan.meals.filter(m=>!consumed||m.checked).flatMap(m=>m.foods));
+ $('nut125SummaryLabel').textContent=consumed?'Consommé / objectif':'Planifié / objectif';$('nut125Mode').textContent=consumed?'Voir le planifié':'Voir le consommé';
+ const targetValues=[targets.target,targets.proteinG,targets.carbG,targets.fatG];
+ section.querySelectorAll('.nut125-cell').forEach((cell,i)=>{const key=['kcal','p','c','f'][i],unit=i?' g':' kcal',n=total[key],t=targetValues[i],valid=Number.isFinite(t)&&t>0;cell.querySelector('strong').textContent=nut31Fmt(n,i?1:0)+unit;cell.querySelector('span').textContent=valid?'/ '+nut31Fmt(t,i?1:0)+unit:'Sans cible';cell.querySelector('i').style.width=valid?Math.max(0,Math.min(100,100*n/t))+'%':'0%'});
+ $('nutritionFoodCount').textContent=nut31Plan.meals.filter(m=>m.checked).length+' / '+nut31Plan.meals.length+' validés';
+}
+function nut125EnhanceLoggedMeal(card,head,rows,foot,validateWrap,state,m){
+ card.classList.add('nut125-collapsible');
+ const title=head.querySelector('.nut31-meal-title');
+ const subtitle=title.querySelector('span');subtitle.textContent=state.checked?'Repas consommé':'À consommer';
+ const top=document.createElement('div');top.className='nut125-headbar';top.append(validateWrap);
+ const main=document.createElement('button');main.type='button';main.className='nut125-main';
+ const titleWrap=document.createElement('div');titleWrap.className='nut125-title';titleWrap.append(title);
+ const meta=document.createElement('div');meta.className='nut125-meta';
+ const kcal=document.createElement('strong');kcal.className='nut125-kcal';kcal.id='nut125Kcal-'+m.id;kcal.textContent=nut31Fmt(nut31Summation(state.foods).kcal)+' kcal';
+ const toggle=document.createElement('span');toggle.className='nut125-toggle';toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ meta.append(kcal,toggle);main.append(titleWrap,meta);top.append(main);
+ const body=document.createElement('div');body.className='nut125-body';body.id='nut125Body-'+m.id;main.setAttribute('aria-controls',body.id);
+ const tools=card.querySelector('.nut34-meal-tools'),add=card.querySelector('.nut31-add');if(tools)body.append(tools);body.append(rows,foot);if(add)body.append(add);
+ if(!nut31Editing){const edit=document.createElement('button');edit.type='button';edit.className='nut125-edit';edit.textContent='✎ Modifier ce repas';edit.onclick=()=>{nut125OpenMeals.add(m.id);nut31Editing=true;nut31Render()};body.append(edit)}
+ head.remove();card.append(top,body);
+ const refresh=()=>{const open=nut125OpenMeals.has(m.id);body.hidden=!open;main.setAttribute('aria-expanded',String(open))};
+ main.onclick=()=>{if(nut125OpenMeals.has(m.id))nut125OpenMeals.delete(m.id);else nut125OpenMeals.add(m.id);refresh()};refresh();
+}
+
 function nut31Render(){const container=$('nutritionMeals');container.replaceChildren();$('nutritionEditToggle').textContent=nut31Editing?'✓ Terminer':'✎ Modifier cette journée';$('nutritionEditToggle').classList.toggle('active',nut31Editing);$('nutritionEditToggle').setAttribute('aria-pressed',String(nut31Editing));$('nutritionEditInfo').hidden=!nut31Editing;$('nutritionResetRow').hidden=true; $('nutritionCreateArea').hidden=!nut31Editing; $('nutritionDayTag').textContent=(nut46View==='editor'?'✦ Modèle':'☘ Journée')+' · '+nut31Plan.meals.length+' repas';
  if(!nut31Plan.meals.length){const empty=document.createElement('p');empty.className='nut34-empty-meals';empty.textContent='Aucun repas dans cette journée. Ajoute ton premier repas avec le mode édition.';container.append(empty)}
  for(const state of nut31Plan.meals){const defaults=nut31Meta.find(m=>m.id===state.id);const m={id:state.id,title:state.title||defaults?.title||'Repas personnalisé',icon:defaults?.icon||'✦',time:defaults?.time||'Repas personnalisé'};const card=document.createElement('section');card.className='nut31-meal'+(state.checked?' done':'');card.setAttribute('aria-label',m.title);
@@ -5593,8 +5696,8 @@ function nut31Render(){const container=$('nutritionMeals');container.replaceChil
   const del=document.createElement('button');del.type='button';del.className='nut31-remove';del.setAttribute('aria-label','Supprimer '+food.name);del.textContent='×';del.onclick=()=>{state.foods.splice(i,1);nut31Save();nut31Render()};right.append(amt,del)
  }else{amt.textContent=nut31Fmt(line.grams)+' g';right.append(amt)}row.append(left,right,stats);rows.append(row)});
  card.append(rows);const foot=document.createElement('div');foot.className='nut31-meal-foot';const mac=document.createElement('span');mac.id='nut31MealMacros-'+m.id;foot.append(mac);card.append(foot);
- const validateWrap=document.createElement('div');validateWrap.className='nut31-validate-wrap';const validate=document.createElement('label');validate.className='nut31-validate'+(state.checked?' checked':'');const check=document.createElement('input');check.type='checkbox';check.checked=!!state.checked;check.setAttribute('aria-label','Valider le repas '+m.title);const checkBox=document.createElement('span');checkBox.className='nut31-validate-box';const checkText=document.createElement('span');checkText.className='nut31-validate-text';checkText.textContent=state.checked?'Repas validé':'Valider ce repas';check.addEventListener('change',()=>{state.checked=check.checked;checkText.textContent=state.checked?'Repas validé':'Valider ce repas';validate.classList.toggle('checked',state.checked);card.classList.toggle('done',state.checked);nut31Save()});validate.append(check,checkBox,checkText);validateWrap.append(validate);if(nut46View!=='editor')card.append(validateWrap);
- if(nut31Editing){const add=document.createElement('button');add.className='nut31-add';add.type='button';add.textContent='+ Ajouter un aliment';add.onclick=()=>nut31OpenPicker(m.id);card.append(add)}if(nut46View==='editor'&&nut31Editing)nut115EnhanceMeal(card,head,rows,foot,mac,m);container.append(card);
+ const validateWrap=document.createElement('div');validateWrap.className='nut31-validate-wrap';const validate=document.createElement('label');validate.className='nut31-validate'+(state.checked?' checked':'');const check=document.createElement('input');check.type='checkbox';check.checked=!!state.checked;check.setAttribute('aria-label','Valider le repas '+m.title);const checkBox=document.createElement('span');checkBox.className='nut31-validate-box';const checkText=document.createElement('span');checkText.className='nut31-validate-text';checkText.textContent=state.checked?'Repas validé':'Valider ce repas';check.addEventListener('change',()=>{state.checked=check.checked;checkText.textContent=state.checked?'Repas validé':'Valider ce repas';validate.classList.toggle('checked',state.checked);card.classList.toggle('done',state.checked);const sub=card.querySelector('.nut125-title .nut31-meal-title span');if(sub)sub.textContent=state.checked?'Repas consommé':'À consommer';nut31Save();nut125UpdateSummary()});validate.append(check,checkBox,checkText);validateWrap.append(validate);if(nut46View!=='editor')card.append(validateWrap);
+ if(nut31Editing){const add=document.createElement('button');add.className='nut31-add';add.type='button';add.textContent='+ Ajouter un aliment';add.onclick=()=>nut31OpenPicker(m.id);card.append(add)}if(nut46View==='editor'&&nut31Editing)nut115EnhanceMeal(card,head,rows,foot,mac,m);else if(nut46View!=='editor')nut125EnhanceLoggedMeal(card,head,rows,foot,validateWrap,state,m);container.append(card);
  }
  nut31TotalsRender();
 }
@@ -5628,7 +5731,7 @@ function nut63CreateMeal(){
  const typed=$('nutritionNewMealName').value.trim().replace(/\s+/g,' ').slice(0,45);
  const title=typed||('Repas '+(nut31Plan.meals.length+1));
  const id='custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
- nut31Plan.meals.push({id,title,checked:false,foods:[]});
+ nut31Plan.meals.push({id,title,checked:false,foods:[]});if(nut46View==='calendar')nut125OpenMeals.add(id);
  nut31Save();nut34CloseNewForm();nut31Render();
  const created=[...$('nutritionMeals').children].at(-1);
  created?.scrollIntoView({block:'nearest',behavior:'smooth'});
