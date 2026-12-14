@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V121</title>
+  <title>UTS Coaching App — V122</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2661,6 +2661,12 @@ html.uts-premium .home-screen .home-profile-area{display:flex;flex-direction:col
 .uts121-premium-signature svg{width:10px;height:10px;flex:none;}
 .uts121-landscape{position:absolute;bottom:0;right:0;width:65%;height:68%;pointer-events:none;z-index:0;}
 html.uts-premium .home-screen .intro .date svg{flex:none;}
+/* V122 — Signature Premium du profil, assortie à l’accueil. */
+html.uts-premium .prof50-hero{position:relative;isolation:isolate;overflow:hidden;border-color:#d7c198;}
+html.uts-premium .prof50-hero .prof50-avatar,html.uts-premium .prof50-hero-copy{position:relative;z-index:1;}
+html.uts-premium .prof50-hero-copy{padding-right:0;}
+html.uts-premium .prof50-hero-copy small{padding-right:88px;min-height:19px;line-height:19px;}
+.uts122-profile-signature{position:absolute;top:12px;right:12px;z-index:2;}
 </style>
 </head>
 <body>
@@ -2743,7 +2749,7 @@ html.uts-premium .home-screen .intro .date svg{flex:none;}
 
 <main class="screen prof50-screen" id="profileScreen" hidden>
   <header class="prof50-nav"><button type="button" class="prof50-back" id="prof50Back" aria-label="Retour à l’accueil">‹</button><h1>Profil</h1><span aria-hidden="true"></span></header>
-  <section class="prof50-hero" aria-label="Aperçu du profil"><div class="prof50-avatar" id="prof50Avatar" aria-hidden="true">R</div><div class="prof50-hero-copy"><small>Mon compte</small><strong id="prof50PreviewName">Roger</strong><span>Profil personnalisable</span></div></section>
+  <section class="prof50-hero" aria-label="Aperçu du profil"><svg class="uts121-landscape" data-premium-only aria-hidden="true" viewBox="0 0 240 80" preserveAspectRatio="none"><path d="M0 80 Q55 75 112 55 T185 27 Q211 15 240 40 V80Z" fill="#b5dee5" opacity=".22"/><path d="M0 80 Q85 78 142 62 T203 47 Q223 44 240 52 V80Z" fill="#83c6cd" opacity=".23"/><path d="M15 79 C95 80 134 72 175 57 S220 40 240 48" fill="none" stroke="#c6a35e" stroke-opacity=".8" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span class="uts121-premium-signature uts122-profile-signature" data-premium-only><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C8.8 4.6 11.4 7.2 16 8 11.4 8.8 8.8 11.4 8 16 7.2 11.4 4.6 8.8 0 8 4.6 7.2 7.2 4.6 8 0Z"/></svg>PREMIUM</span><div class="prof50-avatar" id="prof50Avatar" aria-hidden="true">R</div><div class="prof50-hero-copy"><small>Mon compte</small><strong id="prof50PreviewName">Roger</strong><span>Profil personnalisable</span></div></section>
   <section class="prof50-card" aria-labelledby="prof50InfoTitle">
    <div class="prof50-card-head"><i aria-hidden="true">✎</i><strong id="prof50InfoTitle">Mes informations</strong></div>
    <form id="prof50Form" novalidate>
