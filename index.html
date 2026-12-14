@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V120</title>
+  <title>UTS Coaching App — V121</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2653,6 +2653,14 @@ html:not(.uts-premium) #trainingLibraryScreen .t41-library-actions,html:not(.uts
 #uts120Premium:focus-visible{outline:2px solid #379edb;outline-offset:3px;}
 #uts120PremiumStatus{margin:8px 0 0;font-size:11px;color:#527e8a;line-height:1.4;}
 #uts120MySessions{margin:12px 0;}
+/* V121 — Signature Premium de la carte d’accueil. */
+html.uts-premium .home-screen .home-hero{border-color:#d7c198;overflow:hidden;box-shadow:0 6px 17px #174e6410;}
+html.uts-premium .home-screen .home-hero .intro{position:relative;z-index:1;}
+html.uts-premium .home-screen .home-profile-area{display:flex;flex-direction:column;align-items:flex-end;gap:7px;}
+.uts121-premium-signature{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:4px 7px;border:1px solid #d9be85;border-radius:999px;background:linear-gradient(120deg,#fffaf0,#f3e5c3);color:#896521;font-size:9px;font-weight:800;letter-spacing:.65px;line-height:1.2;}
+.uts121-premium-signature svg{width:10px;height:10px;flex:none;}
+.uts121-landscape{position:absolute;bottom:0;right:0;width:65%;height:68%;pointer-events:none;z-index:0;}
+html.uts-premium .home-screen .intro .date svg{flex:none;}
 </style>
 </head>
 <body>
@@ -2670,8 +2678,10 @@ html:not(.uts-premium) #trainingLibraryScreen .t41-library-actions,html:not(.uts
    <div class="app-body">
     <main class="screen home-screen" id="homeScreen">
      <div class="home-hero">
+      <svg class="uts121-landscape" data-premium-only aria-hidden="true" viewBox="0 0 240 80" preserveAspectRatio="none"><path d="M0 80 Q55 75 112 55 T185 27 Q211 15 240 40 V80Z" fill="#b5dee5" opacity=".22"/><path d="M0 80 Q85 78 142 62 T203 47 Q223 44 240 52 V80Z" fill="#83c6cd" opacity=".23"/><path d="M15 79 C95 80 134 72 175 57 S220 40 240 48" fill="none" stroke="#c6a35e" stroke-opacity=".8" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
       <div class="intro"><div class="date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Samedi 14 novembre 2026</span></div><h1>Bonjour, <span id="prof50Greeting">Roger</span></h1><p>Un jour de plus pour progresser.</p></div>
       <div class="home-profile-area">
+       <span class="uts121-premium-signature" data-premium-only><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C8.8 4.6 11.4 7.2 16 8 11.4 8.8 8.8 11.4 8 16 7.2 11.4 4.6 8.8 0 8 4.6 7.2 7.2 4.6 8 0Z"/></svg>PREMIUM</span>
        <button type="button" class="home-profile-button" id="profileButton" aria-label="Ouvrir mon profil">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5.8 19c.4-3.7 2.7-5.5 6.2-5.5s5.8 1.8 6.2 5.5"/></svg>
        </button>
