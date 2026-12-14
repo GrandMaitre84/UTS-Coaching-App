@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V110</title>
+  <title>UTS Coaching App — V111</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2514,6 +2514,12 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
 #bottomTabs{position:fixed;left:0;right:0;bottom:0;width:100%;height:var(--uts-nav-height);margin:0 auto;z-index:12;padding:5px max(7px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px));}
 .device-screen:has(> #bottomTabs:not([hidden])) > .app-body{margin-bottom:var(--uts-nav-height);}
 @media(min-width:768px) and (hover:hover) and (pointer:fine){#bottomTabs{max-width:558px;}}
+/* V111 — Mise à jour depuis le profil. */
+#utsUpdateButton{min-height:46px;color:#167e82;border-color:#c4e7e1;background:linear-gradient(110deg,#edf9ff,#e6faf3);font-size:12px;}
+#utsUpdateButton svg{width:17px;height:17px;flex:none;}
+#utsUpdateButton:disabled{opacity:.65;cursor:wait;}
+.uts-update-version,.uts-update-status{text-align:center;color:#7895a2;font-size:10px;line-height:1.5;margin:8px 0 0;}
+.uts-update-status{color:#527a8c;font-size:11px;}
 </style>
 </head>
 <body>
@@ -2612,7 +2618,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
    <div id="prof50SaveState" class="prof50-save-state" role="status" aria-live="polite">Enregistrement automatique activé</div>
   </section>
   <p class="prof50-privacy">Dans cette maquette, tes informations restent enregistrées uniquement dans ce navigateur. Elles ne sont pas encore synchronisées avec un compte.</p>
-  <button type="button" id="logoutButton" class="prof50-exit"><span aria-hidden="true">↗</span> Se déconnecter</button>
+  <button type="button" id="utsUpdateButton" class="prof50-exit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0 0V3m0 6h6m-5 4a8 8 0 0 0 14 5l3-3m0 0v6m0-6h-6"/></svg><span id="utsUpdateLabel">Mettre à jour l’application</span></button>
+  <p class="uts-update-version" id="utsUpdateVersion"></p>
+  <p class="uts-update-status" id="utsUpdateStatus" role="status" aria-live="polite" hidden></p>
  </main>
 
 <main class="screen training-screen" id="trainingScreen" hidden>
@@ -3090,7 +3098,6 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
       <div id="nut46EditorBottom" hidden><p class="nut46-editor-hint">Les modifications de ce modèle s’appliqueront aux journées futures non commencées. Les jours déjà suivis ne seront pas écrasés.</p><div class="nut46-editor-actions"><button type="button" class="nut46-secondary" id="nut46CancelEditor">Annuler</button><button type="button" class="nut46-primary" id="nut46SaveDay">✓ Enregistrer la journée</button></div></div>
       </div>
     </main>
-    <main class="screen signscreen" id="signedScreen" hidden><div class="signed-icon">🔒</div><h2>Session terminée</h2><p>Déconnexion simulée pour cette maquette : aucune session réelle n'a été modifiée.</p><button class="primary" id="reconnectButton">Revenir à l'accueil</button></main>
    </div>
    <div class="wfoot" id="workoutFooter" hidden><button id="workoutNext">Exercice suivant →</button><button class="wfinish" id="workoutFinish">✓ Terminer la séance</button></div>
    <nav class="bottom-tabs" id="bottomTabs" aria-label="Navigation principale">
@@ -3148,7 +3155,6 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
   </div>
   <div class="overlay" id="tutorialOverlay" hidden><div class="dialog wmodal-card" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle"><h2 id="tutorialTitle">Tutoriel de l'exercice</h2><p id="tutorialText">À ajouter au programme.</p><div class="dialog-actions"><button class="confirm" id="closeTutorial">Fermer</button></div></div></div>
   <div class="wtoast" id="workoutToast" role="status" hidden>✓ Séance sauvegardée</div>
-  <div class="overlay" id="logoutOverlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle">Se déconnecter ?</h2><p>Cette action est uniquement simulée dans le prototype.</p><div class="dialog-actions"><button class="cancel" id="cancelButton">Annuler</button><button class="confirm" id="confirmButton">Se déconnecter</button></div></div></div>
   <div class="badge-overlay" id="badgeOverlay" hidden>
    <div class="badge-dialog" role="dialog" aria-modal="true" aria-labelledby="badgeDialogTitle" aria-describedby="badgeDialogDescription">
     <button class="badge-dialog-x" id="badgeDialogX" type="button" aria-label="Fermer">×</button>
@@ -3209,7 +3215,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const screens=['homeScreen','dailyCheckinScreen','profileScreen','trainingScreen','trainingLibraryScreen','trainingEditorScreen','exerciseLibraryScreen','exerciseDetailScreen','workoutScreen','recapScreen','nutritionScreen','signedScreen','academyScreen','academyPlayerScreen','academyResourcesScreen','academyPdfScreen','suiviScreen','trackingDetailScreen','trackingTrainingScreen','trackingPerformancesScreen','trackingBadgesScreen','cycleScreen','parcoursScreen'];
+const screens=['homeScreen','dailyCheckinScreen','profileScreen','trainingScreen','trainingLibraryScreen','trainingEditorScreen','exerciseLibraryScreen','exerciseDetailScreen','workoutScreen','recapScreen','nutritionScreen','academyScreen','academyPlayerScreen','academyResourcesScreen','academyPdfScreen','suiviScreen','trackingDetailScreen','trackingTrainingScreen','trackingPerformancesScreen','trackingBadgesScreen','cycleScreen','parcoursScreen'];
 const scroll=document.querySelector('.app-body');
 const WORKOUT_KEY='coaching-prototype-session-v5';
 const LEGACY_KEY='coaching-prototype-session-v4';
@@ -3224,7 +3230,7 @@ const weekdays=['L','M','M','J','V','S','D'];
 const longDate=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const monthName=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'});
 const shortMonth=new Intl.DateTimeFormat('fr-FR',{month:'long'});
-let selected=new Date(),monthOpen=false,activeWorkout='',previousFocus=null,activeEx=0;selected.setHours(12,0,0,0);
+let selected=new Date(),monthOpen=false,activeWorkout='',activeEx=0;selected.setHours(12,0,0,0);
 let exerciseData=demoExercises.map(e=>({...e,sets:e.sets.map(s=>({...s}))}));
 let timerRemaining=180000,timerUntil=null,timerInterval=null;
 let toastTimeout=null;
@@ -3609,7 +3615,7 @@ function syncPlanning(){} // V42 : planning entièrement alimenté par les séan
 function showScreen(id){
  screens.forEach(s=>$(s).hidden=s!==id);
  $('workoutFooter').hidden=id!=='workoutScreen';
- const hideNav=id==='workoutScreen'||id==='recapScreen'||id==='signedScreen'||id==='academyPlayerScreen'||id==='academyPdfScreen'||id==='dailyCheckinScreen';
+ const hideNav=id==='workoutScreen'||id==='recapScreen'||id==='academyPlayerScreen'||id==='academyPdfScreen'||id==='dailyCheckinScreen';
  $('bottomTabs').hidden=hideNav;
  const active=id==='homeScreen'||id==='dailyCheckinScreen'||id==='profileScreen'||id==='trainingScreen'||id==='trainingLibraryScreen'||id==='trainingEditorScreen'||id==='exerciseLibraryScreen'||id==='exerciseDetailScreen'||id==='nutritionScreen'?'accueil':id==='parcoursScreen'?'parcours':(id==='academyScreen'||id==='academyPlayerScreen'||id==='academyResourcesScreen'||id==='academyPdfScreen')?'academie':'suivi';
  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===active;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
@@ -3787,12 +3793,20 @@ $('jumpDate').onchange=e=>{if(e.target.value)selectDate(parseISO(e.target.value)
 $('nutritionBack').onclick=()=>showScreen('homeScreen');
 $('profileButton').onclick=()=>{prof50Render();showScreen('profileScreen')};
 $('prof50Back').onclick=()=>showScreen('homeScreen');
-$('logoutButton').onclick=()=>{previousFocus=$('logoutButton');$('logoutOverlay').hidden=false;$('cancelButton').focus()};
-function closeModal(){$('logoutOverlay').hidden=true;previousFocus?.focus()}
-$('cancelButton').onclick=closeModal;$('confirmButton').onclick=()=>{$('logoutOverlay').hidden=true;showScreen('signedScreen')};
-$('reconnectButton').onclick=()=>showScreen('homeScreen');
-$('logoutOverlay').onclick=e=>{if(e.target===$('logoutOverlay'))closeModal()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('profileScreen').hidden){showScreen('homeScreen');$('profileButton').focus();}if(!$('logoutOverlay').hidden)closeModal();if(!$('tutorialOverlay').hidden)closeTutorial();}});
+$('utsUpdateVersion').textContent='UTS Coaching App · '+(document.title.match(/V\d+/)||['Version actuelle'])[0];
+$('utsUpdateButton').onclick=async()=>{
+ const btn=$('utsUpdateButton'),label=$('utsUpdateLabel'),status=$('utsUpdateStatus');
+ status.hidden=true;
+ if(!/^https?:$/.test(location.protocol)){status.textContent='Ouvre la version en ligne pour rechercher les mises à jour.';status.hidden=false;return;}
+ btn.disabled=true;label.textContent='Mise à jour en cours…';
+ try{
+  const url=new URL(location.href);url.searchParams.set('uts_update',String(Date.now()));url.hash='';
+  const response=await fetch(url.href,{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  location.replace(url.href);
+ }catch(err){btn.disabled=false;label.textContent='Mettre à jour l’application';status.textContent='Connexion indisponible. Réessaie dans un instant.';status.hidden=false;}
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('profileScreen').hidden){showScreen('homeScreen');$('profileButton').focus();}if(!$('tutorialOverlay').hidden)closeTutorial();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&sessionMeta.activeSince!==null){pauseElapsed();storeProgress();}else if(!document.hidden&&!sessionMeta.finishedAt&&!$('workoutScreen').hidden){resumeElapsed();}});
 window.addEventListener('pagehide',()=>{pauseElapsed();storeProgress()});
 
