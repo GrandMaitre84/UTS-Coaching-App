@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V139</title>
+  <title>UTS Coaching App — V140</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2882,6 +2882,66 @@ html:not(.uts-premium) #homeScreen .home-hero{
 @media(max-height:760px) and (max-width:430px){
  #academyScreen .academy-category-head,#academyResourcesScreen .academy-category-head{min-height:60px;padding-block:6px}
 }
+
+/* V140 — Bilan du jour : même identité glacier/menthe que les autres espaces. */
+#dailyCheckinScreen .check88-top{
+ position:relative;isolation:isolate;overflow:hidden;min-height:84px;
+ padding:14px 8px;gap:6px;border:1px solid #ccecf2;border-radius:20px;
+ background:linear-gradient(116deg,#d9ebff 0%,#e0f6ff 46%,#c9f5e7 100%);
+ box-shadow:0 8px 19px #22647a15;margin-bottom:14px;
+}
+#dailyCheckinScreen .check88-top::before,#dailyCheckinScreen .check88-top::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ right:-20%;bottom:-90px;width:95%;height:145px;background:#76dcca30;transform:rotate(-8deg);
+}
+#dailyCheckinScreen .check88-top::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb23;transform:none}
+#dailyCheckinScreen .check88-top small{color:#197f84}
+#dailyCheckinScreen .check88-top strong{font-size:23px;line-height:1.15;color:#16364b}
+#dailyCheckinScreen .check88-back{background:#ffffffdf;border-color:#d3e5ea}
+#check88Question{
+ --q-ink:#168b85;--q-icon:#50cdb6;--q-icon-light:#9aeed8;
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,#fbfefe 4%,#edf9fc 53%,#e9faf3 100%);
+ border-color:#b9e9df;box-shadow:0 8px 22px #1c577d10;
+}
+#check88Question::before,#check88Question::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;
+ width:82%;height:115px;right:-20%;bottom:-84px;border-radius:50%;
+ transform:rotate(-19deg);background:#a1eed75e;
+}
+#check88Question::after{width:62%;height:112px;right:-16%;bottom:-71px;background:#79e4c450;transform:rotate(-29deg)}
+#check88Question[data-question="sleepQuality"],#check88Question[data-question="bedtime"]{--q-icon:#79a4df;--q-icon-light:#c8ddfa;--q-ink:#517db1}
+#check88Question[data-question="wakeTime"],#check88Question[data-question="energy"]{--q-icon:#e6ab4e;--q-icon-light:#ffe0a5;--q-ink:#9b702c}
+#check88Question[data-question="dietAdherence"],#check88Question[data-question="digestion"]{--q-icon:#68c895;--q-icon-light:#b7efd2;--q-ink:#288860}
+#check88Question[data-question="session"]{--q-icon:#8b91db;--q-icon-light:#d6d6fa;--q-ink:#6667a9}
+#check88Question[data-question="steps"]{--q-icon:#58b9da;--q-icon-light:#b7e8f5;--q-ink:#287d98}
+#check88Question .check140-question-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+#check88Question .check140-icon{
+ display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;
+ color:#fff;background:linear-gradient(145deg,var(--q-icon-light),var(--q-icon));box-shadow:0 4px 10px #2c8e851c;
+}
+#check88Question .check140-icon svg{width:25px;height:25px}
+#check88Question .check140-question-copy{flex:1;min-width:0;border-left:1px solid #cde6e9;padding-left:12px}
+#check88Question #check88Eyebrow{text-align:left;margin:0 0 6px;color:var(--q-ink);font-weight:850}
+#check88Question #check88Title{text-align:left;margin:0;font-size:20px;line-height:1.22;color:#15364b}
+#check88Question #check88Help{text-align:center;color:#537d90;margin:0 0 17px}
+#check88Question .check88-input-wrap{gap:5px}
+#check88Question .check88-number,#check88Question .check88-time{
+ min-width:0;max-width:100%;background:#ffffffeb;border-color:#bdd8e2;box-shadow:0 2px 8px #185c7509;
+}
+#check88Question .check88-input-wrap:has(.check88-unit) .check88-number{width:min(100%,190px);flex:0 1 190px}
+#check88Question .check88-unit{height:56px;display:grid;place-items:center;padding:0 13px;border-radius:14px;background:#d9f4efb5;color:#407987}
+#check88Question .check88-choice,#check88Question .check88-session-choice{background:#ffffffe0;border-color:#d5e8ec;box-shadow:0 2px 7px #1c577d08}
+#check88Question .check88-choice[aria-pressed="true"],#check88Question .check88-session-choice[aria-pressed="true"]{background:linear-gradient(125deg,#e4f7ff,#d6f9e9);border-color:#55c6bd;color:#187e80}
+#dailyCheckinScreen .check88-next{background:linear-gradient(110deg,#a0e4f5,#92ebd1)}
+@media(max-width:350px){
+ #dailyCheckinScreen .check88-top strong{font-size:21px}
+ #check88Question .check140-question-head{gap:9px}
+ #check88Question .check140-icon{width:38px;height:38px;border-radius:11px}
+ #check88Question .check140-question-copy{padding-left:9px}
+ #check88Question #check88Title{font-size:18px}
+ #check88Question .check88-unit{height:54px;padding-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -2937,8 +2997,11 @@ html:not(.uts-premium) #homeScreen .home-hero{
   <div class="check88-progress-track" id="check88Progress" role="progressbar" aria-label="Questions parcourues" aria-valuemin="0" aria-valuemax="9" aria-valuenow="1"><span id="check88ProgressFill"></span></div>
  </section>
  <section class="check88-card" id="check88Question" aria-live="polite">
-  <span class="check88-eyebrow" id="check88Eyebrow">TON BILAN QUOTIDIEN</span>
-  <h1 id="check88Title">Quel est ton poids ?</h1>
+  <div class="check140-question-head">
+   <span class="check140-icon" aria-hidden="true"><svg id="check140Icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 10a5 5 0 0 1 10 0m-5 0 2-3"/></svg></span>
+   <div class="check140-question-copy"><span class="check88-eyebrow" id="check88Eyebrow">TON BILAN QUOTIDIEN</span>
+   <h1 id="check88Title">Quel est ton poids ?</h1></div>
+  </div>
   <p id="check88Help">Renseigne ton poids en kilogrammes.</p>
   <div id="check88Control"></div>
   <p class="check88-error" id="check88Error" role="alert" hidden></p>
@@ -5930,6 +5993,21 @@ function check88Render(){
  $('check88Progress').setAttribute('aria-valuenow',String(check88Index+1));
  $('check88ProgressFill').style.width=((check88Index+1)/9*100)+'%';
  $('check88Title').textContent=q.title;$('check88Help').textContent=q.help;
+ // V140 — Decorative question icons; no change to response logic.
+ const check140Icons={
+  weight:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 10a5 5 0 0 1 10 0m-5 0 2-3"/>',
+  sleepQuality:'<path d="M20.5 15.6A9 9 0 0 1 8.4 3.5 9 9 0 1 0 20.5 15.6Z"/><path d="M17 3v4m-2-2h4"/>',
+  bedtime:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  wakeTime:'<path d="M3 17h18M5 21h14M7 17a5 5 0 0 1 10 0M12 3v3M4 8l2 2m12 0 2-2M2 13h3m14 0h3"/>',
+  energy:'<path d="M13 2 4 13h7l-1 9 10-12h-7l1-8Z"/>',
+  dietAdherence:'<path d="M20 4C7 3 3 9 5 15s12 6 15-11Z"/><path d="M4 21 15 10"/>',
+  digestion:'<path d="M10 3v5c0 2-3 2-4 0-2 1-3 4-3 6a7 7 0 0 0 7 7h2a8 8 0 0 0 8-8c0-4-2-6-5-6v3c0 2-2 3-3 1V3"/>',
+  session:'<path d="M6.5 6.5v11M4 8v8m13.5-9.5v11M20 8v8M6.5 12h11"/>',
+  steps:'<path d="M3 15c4 0 5-2 6-7l4 3 3 3 4 1c1 .4 1 2 1 4H3zM10 11l-2 2m5-1-2 2M3 17h18"/>'
+ };
+ $('check88Question').dataset.question=q.key;
+ $('check140Icon').innerHTML=check140Icons[q.key]||'';
+
  $('check88Eyebrow').textContent='QUESTION '+String(check88Index+1).padStart(2,'0')+' / 09';
  $('check88Error').hidden=true;
  const container=$('check88Control');container.replaceChildren();
