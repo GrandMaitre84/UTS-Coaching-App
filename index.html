@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V140</title>
+  <title>UTS Coaching App — V141</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2942,6 +2942,10 @@ html:not(.uts-premium) #homeScreen .home-hero{
  #check88Question #check88Title{font-size:18px}
  #check88Question .check88-unit{height:54px;padding-inline:10px}
 }
+
+/* V141 — Bilan : réponses de la séance centrées, sans pastilles radio. */
+#check88Question[data-question="session"] .check88-session-choice{justify-content:center;text-align:center;gap:0}
+#check88Question[data-question="session"] .check88-session-choice::before{content:none;display:none}
 </style>
 </head>
 <body>
