@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V131</title>
+  <title>UTS Coaching App — V132</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3001,7 +3001,6 @@ html.uts-premium .prof50-hero .prof50-avatar{box-shadow:0 0 0 1px #c9a65e,0 0 0 
  <p id="acad43Notice" class="acad43-notice" role="status" aria-live="polite"></p>
  <div id="acad43Categories" aria-label="Catégories de ressources"></div>
  <p class="acad43-note">Les fiches sont liées aux 13 vidéos de ton parcours. Elles deviennent consultables par le client à la semaine correspondante.</p>
- <input type="file" id="acad43PdfInput" accept=".pdf,application/pdf" hidden aria-label="Choisir une fiche PDF">
 </main>
 <main class="screen acad43-pdf-screen" id="academyPdfScreen" hidden>
  <header class="acad43-top"><button type="button" id="acad43PdfBack" class="acad43-back" aria-label="Retour aux ressources">‹</button><h1>Ma fiche PDF</h1><span aria-hidden="true"></span></header>
@@ -4237,7 +4236,7 @@ const ACA43_STATIC_PDFS = Object.freeze({
 const ACA43_DB_NAME='coaching-academy-pdfs-v43';
 const ACA43_STORE_NAME='fiches';
 const acad43Files=new Map();
-let acad43Coach=false,acad43OpenCategory='',acad43UploadKey='',acad43ViewerUrl=null,acad43ViewerKey='';
+let acad43OpenCategory='',acad43ViewerUrl=null,acad43ViewerKey='';
 function acad43Db(){return new Promise((resolve,reject)=>{
  try{if(!('indexedDB' in window)){reject(new Error('Stockage local indisponible'));return}
  const req=indexedDB.open(ACA43_DB_NAME,1);
@@ -4249,13 +4248,7 @@ async function acad43Load(){
  try{const db=await acad43Db();const all=await new Promise((resolve,reject)=>{const tx=db.transaction(ACA43_STORE_NAME,'readonly');const req=tx.objectStore(ACA43_STORE_NAME).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});db.close();
  for(const f of all){if(f?.key&&f?.blob instanceof Blob)acad43Files.set(f.key,f)}
  acad43Render();
- }catch(e){$('acad43Notice').textContent='Stockage permanent indisponible dans ce navigateur : les PDF ajoutés pourront être consultés pendant cette session.'}
-}
-async function acad43Put(entry){
- const db=await acad43Db();try{await new Promise((resolve,reject)=>{const tx=db.transaction(ACA43_STORE_NAME,'readwrite');tx.objectStore(ACA43_STORE_NAME).put(entry);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}
-}
-async function acad43Delete(key){
- const db=await acad43Db();try{await new Promise((resolve,reject)=>{const tx=db.transaction(ACA43_STORE_NAME,'readwrite');tx.objectStore(ACA43_STORE_NAME).delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}
+ }catch(e){$('acad43Notice').textContent='Les anciennes fiches enregistrées sur cet appareil ne sont pas accessibles.'}
 }
 function acad43Resource(key){
  const entry=acad43Files.get(key);
@@ -4263,7 +4256,6 @@ function acad43Resource(key){
  const path=ACA43_STATIC_PDFS[key];return path?{local:false,path}:null;
 }
 function acad43Title(mod,lesson){return 'Fiche · '+lesson.title}
-function acad43SetNotice(message){$('acad43Notice').textContent=message}
 const aca131PdfIcons={training:'<path d="M6 6v12m-3-9v6m15-9v12m3-9v6M6 12h12M3 12H1m20 0h2"/>',nutrition:'<path d="M12 7C4 2 1 11 5 18c2 4 5 3 7 2 2 1 5 2 7-2 4-7 1-16-7-11Zm0 0c-1-4 1-6 5-6 0 3-2 5-5 6Z"/>',mental:aca130Icons.mental};
 function aca131PdfArt(id){
  return '<svg viewBox="0 0 64 72" focusable="false" aria-hidden="true"><ellipse cx="35" cy="65" rx="25" ry="5" fill="currentColor" opacity=".13"/><g transform="rotate(16 36 35)"><rect x="23" y="12" width="34" height="52" rx="5" fill="#fff" opacity=".68" stroke="currentColor" stroke-opacity=".19"/></g><g transform="rotate(7 31 35)"><rect x="17" y="8" width="36" height="55" rx="5" fill="#fff" stroke="currentColor" stroke-opacity=".15"/><path d="M25 24h19m-19 5h16" stroke="currentColor" opacity=".18"/></g><g transform="rotate(-7 26 35)"><rect x="7" y="5" width="40" height="57" rx="6" fill="#fff" stroke="currentColor" stroke-opacity=".22"/><rect x="12" y="11" width="30" height="15" rx="3" fill="currentColor"/><text x="27" y="21.7" text-anchor="middle" font-size="10" font-weight="850" fill="white" font-family="Arial,sans-serif">PDF</text><g transform="translate(15 32)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+aca131PdfIcons[id]+'</g></g></svg>';
@@ -4286,22 +4278,15 @@ function acad43Render(){
   if(expanded){const detail=document.createElement('div');detail.className='acad43-list';
    for(const lesson of mod.lessons){
     const key=academyLessonKey(mod,lesson),source=acad43Resource(key),unlocked=lesson.week<=academyWeek;
-    const item=document.createElement('article');item.className='acad43-resource-item'+(source?' is-ready':'');
+    const item=document.createElement('article');item.className='acad43-resource-item'+(source&&unlocked?' is-ready':'');
     const bar=document.createElement('div');bar.className='acad43-resource-meta';const week=document.createElement('span');week.className='acad43-week';week.textContent='SEMAINE '+lesson.week;
-    const state=document.createElement('span');state.className='acad43-resource-state';state.textContent=!source?'Fiche à venir':!unlocked&&!acad43Coach?'Disponible semaine '+lesson.week:'PDF disponible';bar.append(week,state);
+    const state=document.createElement('span');state.className='acad43-resource-state';state.textContent=!unlocked?'Disponible semaine '+lesson.week:!source?'Fiche à venir':'PDF disponible';bar.append(week,state);
     const h=document.createElement('h3');h.textContent=lesson.title;item.append(bar,h);
-    const acts=document.createElement('div');acts.className='acad43-actions';
-    const read=document.createElement('button');read.type='button';read.textContent=source?'Lire la fiche ↗':'PDF à ajouter';read.className=source?'read':'';read.disabled=!source||(!unlocked&&!acad43Coach);
-    read.onclick=()=>acad43OpenPdf(mod,lesson);acts.append(read);
-    if(acad43Coach){
-     const add=document.createElement('button');add.type='button';add.textContent=source?'Remplacer PDF':'+ Ajouter PDF';add.setAttribute('aria-label','Choisir le PDF pour '+lesson.title);
-     add.onclick=()=>{acad43UploadKey=key;$('acad43PdfInput').click()};acts.append(add);
-     if(acad43Files.has(key)){
-      const del=document.createElement('button');del.type='button';del.className='remove';del.textContent='Supprimer';del.setAttribute('aria-label','Supprimer le PDF de '+lesson.title);
-      del.onclick=async()=>{if(!window.confirm('Supprimer cette fiche PDF ?'))return;acad43Files.delete(key);try{await acad43Delete(key);acad43SetNotice('PDF supprimé de « '+lesson.title+' ».')}catch(e){acad43SetNotice('PDF retiré de cette session, mais la suppression permanente a échoué.')}acad43Render()};acts.append(del)
-     }
+    if(source&&unlocked){
+     const acts=document.createElement('div');acts.className='acad43-actions';
+     const read=document.createElement('button');read.type='button';read.className='read';read.textContent='Ouvrir le PDF ↗';read.setAttribute('aria-label','Ouvrir le PDF : '+lesson.title);
+     read.onclick=()=>acad43OpenPdf(mod,lesson);acts.append(read);item.append(acts);
     }
-    item.append(acts);
     if(source?.local){const f=document.createElement('p');f.className='acad43-filename';f.textContent=source.entry.filename;item.append(f)}
     detail.append(item);
    }
@@ -4312,7 +4297,7 @@ function acad43Render(){
 }
 function acad43ReleaseViewer(){if(acad43ViewerUrl){URL.revokeObjectURL(acad43ViewerUrl);acad43ViewerUrl=null}$('acad43PdfFrame').removeAttribute('src');acad43ViewerKey=''}
 function acad43OpenPdf(mod,lesson){
- const key=academyLessonKey(mod,lesson),source=acad43Resource(key);if(!source||(!acad43Coach&&lesson.week>academyWeek))return;
+ const key=academyLessonKey(mod,lesson),source=acad43Resource(key);if(!source||lesson.week>academyWeek)return;
  acad43ReleaseViewer();acad43ViewerKey=key;
  const url=source.local?(acad43ViewerUrl=URL.createObjectURL(source.entry.blob)):source.path;
  $('acad43PdfMeta').textContent=mod.title.toUpperCase()+' · SEMAINE '+lesson.week;
@@ -4323,17 +4308,6 @@ function acad43OpenPdf(mod,lesson){
 $('academyResourcesButton').onclick=()=>{acad43OpenCategory='';acad43Render();showScreen('academyResourcesScreen')};
 $('acad43Back').onclick=()=>{acad43Render();academyRender();showScreen('academyScreen')};
 $('acad43PdfBack').onclick=()=>{acad43ReleaseViewer();acad43Render();showScreen('academyResourcesScreen')};
-$('acad43PdfInput').addEventListener('change',async e=>{
- const file=e.target.files?.[0],key=acad43UploadKey;e.target.value='';
- if(!file||!key)return;
- if(file.size>25*1024*1024){acad43SetNotice('Le fichier dépasse 25 Mo. Choisis un PDF plus léger.');return}
- if(!file.name.toLowerCase().endsWith('.pdf')){acad43SetNotice('Choisis un fichier au format PDF.');return}
- try{
-  const header=new Uint8Array(await file.slice(0,5).arrayBuffer());if(String.fromCharCode(...header)!=='%PDF-'){acad43SetNotice('Le fichier ne semble pas être un PDF valide.');return}
-  const entry={key,filename:file.name.slice(0,160),blob:file,updatedAt:new Date().toISOString()};acad43Files.set(key,entry);acad43Render();
-  try{await acad43Put(entry);acad43SetNotice('PDF ajouté à la fiche « '+file.name+' » et conservé dans ce navigateur.')}catch(err){acad43SetNotice('PDF disponible durant cette session, mais l’enregistrement permanent a échoué.')}acad43Render();
- }catch(err){acad43SetNotice('Impossible de lire ce PDF. Réessaie avec un autre fichier.')}
-});
 window.addEventListener('pagehide',acad43ReleaseViewer);
 acad43Load();
 
