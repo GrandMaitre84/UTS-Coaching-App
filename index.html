@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V135</title>
+  <title>UTS Coaching App — V136</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2839,6 +2839,26 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #nutritionScreen .v135-nutrition-content span{font-size:12px;color:#5a8296;line-height:1.4}
 #nutritionScreen .v135-nutrition-hero .nutrition-back{position:absolute;top:8px;left:8px;z-index:2;background:#ffffffd9;border-color:#d3e5ea}
 @media(max-width:350px){#nutritionScreen .nutrition-header.v135-nutrition-hero{min-height:94px;padding:16px 43px}#nutritionScreen .v135-nutrition-content span{font-size:11px}}
+
+/* V136 — Bandeau Entraînement assorti à Nutrition et Mon suivi. */
+#trainingScreen .v136-training-hero{
+ position:relative;isolation:isolate;min-height:101px;overflow:hidden;
+ border-radius:20px;display:flex;align-items:center;justify-content:center;
+ padding:40px 14px 15px;border:1px solid #ccecf2;
+ background:linear-gradient(116deg,#e5e5fa 0%,#e0f6ff 46%,#c9f5e7 100%);
+ box-shadow:0 8px 19px rgba(34,100,122,.10);
+}
+#trainingScreen .v136-training-hero::before,#trainingScreen .v136-training-hero::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ right:-20%;bottom:-88px;width:95%;height:145px;background:#76dcca24;transform:rotate(-8deg);
+}
+#trainingScreen .v136-training-hero::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb1a;transform:none}
+#trainingScreen .v136-training-content{display:grid;gap:4px;justify-items:center;text-align:center;min-width:0}
+#trainingScreen .v136-training-content h1{margin:0;font-size:23px;line-height:1.15;font-weight:790;letter-spacing:-.7px;color:#193e57}
+#trainingScreen .v136-training-content>span{font-size:12px;color:#5a8296;line-height:1.4}
+#trainingScreen .v136-training-hero #trainingBack{position:absolute;top:8px;left:8px;z-index:2;width:32px;height:32px;background:#ffffffd9;border-color:#d3e5ea}
+#trainingScreen .v136-training-hero #calendarToggle{position:absolute;top:8px;right:8px;z-index:2;min-height:32px;background:#ffffffd9;border-color:#d3e5ea}
+@media(max-width:350px){#trainingScreen .v136-training-hero{padding-inline:9px}#trainingScreen .v136-training-content>span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -2946,12 +2966,11 @@ html:not(.uts-premium) #homeScreen .home-hero{
  </main>
 
 <main class="screen training-screen" id="trainingScreen" hidden>
-  <header class="training-header">
+  <header class="training-header v136-training-hero">
     <button class="training-back" id="trainingBack" type="button" aria-label="Retour à l'accueil">‹</button>
     <button class="training-mode" id="calendarToggle" aria-expanded="false" aria-controls="monthPanel">Mois ▦</button>
+    <div class="v136-training-content"><h1>Entraînement</h1><span>Ton programme · <span id="trainingMonthTitle">Novembre 2026</span></span></div>
   </header>
-  <div class="training-kicker">Ton programme</div>
-  <h1 class="training-title" id="trainingMonthTitle">Novembre 2026</h1>
   <section class="training-calendar" aria-label="Calendrier des séances">
     <div class="training-weekbar"><button class="training-week-arrow" id="prevWeek" aria-label="Semaine précédente">‹</button><div class="training-range" id="weekRange">9 – 15 novembre</div><button class="training-week-arrow" id="nextWeek" aria-label="Semaine suivante">›</button></div>
     <div class="training-days" id="trainingWeekDays" role="group" aria-label="Choisir un jour"></div>
