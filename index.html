@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V113</title>
+  <title>UTS Coaching App — V114</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2475,6 +2475,52 @@
 .home-screen .home-profile-button{width:39px;height:39px;border-radius:13px;border-color:#cfe8e8;background:#ffffffd9;color:#168b8c;box-shadow:none;}
 .home-screen .summary{margin-top:13px;}
 
+
+/* V114 — Bandeau nutrition compact et fixe dans l’éditeur de journée */
+.nut46-editor #nut114StickySummary[hidden]{display:none!important}
+.nut46-editor #nut114StickySummary{position:sticky;top:0;z-index:9;margin-top:10px;padding:0 0 8px;background:linear-gradient(180deg,#f5fafc 0%,rgba(245,250,252,.97) 76%,rgba(245,250,252,0) 100%)}
+.nut46-editor .nut114-card{background:linear-gradient(135deg,#edf9fe 0%,#f9fdfd 50%,#eefbf5 100%);border:1px solid #d4eceb;border-radius:18px;padding:10px 11px;box-shadow:0 8px 20px rgba(21,90,114,.08)}
+.nut46-editor .nut114-energy{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.nut46-editor .nut114-energy-main{min-width:0}
+.nut46-editor .nut114-energy-main small{display:block;font-size:10px;font-weight:850;letter-spacing:.9px;color:#668e9b;text-transform:uppercase}
+.nut46-editor .nut114-energy-main strong{display:block;margin-top:3px;font-size:20px;line-height:1.1;letter-spacing:-.5px;color:#173d50;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nut46-editor .nut114-energy-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;min-width:0}
+.nut46-editor .nut114-target{font-size:10px;color:#6d8f9b;line-height:1.35}
+.nut46-editor .nut114-target b{color:#2a5568}
+.nut46-editor .nut114-diff{font-size:10.5px;font-weight:850;color:#2f9182;line-height:1.35;max-width:150px}
+.nut46-editor .nut114-diff.is-over{color:#bf7b58}
+.nut46-editor .nut114-energy-track{height:8px;margin-top:8px;border-radius:999px;background:#d6e9ee;overflow:hidden;box-shadow:inset 0 1px 2px rgba(70,128,154,.12)}
+.nut46-editor .nut114-energy-track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#57b5ed,#57ddbd);transition:width .28s}
+.nut46-editor .nut114-energy-track.is-over{background:#f5e7de}
+.nut46-editor .nut114-energy-track.is-over i{background:linear-gradient(90deg,#e5a96d,#ec8873)}
+.nut46-editor .nut114-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.nut46-editor .nut114-macro{min-width:0;padding:8px 8px 7px;border:1px solid #dcebf0;border-radius:14px;background:rgba(255,255,255,.76);display:flex;flex-direction:column;gap:3px}
+.nut46-editor .nut114-macro small{font-size:10px;line-height:1.25;color:#5f8190;font-weight:750}
+.nut46-editor .nut114-macro strong{font-size:14px;line-height:1.1;letter-spacing:-.35px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nut46-editor .nut114-macro .nut114-goal{font-size:9px;line-height:1.25;color:#7c929f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nut46-editor .nut114-macro .nut114-bar{height:6px;border-radius:999px;background:var(--nut114-soft,#e6eef2);overflow:hidden}
+.nut46-editor .nut114-macro .nut114-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--nut114-color,#57ddbd);transition:width .28s}
+.nut46-editor .nut114-macro .nut114-gap{font-size:9px;line-height:1.25;font-weight:840;color:#508a7d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nut46-editor .nut114-macro.is-over .nut114-gap{color:#b87455}
+.nut46-editor .nut114-macro.is-over .nut114-bar{background:#fae9e4}
+.nut46-editor .nut114-macro.is-over .nut114-bar i{background:#e68e73}
+.nut46-editor .nut114-macro.protein{--nut114-color:#4199db;--nut114-soft:#e4f2fc}
+.nut46-editor .nut114-macro.protein strong{color:#4199db}
+.nut46-editor .nut114-macro.carbs{--nut114-color:#22ae8d;--nut114-soft:#dcf5ec}
+.nut46-editor .nut114-macro.carbs strong{color:#22ae8d}
+.nut46-editor .nut114-macro.fats{--nut114-color:#d9a146;--nut114-soft:#fcf0dd}
+.nut46-editor .nut114-macro.fats strong{color:#d9a146}
+.nut46-editor #nut46Details .nut31-overview{display:none!important}
+@media(max-width:365px){
+  .nut46-editor .nut114-card{padding:9px 9px 8px}
+  .nut46-editor .nut114-energy-main strong{font-size:18px}
+  .nut46-editor .nut114-diff{max-width:130px;font-size:10px}
+  .nut46-editor .nut114-macros{gap:6px}
+  .nut46-editor .nut114-macro{padding:7px 6px 6px}
+  .nut46-editor .nut114-macro strong{font-size:13px}
+  .nut46-editor .nut114-macro .nut114-goal,.nut46-editor .nut114-macro .nut114-gap{font-size:8.5px}
+}
+
 </style>
 <style>
 /* V96 — Académie : titre harmonisé avec les pages principales. */
@@ -2527,6 +2573,20 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
 @media (max-width:767px), (pointer:coarse){
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="color"]), textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"]{font-size:16px!important;}
 }
+/* V114 — Résumé sur une ligne, hors de la section d’en-tête pour rester sticky. */
+.nut46-editor #nut114StickySummary{top:0;z-index:10;margin-top:8px;}
+.nut46-editor .nut114-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px 6px;border-radius:14px;}
+.nut46-editor .nut114-macros{display:contents;}
+.nut46-editor .nut114-kcal-cell,.nut46-editor .nut114-macro{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;gap:4px;padding:3px 4px;background:none;border:0;border-radius:0;}
+.nut46-editor .nut114-macro{border-left:1px solid #d5e9e9;}
+.nut46-editor .nut114-energy,.nut46-editor .nut114-energy-side{display:block;text-align:left;}
+.nut46-editor .nut114-energy-main small,.nut46-editor .nut114-macro small{font-size:10px;font-weight:750;line-height:1.2;letter-spacing:0;text-transform:none;color:#5f8190;}
+.nut46-editor .nut114-energy-main strong,.nut46-editor .nut114-macro strong{font-size:14px;line-height:1.15;letter-spacing:-.3px;margin:3px 0 0;white-space:normal;overflow-wrap:anywhere;}
+.nut46-editor .nut114-target,.nut46-editor .nut114-macro .nut114-goal{display:block;font-size:10px;line-height:1.2;white-space:normal;overflow:visible;}
+.nut46-editor .nut114-energy-track,.nut46-editor .nut114-macro .nut114-bar{height:5px;margin:0;margin-top:auto;}
+.nut46-editor .nut114-diff,.nut46-editor .nut114-macro .nut114-gap{display:none;}
+.nut46-editor #nut114StickySummary:has(.nut114-energy-track.is-over) #nut114KcalValue,.nut46-editor .nut114-macro.is-over strong{color:#b87455;}
+@media(max-width:350px){.nut46-editor .nut114-card{gap:2px;padding:7px 4px}.nut46-editor .nut114-kcal-cell,.nut46-editor .nut114-macro{padding-inline:3px}.nut46-editor .nut114-energy-main strong,.nut46-editor .nut114-macro strong{font-size:12px}.nut46-editor .nut114-energy-main small,.nut46-editor .nut114-macro small,.nut46-editor .nut114-target,.nut46-editor .nut114-macro .nut114-goal{font-size:9px}}
 </style>
 </head>
 <body>
@@ -3076,6 +3136,20 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
         <p class="nut46-intro">Crée un modèle avec les repas, aliments et quantités de ton choix.</p>
         <div class="nut46-nameblock"><label for="nut46DayName">Nom de la journée</label><input id="nut46DayName" type="text" maxlength="65" placeholder="Ex. Journée entraînement, Jour de repos…" autocomplete="off" required><small>Le nom sera visible dans le calendrier.</small></div>
       </section>
+        <section id="nut114StickySummary" hidden aria-label="Résumé nutritionnel compact">
+          <div class="nut114-card">
+            <div class="nut114-kcal-cell"><div class="nut114-energy">
+              <div class="nut114-energy-main"><small>Calories</small><strong id="nut114KcalValue">0 kcal</strong></div>
+              <div class="nut114-energy-side"><span class="nut114-target"><b id="nut114KcalTarget">À calculer</b></span><span class="nut114-diff" id="nut114KcalDiff">Objectif à compléter</span></div>
+            </div>
+            <div class="nut114-energy-track" id="nut114KcalTrack" role="progressbar" aria-label="Progression des calories planifiées" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="nut114KcalFill"></i></div></div>
+            <div class="nut114-macros">
+              <div class="nut114-macro protein" id="nut114MacroP"><small>Protéines</small><strong id="nut114ValueP">0 g</strong><span class="nut114-goal" id="nut114GoalP">Cible à calculer</span><div class="nut114-bar"><i id="nut114FillP"></i></div><span class="nut114-gap" id="nut114GapP">—</span></div>
+              <div class="nut114-macro carbs" id="nut114MacroC"><small>Glucides</small><strong id="nut114ValueC">0 g</strong><span class="nut114-goal" id="nut114GoalC">Cible à calculer</span><div class="nut114-bar"><i id="nut114FillC"></i></div><span class="nut114-gap" id="nut114GapC">—</span></div>
+              <div class="nut114-macro fats" id="nut114MacroF"><small>Lipides</small><strong id="nut114ValueF">0 g</strong><span class="nut114-goal" id="nut114GoalF">Cible à calculer</span><div class="nut114-bar"><i id="nut114FillF"></i></div><span class="nut114-gap" id="nut114GapF">—</span></div>
+            </div>
+          </div>
+        </section>
       <div id="nut46Details" hidden>
       <div class="nut31-toolbar"><span class="nut31-day-tag" id="nutritionDayTag">☘ Mes repas</span><button type="button" id="nutritionEditToggle" class="nut31-edit-toggle" aria-pressed="false">✎ Modifier cette journée</button></div>
       <div id="nutritionEditInfo" class="nut31-editinfo" hidden><strong>Mode édition</strong><span>Ajoute, renomme ou supprime tes repas et leurs aliments. Sur une date, tes changements n’affectent pas le modèle original.</span></div>
@@ -5237,7 +5311,7 @@ $('nut112ValidateGoals').onclick=()=>{
  nut55Render();
  nut46SetView('calendar');
 };
-function nut46SetView(view){nut46View=view;const editor=view==='editor',library=view==='library',calendar=view==='calendar',goals=view==='goals';$('nut46CalendarHome').hidden=!calendar;$('nut51Goals').hidden=!goals;$('nut46Library').hidden=!library;$('nut46EditorTop').hidden=!editor;$('nut46Details').hidden=goals||library||(calendar&&!nut46Assigned());$('nut46EditorBottom').hidden=!editor;$('nutritionScreen').classList.toggle('nut46-editor',editor);$('nutritionScreen').classList.toggle('nut51-goals-view',goals);$('nutritionScreen').classList.toggle('nut61-subpage-view',!calendar);$('nut46MealsTitle').textContent=editor?'Repas à composer':'Repas de la journée';$('nutritionEditInfo').querySelector('span').textContent=editor?'Construis ce modèle : nomme tes repas, ajoute tes aliments et ajuste les quantités.':'Les modifications de cette date ne changent pas le modèle de journée enregistré.';
+function nut46SetView(view){nut46View=view;const editor=view==='editor',library=view==='library',calendar=view==='calendar',goals=view==='goals';$('nut46CalendarHome').hidden=!calendar;$('nut51Goals').hidden=!goals;$('nut46Library').hidden=!library;$('nut46EditorTop').hidden=!editor;$('nut46Details').hidden=goals||library||(calendar&&!nut46Assigned());$('nut46EditorBottom').hidden=!editor;$('nut114StickySummary').hidden=!editor;$('nutritionScreen').classList.toggle('nut46-editor',editor);$('nutritionScreen').classList.toggle('nut51-goals-view',goals);$('nutritionScreen').classList.toggle('nut61-subpage-view',!calendar);$('nut46MealsTitle').textContent=editor?'Repas à composer':'Repas de la journée';$('nutritionEditInfo').querySelector('span').textContent=editor?'Construis ce modèle : nomme tes repas, ajoute tes aliments et ajuste les quantités.':'Les modifications de cette date ne changent pas le modèle de journée enregistré.';
  if(calendar){nut31Editing=false;nut46RenderWeek();if(nut46Assigned()){nut31Plan={version:3,meals:nut46Copy(nut46ReadRun().meals)};nut31Render()}}
  else if(library){nut31Editing=false;nut46RenderLibrary()}
  else if(goals){nut31Editing=false;nut51Render();nut52Render()}
@@ -5279,6 +5353,10 @@ function nut31TotalsRender(){
  $('nutritionTotalP').textContent=nut31Fmt(total.p,1)+' g';
  $('nutritionTotalC').textContent=nut31Fmt(total.c,1)+' g';
  $('nutritionTotalF').textContent=nut31Fmt(total.f,1)+' g';
+ if($('nut114KcalValue'))$('nut114KcalValue').textContent=nut31Fmt(total.kcal)+' kcal';
+ if($('nut114ValueP'))$('nut114ValueP').textContent=nut31Fmt(total.p,1)+' g';
+ if($('nut114ValueC'))$('nut114ValueC').textContent=nut31Fmt(total.c,1)+' g';
+ if($('nut114ValueF'))$('nut114ValueF').textContent=nut31Fmt(total.f,1)+' g';
  $('nutritionFoodCount').textContent=nut31Plan.meals.reduce((n,m)=>n+m.foods.length,0)+' aliments';
  const targets=nut58Compute();
  const calorieTarget=targets.target!==null&&Number.isFinite(targets.target)&&targets.target>0?targets.target:null;
@@ -5286,20 +5364,27 @@ function nut31TotalsRender(){
  const energyTrack=$('nutritionEnergyTrack');
  const energyStatus=nut62Gap(total.kcal,calorieTarget,'kcal');
  $('nutritionTargetKcal').textContent=calorieTarget!==null?nut31Fmt(calorieTarget)+' kcal':'À calculer';
+ if($('nut114KcalTarget'))$('nut114KcalTarget').textContent=calorieTarget!==null?'/ '+nut31Fmt(calorieTarget)+' kcal':'Sans cible';
+ if($('nut114KcalDiff')){$('nut114KcalDiff').textContent=energyStatus.label;$('nut114KcalDiff').classList.toggle('is-over',energyStatus.over);}
  energyDiff.textContent=energyStatus.label;
  energyDiff.classList.toggle('is-over',energyStatus.over);
  energyTrack.classList.toggle('is-over',energyStatus.over);
+ if($('nut114KcalTrack'))$('nut114KcalTrack').classList.toggle('is-over',energyStatus.over);
  if(calorieTarget!==null){
   const percent=100*total.kcal/calorieTarget;
   energyPct.textContent=nut31Fmt(percent)+' %';
   energyFill.style.width=Math.min(100,Math.max(0,percent))+'%';
+  if($('nut114KcalFill'))$('nut114KcalFill').style.width=Math.min(100,Math.max(0,percent))+'%';
   energyTrack.setAttribute('aria-valuenow',String(Math.min(100,Math.max(0,Math.round(percent)))));
   energyTrack.setAttribute('aria-valuetext',nut31Fmt(percent)+' % de la cible calorique planifiés');
+  if($('nut114KcalTrack')){$('nut114KcalTrack').setAttribute('aria-valuenow',String(Math.min(100,Math.max(0,Math.round(percent)))));$('nut114KcalTrack').setAttribute('aria-valuetext',nut31Fmt(percent)+' % de la cible calorique planifiés');}
  }else{
   energyFill.style.width='0%';
+  if($('nut114KcalFill'))$('nut114KcalFill').style.width='0%';
   energyPct.textContent='—';
   energyTrack.setAttribute('aria-valuenow','0');
   energyTrack.setAttribute('aria-valuetext','Objectif calorique non calculé');
+  if($('nut114KcalTrack')){$('nut114KcalTrack').setAttribute('aria-valuenow','0');$('nut114KcalTrack').setAttribute('aria-valuetext','Objectif calorique non calculé');}
  }
  const macroTargets=[['P','p',targets.proteinG],['C','c',targets.carbG],['F','f',targets.fatG]];
  macroTargets.forEach(([suffix,key,target])=>{
@@ -5311,6 +5396,10 @@ function nut31TotalsRender(){
   const parent=diff.closest('.nut62-macro');
   parent.classList.toggle('is-over',status.over);
   $('nutritionFill'+suffix).style.width=valid!==null?Math.min(100,Math.max(0,100*total[key]/valid))+'%':'0%';
+  if($('nut114Goal'+suffix))$('nut114Goal'+suffix).textContent=valid!==null?'/ '+nut31Fmt(valid,1)+' g':'Sans cible';
+  if($('nut114Gap'+suffix))$('nut114Gap'+suffix).textContent=status.label;
+  if($('nut114Fill'+suffix))$('nut114Fill'+suffix).style.width=valid!==null?Math.min(100,Math.max(0,100*total[key]/valid))+'%':'0%';
+  if($('nut114Macro'+suffix))$('nut114Macro'+suffix).classList.toggle('is-over',status.over);
  });
  const help=$('nutritionTargetHelp');
  if(targets.targetData.reason==='minor'){
