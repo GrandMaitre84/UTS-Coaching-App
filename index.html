@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V117</title>
+  <title>UTS Coaching App — V118</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2281,53 +2281,53 @@
 }
 
 /* V88 — Questionnaire « Bilan du jour » (une question par écran). */
-.check88-screen{padding:15px 19px 24px;min-height:100%;display:flex;flex-direction:column;gap:0}
-.check88-top{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;margin-bottom:26px}
+.check88-screen{padding:15px 19px 22px;min-height:100%;display:flex;flex-direction:column;gap:0}
+.check88-top{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;margin-bottom:22px}
 .check88-back{width:40px;height:40px;display:grid;place-items:center;border:1px solid #dceaf0;border-radius:12px;background:#fff;color:#557d8e;font-size:26px;line-height:1;padding:0}
 .check88-top div{text-align:center}
 .check88-top small{display:block;color:#6ba3ac;font-weight:800;font-size:10px;letter-spacing:1.5px}
 .check88-top strong{display:block;color:#173b50;font-weight:850;font-size:20px;letter-spacing:-.6px;margin-top:3px}
-.check88-progress{margin:0 2px 21px}
+.check88-progress{margin:0 2px 18px}
 .check88-progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;color:#527c8d;font-size:12px}
 .check88-progress-meta strong{font-size:11.5px;color:#6c959d}
 .check88-progress-track{height:8px;border-radius:999px;overflow:hidden;background:#dfecef;box-shadow:inset 0 1px 3px #24667e13}
 .check88-progress-track span{display:block;height:100%;width:11.11%;border-radius:999px;background:linear-gradient(90deg,#61b6ee 0%,#65dac2 100%);transition:width .25s ease}
-.check88-card{padding:27px 19px 24px;border:1px solid #dcecef;border-radius:23px;background:linear-gradient(155deg,#fff 13%,#f7fcff 62%,#f4fcf8 100%);box-shadow:0 12px 28px #1c577d11;min-height:303px}
-.check88-eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:1.1px;color:#5a9a9f;text-transform:uppercase;margin-bottom:10px}
-.check88-card h1{font-size:23px;line-height:1.2;color:#173b4f;letter-spacing:-.7px;margin:0 0 9px;font-weight:800}
+.check88-card{padding:22px 18px 18px;border:1px solid #dcecef;border-radius:23px;background:linear-gradient(155deg,#fff 13%,#f7fcff 62%,#f4fcf8 100%);box-shadow:0 12px 28px #1c577d11;min-height:250px}
+.check88-eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:1.1px;color:#5a9a9f;text-transform:uppercase;margin-bottom:9px}
+.check88-card h1{font-size:20px;line-height:1.18;color:#173b4f;letter-spacing:-.7px;margin:0 0 8px;font-weight:800}
 /* V91 : questions et indications centrées, sans modifier les champs de réponse. */
 #check88Question .check88-eyebrow,#check88Question #check88Title,#check88Question #check88Help{text-align:center}
-.check88-card p{font-size:12.5px;line-height:1.55;color:#7694a2;margin:0 0 21px}
-.check88-input-wrap{display:flex;align-items:center;gap:12px;margin:8px 0}
-/* V92 : champ de poids centré avec l’unité kg, saisie centrée dans le champ. */
-#check88Question .check88-input-wrap.check88-weight-wrap{justify-content:center}
-#check88Question .check88-weight-wrap .check88-number{width:min(100%,190px);text-align:center}
-.check88-number,.check88-time{width:100%;max-width:225px;height:61px;border:1px solid #ccdde5;background:#fff;color:#173e53;border-radius:15px;padding:0 16px;font-size:24px;font-weight:760;font-variant-numeric:tabular-nums;outline:none}
+.check88-card p{font-size:12px;line-height:1.5;color:#7694a2;margin:0 0 16px}
+#check88Question #check88Control{display:grid;place-items:center}
+.check88-input-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;min-height:60px;width:100%}
+/* V92 : champs numériques et horaires centrés. */
+#check88Question .check88-weight-wrap .check88-number{width:min(100%,190px)}
+.check88-number,.check88-time{width:min(100%,225px);height:56px;border:1px solid #ccdde5;background:#fff;color:#173e53;border-radius:15px;padding:0 14px;font-size:22px;font-weight:760;font-variant-numeric:tabular-nums;outline:none;text-align:center;-webkit-appearance:none;appearance:none}
 .check88-number:focus,.check88-time:focus{border-color:#5bb7c8;box-shadow:0 0 0 3px #5ec6d020}
-.check88-unit{font-size:16px;font-weight:750;color:#5b8392}
-.check88-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.check88-choice{min-height:57px;padding:7px 3px;border-radius:14px;border:1px solid #d7e8ee;background:#fff;color:#2d5a71;font-size:19px;font-weight:800;transition:background .15s,transform .15s}
+.check88-unit{font-size:16px;font-weight:750;color:#5b8392;white-space:nowrap}
+.check88-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:100%}
+.check88-choice{min-height:53px;padding:7px 3px;border-radius:14px;border:1px solid #d7e8ee;background:#fff;color:#2d5a71;font-size:18px;font-weight:800;transition:background .15s,transform .15s}
 .check88-choice[aria-pressed="true"]{background:linear-gradient(130deg,#d9f3ff,#d6f9e9);border-color:#5ec5c2;color:#187e80;box-shadow:0 3px 11px #4fc4bc2e}
-.check88-scale-note{margin-top:13px!important;font-size:11px!important;color:#6f929e!important;text-align:center}
-.check88-session-list{display:grid;gap:9px}
-.check88-session-choice{width:100%;min-height:49px;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #dce9ee;border-radius:13px;background:#fff;color:#31586b;font-size:14px;font-weight:740;text-align:left}
+.check88-scale-note{margin-top:11px!important;font-size:11px!important;color:#6f929e!important;text-align:center}
+.check88-session-list{display:grid;gap:8px;width:100%}
+.check88-session-choice{width:100%;min-height:46px;display:flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid #dce9ee;border-radius:13px;background:#fff;color:#31586b;font-size:13.5px;font-weight:740;text-align:left}
 .check88-session-choice::before{content:'';flex:none;width:17px;height:17px;border-radius:50%;border:1.5px solid #afc9d4;background:#fff}
 .check88-session-choice[aria-pressed="true"]{border-color:#63c7c5;background:#edfaf6;color:#187b80}
 .check88-session-choice[aria-pressed="true"]::before{border:5px solid #37b9ae}
-.check88-error{font-size:12px;color:#b24545;margin:13px 0 0!important}
-.check88-footer{display:flex;gap:10px;margin-top:19px}
+.check88-error{font-size:12px;color:#b24545;margin:12px 0 0!important;text-align:center}
+.check88-footer{display:flex;gap:10px;margin-top:16px}
 .check88-footer button{min-height:50px;border-radius:14px;font-weight:800;font-size:13px;padding:9px 13px}
 .check88-prev{flex:1;background:#fff;border:1px solid #d9e7eb;color:#52778a}
 .check88-next{flex:1.6;border:0;color:#134c63;background:linear-gradient(110deg,#b3e8fa,#a9f0d7);box-shadow:0 5px 15px #44b9b21c}
 .check88-next:disabled{opacity:.43;cursor:not-allowed;box-shadow:none}
-.check88-footnote{font-size:11px!important;color:#88a1aa;margin:17px auto 0;text-align:center;line-height:1.55}
-.check88-done{text-align:center;padding:32px 19px 25px;min-height:308px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.check88-done-mark{display:grid;place-items:center;width:55px;height:55px;border-radius:20px;background:#ddf8ee;border:1px solid #a9e8d1;color:#229d90;font-size:27px;font-weight:850;margin-bottom:13px}
-.check88-done h1{font-size:22px;margin:0 0 9px;color:#173b50}
-.check88-done p{font-size:12.5px;color:#7494a2;line-height:1.6;max-width:270px;margin:0 0 15px}
-.check88-done button{width:100%;min-height:45px;padding:11px;border:1px solid #d5e5ea;border-radius:13px;background:#fff;color:#3b7582;font-weight:780;margin-top:8px}
+.check88-footnote{font-size:11px!important;color:#88a1aa;margin:15px auto 0;text-align:center;line-height:1.55}
+.check88-done{text-align:center;padding:24px 18px 20px;min-height:255px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.check88-done-mark{display:grid;place-items:center;width:50px;height:50px;border-radius:18px;background:#ddf8ee;border:1px solid #a9e8d1;color:#229d90;font-size:24px;font-weight:850;margin-bottom:11px}
+.check88-done h1{font-size:20px;margin:0 0 8px;color:#173b50}
+.check88-done p{font-size:12px;color:#7494a2;line-height:1.55;max-width:270px;margin:0 0 13px}
+.check88-done button{width:100%;min-height:44px;padding:10px;border:1px solid #d5e5ea;border-radius:13px;background:#fff;color:#3b7582;font-weight:780;margin-top:7px}
 .check88-done button:first-of-type{background:linear-gradient(115deg,#c7f0ff,#baf6df);border-color:#bce5df;color:#1c697c}
-@media (max-width:350px){.check88-screen{padding-left:12px;padding-right:12px}.check88-card{padding:23px 15px}.check88-card h1{font-size:21px}.check88-choice{min-height:53px}}
+@media (max-width:350px){.check88-screen{padding-left:12px;padding-right:12px}.check88-card{padding:20px 14px 16px;min-height:238px}.check88-card h1{font-size:19px}.check88-choice{min-height:49px;font-size:17px}.check88-number,.check88-time{height:54px;font-size:20px;width:min(100%,210px)}}
 
 
 /* V89 — Historique des bilans complets (menu repliable et accès à la modification). */
