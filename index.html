@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V165</title>
+  <title>UTS Coaching App — V166</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3278,6 +3278,20 @@ html:not(.uts-premium) #homeScreen .home-hero{
 /* V165 — Paramètres : mêmes contours dorés que la carte Profil en Premium. */
 html.uts-premium #profileSettingsScreen .uts164-settings-hero{border-color:#d7c198}
 html.uts-premium #profileSettingsScreen .uts164-settings-icon{box-shadow:0 0 0 1px #c9a65e,0 0 0 3px #f4e8cd,0 5px 13px #4fc5b227}
+/* V166 — Interrupteur RIR assorti au Premium et séries compactes sans RIR. */
+#uts166Rir{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:99px;border:1px solid #c9d9df;background:#dbe5e9;position:relative;margin:0;cursor:pointer;transition:background .2s;-webkit-tap-highlight-color:transparent}
+#uts166Rir::before{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #173b5020;transition:transform .2s}
+#uts166Rir:checked{background:#29b3a2;border-color:#29b3a2}
+#uts166Rir:checked::before{transform:translateX(20px)}
+#uts166Rir:focus-visible{outline:2px solid #379edb;outline-offset:3px}
+#uts166RirStatus{margin:8px 0 0;font-size:11px;color:#527e8a;line-height:1.4}
+html.uts166-rir-off #workoutScreen .wsetrow{min-height:60px;grid-template-rows:auto;align-items:center;row-gap:4px}
+html.uts166-rir-off #workoutScreen .wsetrow:has(.w70-target){grid-template-rows:auto auto}
+html.uts166-rir-off #workoutScreen .wsetrow:not(:has(.w70-target)) .w73-load,
+html.uts166-rir-off #workoutScreen .wsetrow:not(:has(.w70-target)) b,
+html.uts166-rir-off #workoutScreen .wsetrow:not(:has(.w70-target)) label{grid-row:1}
+html.uts166-rir-off #workoutScreen .w73-load{align-self:center}
+html.uts166-rir-off #workoutScreen .w73-rir{display:none}
 </style>
 </head>
 <body>
@@ -3390,6 +3404,7 @@ html.uts-premium #profileSettingsScreen .uts164-settings-icon{box-shadow:0 0 0 1
 <main class="screen prof50-screen" id="profileSettingsScreen" hidden>
  <header class="uts164-settings-hero"><button type="button" class="prof50-back" id="uts164SettingsBack" aria-label="Retour au profil">‹</button><div class="uts164-settings-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.7 3-.5 2.1-1.7 1L5.4 5.5 3 9.6l1.6 1.5v1.8L3 14.4l2.4 4.1 2.1-.6 1.7 1 .5 2.1h4.6l.5-2.1 1.7-1 2.1.6 2.4-4.1-1.6-1.5v-1.8L21 9.6l-2.4-4.1-2.1.6-1.7-1-.5-2.1Z"/><circle cx="12" cy="12" r="3"/></svg></div><h1>Paramètres</h1><p>Personnalise ton expérience UTS</p></header>
  <section class="prof50-card uts120-card" aria-label="Mode Premium de test"><label class="uts120-toggle" for="uts120Premium"><span class="uts120-copy"><strong>Mode Premium</strong><small>Accès aux outils de création · Version test</small></span><input type="checkbox" role="switch" id="uts120Premium"></label><p id="uts120PremiumStatus" role="status" aria-live="polite"></p></section>
+ <section class="prof50-card uts120-card" aria-label="Réglage des répétitions en réserve"><label class="uts120-toggle" for="uts166Rir"><span class="uts120-copy"><strong>Activer le RIR</strong><small>Répétitions en réserve (0 à 5) pendant tes séances</small></span><input type="checkbox" role="switch" id="uts166Rir" checked></label><p id="uts166RirStatus" role="status" aria-live="polite"></p></section>
 </main>
 
 <main class="screen training-screen" id="trainingScreen" hidden>
@@ -4012,6 +4027,22 @@ $('uts120Premium').addEventListener('change',e=>{
 });
 uts120Apply();
 
+/* V166 — Préférence locale RIR, indépendante du statut Premium. */
+const UTS166_RIR_KEY='uts-coaching-rir-enabled-v166';
+let uts166RirEnabled=true;
+try{uts166RirEnabled=localStorage.getItem(UTS166_RIR_KEY)!=='0'}catch(e){}
+function uts166ApplyRir(){
+ document.documentElement.classList.toggle('uts166-rir-off',!uts166RirEnabled);
+ $('uts166Rir').checked=uts166RirEnabled;
+ $('uts166RirStatus').textContent=uts166RirEnabled?'RIR activé · Disponible pour chaque série':'RIR désactivé · Saisie simplifiée des séries';
+}
+$('uts166Rir').addEventListener('change',e=>{
+ uts166RirEnabled=e.target.checked;
+ uts166ApplyRir();
+ try{localStorage.setItem(UTS166_RIR_KEY,uts166RirEnabled?'1':'0')}catch(err){$('uts166RirStatus').textContent+=' · Non mémorisé sur cet appareil'}
+});
+uts166ApplyRir();
+
 const screens=['homeScreen','dailyCheckinScreen','profileScreen','profileSettingsScreen','trainingScreen','trainingLibraryScreen','trainingEditorScreen','exerciseLibraryScreen','exerciseDetailScreen','workoutScreen','recapScreen','nutritionScreen','academyScreen','academyPlayerScreen','academyResourcesScreen','academyPdfScreen','suiviScreen','trackingDetailScreen','trackingTrainingScreen','trackingPerformancesScreen','trackingBadgesScreen','cycleScreen','parcoursScreen'];
 const scroll=document.querySelector('.app-body');
 const WORKOUT_KEY='coaching-prototype-session-v5';
@@ -4572,7 +4603,7 @@ function renderWorkout(){
   const altNote=document.createElement('p');altNote.textContent=hasCompleted?'Des séries sont déjà validées : le changement est bloqué pour préserver les résultats.':ex.alternativeActive?'Les charges initiales seront restaurées.':'Les fourchettes de répétitions restent prévues ; la charge est remise à zéro pour cet autre exercice.';
   altPanel.append(altNote);card.append(altPanel);
  }
- const col=document.createElement('div');col.className='wtablehead';col.innerHTML='<span>SÉRIE</span><span>POIDS / RIR</span><span>RÉP</span><span>FAIT</span>';card.append(col);
+ const col=document.createElement('div');col.className='wtablehead';col.innerHTML='<span>SÉRIE</span><span>'+(uts166RirEnabled?'POIDS / RIR':'POIDS')+'</span><span>RÉP</span><span>FAIT</span>';card.append(col);
  ex.sets.forEach((set,i)=>{
   const row=document.createElement('div');row.className='wsetrow'+(set.done?' complete':'');
   const number=document.createElement('b');number.textContent=i+1;
@@ -4585,7 +4616,7 @@ function renderWorkout(){
   for(let value=0;value<=5;value++){const option=document.createElement('option');option.value=String(value);option.textContent=String(value);rir.append(option)}
   rir.value=train73Rir(set.rir)??'';
   rir.addEventListener('change',()=>{set.rir=rir.value;storeProgress()});
-  rirWrap.append(rirLabel,rir);load.append(kg,rirWrap);
+  rirWrap.append(rirLabel,rir);load.append(kg);if(uts166RirEnabled)load.append(rirWrap);
   const reps=document.createElement('input');reps.type='number';reps.inputMode='numeric';reps.min='0';reps.step='1';reps.placeholder='—';reps.value=set.reps;reps.className='w73-reps';reps.setAttribute('aria-label',`Exercice ${activeEx+1}, série ${i+1}, répétitions`);
   const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.checked=set.done;check.setAttribute('aria-label',`Série ${i+1} terminée`);const tick=document.createElement('span');tick.textContent='✓';label.append(check,tick);
   kg.addEventListener('change',()=>{set.kg=kg.value;storeProgress()});
@@ -4596,7 +4627,7 @@ function renderWorkout(){
  const targetMin=train70Rep(set.repMin),targetMax=train70Rep(set.repMax);
  if(targetMin&&targetMax){const hint=document.createElement('div');hint.className='w70-target';const pill=document.createElement('span');pill.textContent='Objectif : '+targetMin+(targetMin===targetMax?'':'–'+targetMax);hint.append(pill);row.append(hint);reps.placeholder=targetMin===targetMax?targetMin:targetMin+'–'+targetMax;reps.title=pill.textContent;}
  card.append(group)});
- const rirHint=document.createElement('details');rirHint.className='v76-help';const rirSummary=document.createElement('summary');rirSummary.textContent='Comprendre le RIR';const rirExplanation=document.createElement('p');rirExplanation.textContent='Le RIR correspond aux répétitions que tu aurais encore pu faire après la série : 0 = aucune, 5 = cinq en réserve.';rirHint.append(rirSummary,rirExplanation);card.append(rirHint);
+ const rirHint=document.createElement('details');rirHint.className='v76-help';const rirSummary=document.createElement('summary');rirSummary.textContent='Comprendre le RIR';const rirExplanation=document.createElement('p');rirExplanation.textContent='Le RIR correspond aux répétitions que tu aurais encore pu faire après la série : 0 = aucune, 5 = cinq en réserve.';rirHint.append(rirSummary,rirExplanation);if(uts166RirEnabled)card.append(rirHint);
  const rest=document.createElement('div');rest.className='wrest';rest.innerHTML='<div class="wresttext"><small>TEMPS DE REPOS</small><strong id="workoutClock">03:00</strong></div><button id="timerToggle" aria-label="Démarrer le chronomètre">▶</button><button id="timerReset" aria-label="Réinitialiser le chronomètre">↺</button>';card.append(rest);$('timerToggle').onclick=toggleTimer;$('timerReset').onclick=resetTimer;
  $('workoutNext').textContent=activeEx<exerciseData.length-1?'Exercice suivant →':'Terminer la séance →';$('workoutFinish').hidden=activeEx===exerciseData.length-1;updateProgressUI();updateTimerUI();
  if(!document.activeElement?.closest('.wexstrip')){strip.children[activeEx]?.scrollIntoView({behavior:'instant',inline:'nearest',block:'nearest'});}
