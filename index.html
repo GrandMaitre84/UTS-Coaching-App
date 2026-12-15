@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V160</title>
+  <title>UTS Coaching App — V161</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3165,6 +3165,38 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #exerciseDetailScreen .ex158-perf>summary{-webkit-user-select:none;user-select:none}
 #exerciseDetailScreen .ex153-advice>summary:focus:not(:focus-visible),
 #exerciseDetailScreen .ex158-perf>summary:focus:not(:focus-visible){outline:none}
+/* V161 — Fiche exercice : en-tête centré, proposition visuelle validée. */
+#exerciseDetailScreen .ex67-detail-card{
+ padding:12px 13px 16px;text-align:center;
+ background:linear-gradient(125deg,#e9fafa 0%,#f3fcfd 46%,#dcf7f1 100%);
+}
+#exerciseDetailScreen .ex67-detail-card::before{
+ right:-13%;top:-51%;bottom:auto;width:37%;height:100%;transform:none;
+ background:linear-gradient(145deg,#b5eafa66,#9be9d255);
+}
+#exerciseDetailScreen .ex67-detail-card::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;
+ left:-13%;bottom:-68%;width:45%;height:110%;border-radius:50%;
+ background:linear-gradient(145deg,#b5eafa66,#9be9d255);
+}
+#exerciseDetailScreen .ex67-detail-card #ex67DetailBack{top:9px;left:9px}
+#exerciseDetailScreen .ex153-copy{width:100%;text-align:center}
+#exerciseDetailScreen .ex67-detail-kicker{
+ justify-content:center;min-height:32px;padding:0 36px;
+ font-size:10.5px;letter-spacing:1.2px;color:#2e8796;
+}
+#exerciseDetailScreen .ex67-detail-title{
+ font-size:clamp(23px,7vw,28px);font-weight:900;line-height:1.18;
+ margin:8px 0 6px;letter-spacing:-.65px;text-align:center;
+}
+#exerciseDetailScreen .ex67-detail-sub{font-size:13px;line-height:1.35;color:#608191}
+#exerciseDetailScreen .ex153-tags{justify-content:center;gap:8px;margin-top:11px}
+#exerciseDetailScreen .ex153-tags>span{padding:6px 10px;font-size:11.5px}
+@media(max-width:350px){
+ #exerciseDetailScreen .ex67-detail-card{padding:11px 10px 14px}
+ #exerciseDetailScreen .ex67-detail-title{font-size:24px}
+ #exerciseDetailScreen .ex67-detail-kicker{font-size:9.5px;letter-spacing:.9px}
+}
 </style>
 </head>
 <body>
