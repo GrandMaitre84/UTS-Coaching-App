@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V162</title>
+  <title>UTS Coaching App — V163</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3228,6 +3228,39 @@ html:not(.uts-premium) #homeScreen .home-hero{
  #exerciseLibraryScreen .ex67-entry-main{padding-left:7px}
  #exerciseLibraryScreen .ex67-entry-main strong{font-size:12.5px}
 }
+/* V163 — Mes séances, harmonisation avec les bandeaux et cartes de la DA. */
+#trainingLibraryScreen .v163-sessions-hero{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;margin:0 0 14px;padding:11px 18px 16px;gap:5px;border-radius:20px;border:1px solid #ccecf2;
+ background:linear-gradient(116deg,#e5e5fa 0%,#e0f6ff 46%,#c9f5e7 100%);box-shadow:0 8px 19px #22647a14;
+}
+#trainingLibraryScreen .v163-sessions-hero::before,#trainingLibraryScreen .v163-sessions-hero::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;right:-20%;bottom:-88px;width:95%;height:145px;background:#76dcca24;transform:rotate(-8deg)
+}
+#trainingLibraryScreen .v163-sessions-hero::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb1a;transform:none}
+#trainingLibraryScreen .v163-sessions-hero .t41-back{position:absolute;top:9px;left:9px;z-index:2;background:#ffffffed;border-color:#d3e5ea}
+#trainingLibraryScreen .v163-sessions-icon{display:grid;place-items:center;width:41px;height:41px;border-radius:12px;background:linear-gradient(145deg,#d2f3f0,#bcebe6);color:#247d89}
+#trainingLibraryScreen .v163-sessions-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#trainingLibraryScreen .v163-sessions-hero h1{margin:0;color:#103a51;font-size:27px;font-weight:900;line-height:1.17;letter-spacing:-.7px}
+#trainingLibraryScreen .v163-sessions-hero .t41-lead{margin:2px 0 0;max-width:100%;font-size:11px;line-height:1.45;color:#487d91}
+#trainingLibraryScreen .t41-library-banner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#edf8ff,#f8fcfd 56%,#edf9fa);border-color:#cfe6ed;box-shadow:0 7px 18px #25526910}
+#trainingLibraryScreen .t41-library-banner::before{content:'';position:absolute;z-index:-1;pointer-events:none;right:-18%;bottom:-93%;width:65%;height:140%;border-radius:50%;background:linear-gradient(145deg,#bcf1e658,#b2e7f66b);transform:rotate(-20deg)}
+#trainingLibraryScreen .t41-library-banner small{color:#2a8091;letter-spacing:1.2px}
+#trainingLibraryScreen .t41-library-banner strong{font-size:24px;color:#103a51;font-weight:900}
+#trainingLibraryScreen .t41-library-banner p{color:#507f92}
+#trainingLibraryScreen .t104-folder{border-color:#cfe6ed;box-shadow:0 5px 13px #216b800d}
+#trainingLibraryScreen .t104-folder>summary{position:relative;isolation:isolate;overflow:hidden;min-height:62px;background:linear-gradient(130deg,#f7fcfe,#eef8fc);-webkit-tap-highlight-color:transparent}
+#trainingLibraryScreen .t104-folder>summary::before{content:'';position:absolute;z-index:-1;pointer-events:none;right:-12%;bottom:-105%;width:67%;height:160%;border-radius:50%;background:linear-gradient(145deg,#c3f0eb55,#b8e7f65c);transform:rotate(-18deg)}
+#trainingLibraryScreen .t104-folder-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#d8f6f2,#c9efed);color:#159b92}
+#trainingLibraryScreen .t104-folder-copy{padding-left:10px;border-left:1px solid #b9dfe6}
+#trainingLibraryScreen .t104-folder-copy strong{font-size:15px;font-weight:850;color:#143a50}
+#trainingLibraryScreen .t104-folder-copy small{font-size:11px;color:#5b8495}
+#trainingLibraryScreen .t104-folder-tools{top:14px}
+#trainingLibraryScreen .t104-folder-tools .t106-rename{color:#247d89}
+#trainingLibraryScreen .t104-folder-tools .t106-delete{color:#b45f70}
+#trainingLibraryScreen .t104-folder-tools svg{width:19px;height:19px}
+#trainingLibraryScreen .t41-library-item{background:linear-gradient(135deg,#fafdff,#edf8fc);border-color:#d2e7ed}
+@media(max-width:350px){#trainingLibraryScreen .v163-sessions-hero h1{font-size:24px}#trainingLibraryScreen .v163-sessions-hero{padding-inline:12px}#trainingLibraryScreen .t104-folder-copy strong{font-size:13px}}
 </style>
 </head>
 <body>
@@ -3385,8 +3418,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
   </details>
 </main>
 <main class="screen t41-screen" id="trainingLibraryScreen" hidden>
-  <div class="t41-header"><button class="t41-back" id="t41LibraryBack" aria-label="Retour au calendrier">‹</button><div><h1>Mes séances</h1><span></span></div><div class="t41-head-spacer"></div></div>
-  <p class="t41-lead">Crée des séances réutilisables, puis attribue-les aux jours de ton choix.</p>
+  <header class="v163-sessions-hero"><button type="button" class="t41-back" id="t41LibraryBack" aria-label="Retour au calendrier">‹</button><div class="v163-sessions-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 10h18m-12 5 2 2 4-4"/></svg></div><h1>Mes séances</h1><p class="t41-lead">Crée des séances réutilisables, puis attribue-les aux jours de ton choix.</p></header>
   <div class="t41-library-banner"><div><small>MON PROGRAMME</small><strong id="t41SessionCount">0 séance</strong><p>Ta bibliothèque personnelle d’entraînements</p></div><div class="t41-banner-mark">✦</div></div>
   <div class="t104-toolbar" data-premium-only><button class="t41-primary" id="t41CreateSession" type="button">＋ Créer une séance</button><button class="t41-secondary" id="t104CreateFolder" type="button">＋ Nouveau dossier</button></div>
   <div role="group" aria-labelledby="t104FolderLabel" id="t104FolderForm" class="t104-form" hidden><label class="t41-field-label" id="t104FolderLabel" for="t104FolderName">Nom du dossier</label><input id="t104FolderName" class="t41-input" maxlength="50" placeholder="Ex. Haut du corps" autocomplete="off"><p class="t104-error" id="t104FolderError" role="alert" hidden></p><div class="t104-form-actions"><button type="button" class="t41-secondary" id="t104CancelFolder">Annuler</button><button type="button" id="t105SaveFolder" class="t41-primary">Enregistrer</button></div></div>
