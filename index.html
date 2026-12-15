@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V156</title>
+  <title>UTS Coaching App — V157</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3130,6 +3130,17 @@ html:not(.uts-premium) #homeScreen .home-hero{
 }
 #exerciseDetailScreen .ex67-detail-title::-webkit-scrollbar{display:none}
 #exerciseDetailScreen .ex153-tags{max-width:100%}
+/* V157 — Conseils d'exécution repliés par défaut. */
+#exerciseDetailScreen details.ex153-advice{display:block}
+#exerciseDetailScreen .ex153-advice>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+#exerciseDetailScreen .ex153-advice>summary::-webkit-details-marker{display:none}
+#exerciseDetailScreen .ex153-advice>summary::marker{content:""}
+#exerciseDetailScreen .ex153-advice>summary strong{flex:1;min-width:0;border-left:1px solid #bce2e3;padding-left:10px;min-height:39px;display:flex;align-items:center}
+#exerciseDetailScreen .ex153-advice .ex157-advice-chevron{width:17px;height:17px;color:#159783;transition:transform .18s ease}
+#exerciseDetailScreen .ex153-advice[open] .ex157-advice-chevron{transform:rotate(180deg)}
+#exerciseDetailScreen .ex153-advice>p{margin:9px 0 0;padding:9px 0 0;border-top:1px solid #bce2e3}
+#exerciseDetailScreen .ex153-advice:not([open])>p{display:none}
+#exerciseDetailScreen .ex153-advice>summary:focus-visible{outline:2px solid #159783;outline-offset:3px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -3279,7 +3290,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
   <h3 class="ex67-section-title">Vidéo d’exécution</h3>
   <div id="ex67VideoFrame" class="ex67-video-frame" aria-label="Lecteur vidéo de l’exercice"></div>
   <p id="ex67VideoHint" class="ex67-video-hint"></p>
-  <aside class="ex153-advice"><span class="ex153-advice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0c-1 .8-1 1.5-1 3H9c0-1.5 0-2.2-1-3ZM12 1v2M3 5l2 2m16-2-2 2M1 12h2m18 0h2"/></svg></span><div><strong>Conseils d’exécution</strong><p id="ex153Tip"></p></div></aside>
+  <details class="ex153-advice" id="ex157Advice"><summary><span class="ex153-advice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0c-1 .8-1 1.5-1 3H9c0-1.5 0-2.2-1-3ZM12 1v2M3 5l2 2m16-2-2 2M1 12h2m18 0h2"/></svg></span><strong>Conseils d’exécution</strong><svg class="ex157-advice-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p id="ex153Tip"></p></details>
 
   <h3 class="ex67-section-title">Mes performances</h3>
   <section class="ex67-perf-box" id="ex67Performance" aria-live="polite"></section>
@@ -4144,7 +4155,7 @@ function ex156FitTitle(){
  title.scrollLeft=0;
 }
 window.addEventListener('resize',ex156FitTitle);
-function ex67OpenDetail(id){ex67Active=id;const ex=ex67NameCategory(id);$('ex67DetailName').textContent=ex.name;$('ex67DetailCategory').textContent=ex.category;ex153Decorate(ex);ex67RenderVideo();ex67RenderPerformance();$('ex67VideoConfig').open=false;showScreen('exerciseDetailScreen');ex156FitTitle();requestAnimationFrame(ex156FitTitle)}
+function ex67OpenDetail(id){ex67Active=id;const ex=ex67NameCategory(id);$('ex67DetailName').textContent=ex.name;$('ex67DetailCategory').textContent=ex.category;ex153Decorate(ex);$('ex157Advice').open=false;ex67RenderVideo();ex67RenderPerformance();$('ex67VideoConfig').open=false;showScreen('exerciseDetailScreen');ex156FitTitle();requestAnimationFrame(ex156FitTitle)}
 $('ex67OpenLibrary').onclick=ex67OpenLibrary;
 $('ex67LibraryBack').onclick=()=>{renderTraining();showScreen('trainingScreen')};
 $('ex67DetailBack').onclick=()=>{ex67RenderList();showScreen('exerciseLibraryScreen')};
