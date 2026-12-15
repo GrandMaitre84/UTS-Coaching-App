@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V150</title>
+  <title>UTS Coaching App — V151</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3026,6 +3026,34 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #trainingScreen #train149SessionBody{margin-top:10px}
 #trainingScreen #train149SessionBody .training-session-top{justify-content:flex-end;margin-bottom:8px}
 #trainingScreen #train149SessionBody[hidden],#trainingScreen #train149DayActions[hidden]{display:none!important}
+
+/* V151 — Indicateurs santé : quatre nuances pastel et courbes douces. */
+#suiviScreen #trackingCards .tracking-card:is(.tracking-card-steps,.tracking-card-sleep,.tracking-card-weight,.tracking-card-energy){
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,var(--v151-light),var(--v151-end));
+ border-color:var(--v151-border);
+}
+#suiviScreen #trackingCards .tracking-card-steps{
+ --v151-light:#f5fbfe;--v151-end:#e5f4fc;--v151-border:#cce5f3;--v151-wave:#c6e8fa80;--v151-wave2:#d6eefb95;
+}
+#suiviScreen #trackingCards .tracking-card-sleep{
+ --v151-light:#f8f7ff;--v151-end:#eeebfc;--v151-border:#ddd9f3;--v151-wave:#d9d3f780;--v151-wave2:#e4dff995;
+}
+#suiviScreen #trackingCards .tracking-card-weight{
+ --v151-light:#f4fcfa;--v151-end:#e1f7f1;--v151-border:#c8ebe3;--v151-wave:#b7ecde70;--v151-wave2:#d0f2e990;
+}
+#suiviScreen #trackingCards .tracking-card-energy{
+ --v151-light:#fdfcf7;--v151-end:#fcfaed;--v151-border:#f0ead1;--v151-wave:#f9efbd65;--v151-wave2:#fbf3d490;
+}
+#suiviScreen #trackingCards .tracking-card:is(.tracking-card-steps,.tracking-card-sleep,.tracking-card-weight,.tracking-card-energy)::before,
+#suiviScreen #trackingCards .tracking-card:is(.tracking-card-steps,.tracking-card-sleep,.tracking-card-weight,.tracking-card-energy)::after{
+ content:'';display:block;position:absolute;z-index:-1;pointer-events:none;
+ inset:auto;opacity:1;border-radius:50%;width:73%;height:105%;
+ right:-36%;bottom:-61%;background:var(--v151-wave);transform:rotate(-30deg);
+}
+#suiviScreen #trackingCards .tracking-card:is(.tracking-card-steps,.tracking-card-sleep,.tracking-card-weight,.tracking-card-energy)::after{
+ right:auto;left:-35%;bottom:-75%;width:81%;height:108%;background:var(--v151-wave2);transform:rotate(25deg);
+}
 </style>
 </head>
 <body>
