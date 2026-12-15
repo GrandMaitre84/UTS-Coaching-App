@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V154</title>
+  <title>UTS Coaching App — V155</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3117,6 +3117,11 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #exerciseLibraryScreen .v154-library-content span{font-size:12px;color:#5a8296;line-height:1.4}
 #exerciseLibraryScreen .v154-library-hero .ex67-back{position:absolute;top:8px;left:8px;z-index:2;background:#ffffffd9;border-color:#d3e5ea}
 @media(max-width:350px){#exerciseLibraryScreen .v154-library-hero{min-height:94px;padding:16px 43px}#exerciseLibraryScreen .v154-library-content h1{font-size:21px}#exerciseLibraryScreen .v154-library-content span{font-size:11px}}
+
+/* V155 — Fiche exercice : carte remontée, retour intégré, aucun trait isolé. */
+#exerciseDetailScreen .ex67-detail-card{margin-top:0}
+#exerciseDetailScreen .ex67-detail-card #ex67DetailBack{position:absolute;top:8px;left:8px;z-index:3;width:32px;height:32px;background:#ffffffd9;border-color:#d3e5ea}
+#exerciseDetailScreen .ex67-detail-kicker{display:flex;align-items:center;min-height:25px;padding-left:36px}
 </style>
 </head>
 <body>
@@ -3262,8 +3267,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
   </form>
 </main>
 <main class="screen ex67-screen" id="exerciseDetailScreen" hidden>
-  <div class="ex67-head"><button type="button" class="ex67-back" id="ex67DetailBack" aria-label="Retour à la bibliothèque d’exercices">‹</button><div class="ex67-head-center" aria-hidden="true"></div><div aria-hidden="true"></div></div>
-  <section class="ex67-detail-card" aria-labelledby="ex67DetailName"><div class="ex153-art" id="ex153Art" aria-hidden="true"></div><div class="ex153-copy"><div class="ex67-detail-kicker">FICHE EXERCICE</div><h2 id="ex67DetailName" class="ex67-detail-title"></h2><p id="ex67DetailCategory" class="ex67-detail-sub"></p><div class="ex153-tags"><span id="ex153Equipment" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-3 3M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l3-3"/></svg><span></span></span><span id="ex153Muscle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span></span></span></div></div></section>
+  <section class="ex67-detail-card" aria-labelledby="ex67DetailName"><button type="button" class="ex67-back" id="ex67DetailBack" aria-label="Retour à la bibliothèque d’exercices">‹</button><div class="ex153-art" id="ex153Art" aria-hidden="true"></div><div class="ex153-copy"><div class="ex67-detail-kicker">FICHE EXERCICE</div><h2 id="ex67DetailName" class="ex67-detail-title"></h2><p id="ex67DetailCategory" class="ex67-detail-sub"></p><div class="ex153-tags"><span id="ex153Equipment" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-3 3M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l3-3"/></svg><span></span></span><span id="ex153Muscle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span></span></span></div></div></section>
   <h3 class="ex67-section-title">Vidéo d’exécution</h3>
   <div id="ex67VideoFrame" class="ex67-video-frame" aria-label="Lecteur vidéo de l’exercice"></div>
   <p id="ex67VideoHint" class="ex67-video-hint"></p>
