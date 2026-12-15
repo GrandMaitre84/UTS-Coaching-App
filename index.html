@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V163</title>
+  <title>UTS Coaching App — V164</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3261,6 +3261,20 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #trainingLibraryScreen .t104-folder-tools svg{width:19px;height:19px}
 #trainingLibraryScreen .t41-library-item{background:linear-gradient(135deg,#fafdff,#edf8fc);border-color:#d2e7ed}
 @media(max-width:350px){#trainingLibraryScreen .v163-sessions-hero h1{font-size:24px}#trainingLibraryScreen .v163-sessions-hero{padding-inline:12px}#trainingLibraryScreen .t104-folder-copy strong{font-size:13px}}
+/* V164 — Paramètres du profil et rangement du mode Premium. */
+#uts164SettingsButton{position:relative;min-height:46px;color:#167e82;border-color:#c4e7e1;background:linear-gradient(110deg,#edf9ff,#e6faf3);font-size:12px}
+#uts164SettingsButton svg,.uts164-settings-icon svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#uts164SettingsButton .uts164-settings-symbol{width:18px;height:18px;flex:none}
+#uts164SettingsButton .uts164-settings-chevron{position:absolute;right:13px;width:15px;height:15px}
+#profileSettingsScreen .uts164-settings-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:13px 16px 17px;border-radius:20px;border:1px solid #ccecf2;background:linear-gradient(116deg,#e5e5fa,#e0f6ff 46%,#c9f5e7);box-shadow:0 8px 19px #22647a14}
+#profileSettingsScreen .uts164-settings-hero::before{content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;right:-20%;bottom:-88px;width:95%;height:145px;background:#76dcca24;transform:rotate(-8deg)}
+#profileSettingsScreen .prof50-back{position:absolute;top:9px;left:9px;z-index:2}
+#profileSettingsScreen .uts164-settings-icon{display:grid;place-items:center;width:41px;height:41px;border-radius:12px;background:linear-gradient(145deg,#d2f3f0,#bcebe6);color:#247d89}
+#profileSettingsScreen .uts164-settings-icon svg{width:25px;height:25px}
+#profileSettingsScreen h1{margin:0;color:#103a51;font-size:26px;font-weight:900;letter-spacing:-.6px;line-height:1.2}
+#profileSettingsScreen .uts164-settings-hero p{margin:0;font-size:11px;line-height:1.45;color:#487d91}
+#profileSettingsScreen .uts120-card{border-color:#cce6e9;background:linear-gradient(130deg,#fff,#edf9fc);box-shadow:0 7px 18px #2552690d}
+#profileSettingsScreen #uts120Premium{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -3363,12 +3377,17 @@ html:not(.uts-premium) #homeScreen .home-hero{
    </form>
    <div id="prof50SaveState" class="prof50-save-state" role="status" aria-live="polite">Enregistrement automatique activé</div>
   </section>
-  <section class="prof50-card uts120-card" aria-label="Mode Premium de test"><label class="uts120-toggle" for="uts120Premium"><span class="uts120-copy"><strong>Mode Premium</strong><small>Accès aux outils de création · Version test</small></span><input type="checkbox" role="switch" id="uts120Premium"></label><p id="uts120PremiumStatus" role="status" aria-live="polite"></p></section>
   <p class="prof50-privacy">Dans cette maquette, tes informations restent enregistrées uniquement dans ce navigateur. Elles ne sont pas encore synchronisées avec un compte.</p>
+  <button type="button" id="uts164SettingsButton" class="prof50-exit" aria-controls="profileSettingsScreen"><svg class="uts164-settings-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.7 3-.5 2.1-1.7 1L5.4 5.5 3 9.6l1.6 1.5v1.8L3 14.4l2.4 4.1 2.1-.6 1.7 1 .5 2.1h4.6l.5-2.1 1.7-1 2.1.6 2.4-4.1-1.6-1.5v-1.8L21 9.6l-2.4-4.1-2.1.6-1.7-1-.5-2.1Z"/><circle cx="12" cy="12" r="3"/></svg><span>Paramètres</span><svg class="uts164-settings-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   <button type="button" id="utsUpdateButton" class="prof50-exit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0 0V3m0 6h6m-5 4a8 8 0 0 0 14 5l3-3m0 0v6m0-6h-6"/></svg><span id="utsUpdateLabel">Mettre à jour l’application</span></button>
   <p class="uts-update-version" id="utsUpdateVersion"></p>
   <p class="uts-update-status" id="utsUpdateStatus" role="status" aria-live="polite" hidden></p>
  </main>
+
+<main class="screen prof50-screen" id="profileSettingsScreen" hidden>
+ <header class="uts164-settings-hero"><button type="button" class="prof50-back" id="uts164SettingsBack" aria-label="Retour au profil">‹</button><div class="uts164-settings-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.7 3-.5 2.1-1.7 1L5.4 5.5 3 9.6l1.6 1.5v1.8L3 14.4l2.4 4.1 2.1-.6 1.7 1 .5 2.1h4.6l.5-2.1 1.7-1 2.1.6 2.4-4.1-1.6-1.5v-1.8L21 9.6l-2.4-4.1-2.1.6-1.7-1-.5-2.1Z"/><circle cx="12" cy="12" r="3"/></svg></div><h1>Paramètres</h1><p>Personnalise ton expérience UTS</p></header>
+ <section class="prof50-card uts120-card" aria-label="Mode Premium de test"><label class="uts120-toggle" for="uts120Premium"><span class="uts120-copy"><strong>Mode Premium</strong><small>Accès aux outils de création · Version test</small></span><input type="checkbox" role="switch" id="uts120Premium"></label><p id="uts120PremiumStatus" role="status" aria-live="polite"></p></section>
+</main>
 
 <main class="screen training-screen" id="trainingScreen" hidden>
   <header class="training-header v136-training-hero">
@@ -3990,7 +4009,7 @@ $('uts120Premium').addEventListener('change',e=>{
 });
 uts120Apply();
 
-const screens=['homeScreen','dailyCheckinScreen','profileScreen','trainingScreen','trainingLibraryScreen','trainingEditorScreen','exerciseLibraryScreen','exerciseDetailScreen','workoutScreen','recapScreen','nutritionScreen','academyScreen','academyPlayerScreen','academyResourcesScreen','academyPdfScreen','suiviScreen','trackingDetailScreen','trackingTrainingScreen','trackingPerformancesScreen','trackingBadgesScreen','cycleScreen','parcoursScreen'];
+const screens=['homeScreen','dailyCheckinScreen','profileScreen','profileSettingsScreen','trainingScreen','trainingLibraryScreen','trainingEditorScreen','exerciseLibraryScreen','exerciseDetailScreen','workoutScreen','recapScreen','nutritionScreen','academyScreen','academyPlayerScreen','academyResourcesScreen','academyPdfScreen','suiviScreen','trackingDetailScreen','trackingTrainingScreen','trackingPerformancesScreen','trackingBadgesScreen','cycleScreen','parcoursScreen'];
 const scroll=document.querySelector('.app-body');
 const WORKOUT_KEY='coaching-prototype-session-v5';
 const LEGACY_KEY='coaching-prototype-session-v4';
@@ -4469,7 +4488,7 @@ function showScreen(id){
  $('workoutFooter').hidden=id!=='workoutScreen';
  const hideNav=id==='workoutScreen'||id==='recapScreen'||id==='academyPlayerScreen'||id==='academyPdfScreen'||id==='dailyCheckinScreen';
  $('bottomTabs').hidden=hideNav;
- const active=id==='homeScreen'||id==='dailyCheckinScreen'||id==='profileScreen'||id==='trainingScreen'||id==='trainingLibraryScreen'||id==='trainingEditorScreen'||id==='exerciseLibraryScreen'||id==='exerciseDetailScreen'||id==='nutritionScreen'?'accueil':id==='parcoursScreen'?'parcours':(id==='academyScreen'||id==='academyPlayerScreen'||id==='academyResourcesScreen'||id==='academyPdfScreen')?'academie':'suivi';
+ const active=id==='homeScreen'||id==='dailyCheckinScreen'||id==='profileScreen'||id==='profileSettingsScreen'||id==='trainingScreen'||id==='trainingLibraryScreen'||id==='trainingEditorScreen'||id==='exerciseLibraryScreen'||id==='exerciseDetailScreen'||id==='nutritionScreen'?'accueil':id==='parcoursScreen'?'parcours':(id==='academyScreen'||id==='academyPlayerScreen'||id==='academyResourcesScreen'||id==='academyPdfScreen')?'academie':'suivi';
  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===active;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  scroll.scrollTop=0;
 }
@@ -4658,6 +4677,8 @@ $('jumpDate').onchange=e=>{if(e.target.value)selectDate(parseISO(e.target.value)
 $('nutritionBack').onclick=()=>showScreen('homeScreen');
 $('profileButton').onclick=()=>{prof50Render();showScreen('profileScreen')};
 $('prof50Back').onclick=()=>showScreen('homeScreen');
+$('uts164SettingsButton').onclick=()=>showScreen('profileSettingsScreen');
+$('uts164SettingsBack').onclick=()=>{prof50Render();showScreen('profileScreen');};
 $('utsUpdateVersion').textContent='UTS Coaching App · '+(document.title.match(/V\d+/)||['Version actuelle'])[0];
 $('utsUpdateButton').onclick=async()=>{
  const btn=$('utsUpdateButton'),label=$('utsUpdateLabel'),status=$('utsUpdateStatus');
@@ -4671,7 +4692,7 @@ $('utsUpdateButton').onclick=async()=>{
   location.replace(url.href);
  }catch(err){btn.disabled=false;label.textContent='Mettre à jour l’application';status.textContent='Connexion indisponible. Réessaie dans un instant.';status.hidden=false;}
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('profileScreen').hidden){showScreen('homeScreen');$('profileButton').focus();}if(!$('tutorialOverlay').hidden)closeTutorial();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('profileSettingsScreen').hidden){showScreen('profileScreen');$('uts164SettingsButton').focus();}else if(!$('profileScreen').hidden){showScreen('homeScreen');$('profileButton').focus();}if(!$('tutorialOverlay').hidden)closeTutorial();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&sessionMeta.activeSince!==null){pauseElapsed();storeProgress();}else if(!document.hidden&&!sessionMeta.finishedAt&&!$('workoutScreen').hidden){resumeElapsed();}});
 window.addEventListener('pagehide',()=>{pauseElapsed();storeProgress()});
 
