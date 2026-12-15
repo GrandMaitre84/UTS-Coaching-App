@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V144</title>
+  <title>UTS Coaching App — V145</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2998,6 +2998,17 @@ html:not(.uts-premium) #homeScreen .home-hero{
  #nutritionScreen:not(.nut46-editor) #nut142DayGroup .nutrition-section-head h2{font-size:13px}
  #nutritionScreen:not(.nut46-editor) #nut142DayGroup #nutritionFoodCount{font-size:9px;padding-inline:5px}
 }
+
+/* V145 — La journée programmée entière peut être repliée sans changer ses données. */
+#nut145DayBody{display:contents}
+#nut142DayGroup .nut145-day-head{position:relative;padding-right:38px;min-height:40px}
+#nut145DayToggle{position:absolute;inset:0;width:100%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:10px;text-align:right;color:#477c89}
+#nut145DayToggle span{position:absolute;right:0;top:50%;transform:translateY(-50%);width:29px;height:29px;border:1px solid #cce6e5;border-radius:10px;display:grid;place-items:center;background:#ffffffb8}
+#nut145DayToggle svg{width:17px;height:17px;transform:rotate(180deg)}
+#nut145DayToggle[aria-expanded="false"] svg{transform:none}
+#nut145DayToggle:focus-visible{outline:2px solid #54b3b7;outline-offset:2px}
+#nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup.nut145-collapsed #nut145DayBody,
+#nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup.nut145-collapsed #nut145DayActions{display:none!important}
 </style>
 </head>
 <body>
@@ -3421,7 +3432,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
           <div class="nut46-days" id="nut46WeekDays" role="group" aria-label="Jours du calendrier nutritionnel"></div>
           <div class="nut46-calendar-foot"><label for="nut46JumpDate">Aller à une date</label><input type="date" id="nut46JumpDate" aria-label="Choisir une date du calendrier nutritionnel"></div>
         </div>
-        <section class="nut46-selected" id="nut142Selected" aria-label="Journée sélectionnée"><small>JOUR SÉLECTIONNÉ</small><h2 id="nut46SelectedDate">Aujourd’hui</h2><p id="nut46SelectedName">Aucune journée prévue</p><div class="nut46-selection-actions"><button type="button" class="nut46-primary" id="nut46AssignButton">＋ Ajouter une journée</button><button type="button" class="nut46-danger" id="nut46RemoveAssignment" hidden>Retirer</button></div></section>
+        <section class="nut46-selected" id="nut142Selected" aria-label="Journée sélectionnée"><div class="nut145-day-head"><small>JOUR SÉLECTIONNÉ</small><h2 id="nut46SelectedDate">Aujourd’hui</h2><p id="nut46SelectedName">Aucune journée prévue</p><button type="button" id="nut145DayToggle" aria-expanded="true" aria-controls="nut145DayActions nut145DayBody" aria-label="Replier la journée nutritionnelle" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></div><div class="nut46-selection-actions" id="nut145DayActions"><button type="button" class="nut46-primary" id="nut46AssignButton">＋ Ajouter une journée</button><button type="button" class="nut46-danger" id="nut46RemoveAssignment" hidden>Retirer</button></div></section>
         <div class="nut46-empty" id="nut46NoAssignment" hidden><div class="nut46-illustration" aria-hidden="true">🌿</div><strong>Aucun repas programmé pour ce jour</strong><p>Choisis une journée enregistrée ou crée ton propre modèle alimentaire.</p><button type="button" class="nut46-secondary" id="nut46EmptyCreate" data-premium-only>Créer une journée personnalisée</button></div>
       </section>
       <section id="nut51Goals" hidden aria-label="Définir mes objectifs nutritionnels">
@@ -3563,6 +3574,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
         </section>
       <div id="nut46Details" hidden>
       <div id="nut142DayGroup">
+      <div id="nut145DayBody">
       <div class="nut31-toolbar"><span class="nut31-day-tag" id="nutritionDayTag">☘ Mes repas</span></div>
       <div id="nutritionEditInfo" class="nut31-editinfo" hidden><strong>Mode édition</strong><span>Ajoute, renomme ou supprime tes repas et leurs aliments. Sur une date, tes changements n’affectent pas le modèle original.</span></div>
 
@@ -3587,6 +3599,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
           <input type="text" id="nutritionNewMealName" maxlength="45" placeholder="Ex. Collation du soir (facultatif)" autocomplete="off">
           <div class="nut34-new-actions"><button type="button" id="nutritionNewMealCancel">Annuler</button><button type="button" id="nutritionCreateMealConfirm">Créer le repas</button></div>
         </form>
+      </div>
       </div>
       </div>
       <section class="nut31-note"><strong>À propos des valeurs</strong><p>Le catalogue intégré sert uniquement à tester l’éditeur : ses valeurs sont indicatives et ne constituent pas un extrait officiel vérifié de CIQUAL. Tu peux importer une base nutritionnelle et utiliser les aliments correspondants dans le plan.</p><a href="https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi%3A10.57745%2FRDMHWY" target="_blank" rel="noopener noreferrer">Consulter CIQUAL 2025 (Anses) ↗</a></section>
@@ -5388,12 +5401,14 @@ function nut46ReadRun(date=nut46Selected){const t=nut46Assigned(date);if(!t)retu
 function nut46SaveActive(){if(nut46View==='editor'&&nut46Draft){nut46Draft.meals=nut46Copy(nut31Plan.meals);return}
  if(nut46View==='calendar'&&nut46Assigned()){const r=nut46ReadRun();r.meals=nut46Copy(nut31Plan.meals);r.edited=true;nut46Persist()}}
 function nut46DateCaption(iso){return capitalize(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(parseISO(iso)))}
+function nut145SetExpanded(expanded){const group=$('nut142DayGroup'),toggle=$('nut145DayToggle');group.classList.toggle('nut145-collapsed',!expanded);toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Replier la journée nutritionnelle':'Déplier la journée nutritionnelle')}
 function nut46RenderWeek(){const selected=parseISO(nut46Selected),first=mondayOf(selected),last=addDays(first,6);const same=first.getMonth()===last.getMonth()&&first.getFullYear()===last.getFullYear();
  $('nut46WeekLabel').textContent=same?first.getDate()+' – '+last.getDate()+' '+shortMonth.format(first):first.getDate()+' '+shortMonth.format(first)+' – '+last.getDate()+' '+shortMonth.format(last);
  const days=$('nut46WeekDays');days.replaceChildren();for(let i=0;i<7;i++){const d=addDays(first,i),key=localISO(d),selectedDay=key===nut46Selected,b=document.createElement('button');b.type='button';b.className=(selectedDay?'active ':'')+(nut46Assigned(key)?'has-day':'');b.setAttribute('aria-label',nut46DateCaption(key)+(nut46Assigned(key)?' : journée programmée':''));b.setAttribute('aria-pressed',String(selectedDay));const weekday=document.createElement('small');weekday.textContent=['L','M','M','J','V','S','D'][i];const num=document.createElement('b');num.textContent=d.getDate();const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');b.append(weekday,num,dot);b.onclick=()=>{nut46Selected=key;nut31Editing=false;nut46SetView('calendar')};days.append(b)}$('nut46JumpDate').value=nut46Selected;
  $('nut46SelectedDate').textContent=nut46DateCaption(nut46Selected);const template=nut46Assigned();const r=template?nut46ReadRun():null;
  // V142 — Move the existing day header, keeping the same controls and event handlers.
  const selectedCard=$('nut142Selected');if(template){$('nut142DayGroup').prepend(selectedCard)}else{$('nut46NoAssignment').before(selectedCard)}
+ $('nut145DayToggle').hidden=!template;nut145SetExpanded(true);
  $('nut46SelectedName').textContent=template?template.name+' · '+r.meals.length+' repas'+(r.meals.some(m=>m.checked)?' · suivi commencé':''):'Aucune journée alimentaire programmée';
  $('nut46AssignButton').textContent=template?'⇄ Changer cette journée':'＋ Ajouter une journée';$('nut46RemoveAssignment').hidden=!template;$('nut46NoAssignment').hidden=!!template;
 }
@@ -5732,7 +5747,7 @@ $('nut112ValidateGoals').onclick=()=>{
  nut46SetView('calendar');
 };
 function nut46SetView(view){if(view==='goals'&&!uts120Premium)return;nut46View=view;const editor=view==='editor',library=view==='library',calendar=view==='calendar',goals=view==='goals';$('nut46CalendarHome').hidden=!calendar;$('nut51Goals').hidden=!goals;$('nut46Library').hidden=!library;$('nut46EditorTop').hidden=!editor;$('nut46Details').hidden=goals||library||(calendar&&!nut46Assigned());$('nut46EditorBottom').hidden=!editor;$('nut114StickySummary').hidden=!editor;$('nutritionScreen').classList.toggle('nut46-editor',editor);$('nutritionScreen').classList.toggle('nut51-goals-view',goals);$('nutritionScreen').classList.toggle('nut61-subpage-view',!calendar);$('nut46MealsTitle').textContent=editor?'Repas à composer':'Repas de la journée';$('nutritionEditInfo').querySelector('span').textContent=editor?'Construis ce modèle : nomme tes repas, ajoute tes aliments et ajuste les quantités.':'Les modifications de cette date ne changent pas le modèle de journée enregistré.';
- if(!calendar){$('nut46NoAssignment').before($('nut142Selected'))}
+ if(!calendar){$('nut46NoAssignment').before($('nut142Selected'));$('nut145DayToggle').hidden=true;nut145SetExpanded(true)}
  if(calendar){nut125OpenMeals.clear();nut127EditingMeal=null;nut34CloseNewForm();nut31Editing=false;nut46RenderWeek();if(nut46Assigned()){nut31Plan={version:3,meals:nut46Copy(nut46ReadRun().meals)};nut31Render()}}
  else if(library){nut31Editing=false;nut46RenderLibrary()}
  else if(goals){nut31Editing=false;nut51Render();nut52Render()}
@@ -5752,6 +5767,7 @@ $('nut46SaveDay').onclick=nut46SaveEditor;$('nut46QuickSave').onclick=nut46SaveE
 $('nut46PrevWeek').onclick=()=>{nut46Selected=localISO(addDays(parseISO(nut46Selected),-7));nut46SetView('calendar')};
 $('nut46NextWeek').onclick=()=>{nut46Selected=localISO(addDays(parseISO(nut46Selected),7));nut46SetView('calendar')};
 $('nut46JumpDate').onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){nut46Selected=e.target.value;nut46SetView('calendar')}};
+$('nut145DayToggle').onclick=()=>{if(nut46View==='calendar'&&nut46Assigned())nut145SetExpanded($('nut145DayToggle').getAttribute('aria-expanded')!=='true')};
 $('nut46AssignButton').onclick=nut46OpenAssign;$('nut46AssignClose').onclick=nut46CloseAssign;
 $('nut46AssignOverlay').onclick=e=>{if(e.target===$('nut46AssignOverlay'))nut46CloseAssign()};
 $('nut46AssignNew').onclick=()=>{nut46CloseAssign();nut46OpenEditor(null)};
