@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V169</title>
+  <title>UTS Coaching App — V170</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3363,6 +3363,12 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 #recapScreen .recap169-body{padding:4px 13px 13px;border-top:1px solid #d5e9ed}
 #recapScreen #recap169Details:not([open])>.recap169-body{display:none}
 #recapScreen .wsummaryitem{background:linear-gradient(130deg,#fff,#f0f9fb);border-color:#d5e8ed}
+/* V170 — Action principale du bilan : dégradé lumineux, contraste lisible. */
+#recapScreen #recapSave{
+ background:linear-gradient(110deg,#b0e5f4 0%,#a3e8e0 52%,#a2ead2 100%);
+ color:#174b5d;border:1px solid #91d8d4;
+ box-shadow:0 5px 14px #299f9b1a;font-weight:850;
+}
 @media(max-width:350px){#recapScreen #recap169Details>summary{padding-inline:9px;gap:5px}#recapScreen #recap169Details>summary strong{font-size:12px}#recapScreen #recap169Details>summary span{font-size:9px;padding-inline:5px}}
 </style>
 </head>
