@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V148</title>
+  <title>UTS Coaching App — V149</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3012,6 +3012,20 @@ html:not(.uts-premium) #homeScreen .home-hero{
 
 /* V148 — Réserve de défilement temporaire limitée à l'éditeur d'entraînement. */
 #trainingEditorScreen{padding-bottom:calc(38px + var(--t148-extra-scroll,0px))}
+
+/* V149 — Carte séance repliée par défaut, comme la journée nutritionnelle. */
+#trainingScreen .train149-day-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:0;border:0;background:transparent;color:#173b50;cursor:pointer}
+#trainingScreen .train149-day-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+#trainingScreen .train149-day-name{font-size:18px;line-height:1.28;font-weight:850;letter-spacing:-.4px;overflow-wrap:anywhere}
+#trainingScreen .train149-day-copy .training-meta{margin:0;gap:8px}
+#trainingScreen .train149-day-arrow{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid #d3e7e8;border-radius:10px;background:#f4fbfc;color:#477c89}
+#trainingScreen .train149-day-arrow svg{width:17px;height:17px}
+#trainingScreen .train149-day-toggle[aria-expanded="true"] .train149-day-arrow svg{transform:rotate(180deg)}
+#trainingScreen .train149-day-toggle:focus-visible{outline:2px solid #54b3b7;outline-offset:3px;border-radius:8px}
+#trainingScreen .training-session.train149-collapsed{padding:0}
+#trainingScreen #train149SessionBody{margin-top:10px}
+#trainingScreen #train149SessionBody .training-session-top{justify-content:flex-end;margin-bottom:8px}
+#trainingScreen #train149SessionBody[hidden],#trainingScreen #train149DayActions[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -3135,7 +3149,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
   </section>
   <section class="v101-day-card" aria-label="Séance du jour">
     <div id="trainingSessionHolder"></div>
-    <div class="t41-schedule-actions"><button id="trainingAssignBtn" class="t41-assign-btn" type="button">＋ Ajouter une séance à ce jour</button><button id="trainingUnassignBtn" class="t41-unschedule" type="button" hidden>Retirer du calendrier</button></div>
+    <div class="t41-schedule-actions" id="train149DayActions"><button id="trainingAssignBtn" class="t41-assign-btn" type="button">＋ Ajouter une séance à ce jour</button><button id="trainingUnassignBtn" class="t41-unschedule" type="button" hidden>Retirer du calendrier</button></div>
   </section>
   <div class="training-upcoming" id="trainingUpcoming" hidden><div><h3>À venir</h3><strong id="upcomingTitle"></strong><p id="upcomingMeta"></p></div><button id="upcomingGo" aria-label="Afficher la prochaine séance">→</button></div>
   <div class="t41-create-area" data-premium-only><button class="t41-create-program" type="button" id="trainingCreateProgram"><span class="t41-create-icon">＋</span><span>Créer mon programme</span><span class="t41-create-chevron">›</span></button><p>Crée tes séances, puis organise-les dans le calendrier.</p></div>
@@ -4191,8 +4205,21 @@ function renderTraining(){syncPlanning();$('trainingMonthTitle').textContent=cap
  const dateKey=localISO(selected),assigned=train41Assigned(dateKey);let p=null;
  if(assigned){const run=train41Data.runs[dateKey],exercises=run?.templateId===assigned.id?run.exercises:assigned.exercises;const total=exercises.reduce((n,e)=>n+e.sets.length,0),done=exercises.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);const status=run?.templateId===assigned.id&&run?.finishedAt?'TERMINÉE':done?'EN COURS':'PRÉVUE';p={title:train41Escape(assigned.name),status,exercises:exercises.map(e=>train41Escape(e.name)),minutes:null,sets:{done,total}};}
  $('trainingAssignBtn').textContent=assigned||p?'⇄ Changer la séance de ce jour':'＋ Ajouter une séance à ce jour';$('trainingUnassignBtn').hidden=!assigned;
- const holder=$('trainingSessionHolder');holder.replaceChildren();
+ const holder=$('trainingSessionHolder');holder.replaceChildren();$('train149DayActions').hidden=false;
  if(p){const session=document.createElement('article');session.className='training-session';const count=p.exercises.length||p.count;const cta=p.status==='EN COURS'?'Reprendre la séance':p.status==='TERMINÉE'?'Voir le bilan':(p.exercises.length?'Commencer la séance':'Voir la séance');session.innerHTML=`<div class="training-session-top"><span class="training-status ${p.status==='EN COURS'?'':'muted'}">${p.status}</span><button class="training-detail-link" type="button">Détails ···</button></div><h3>${p.title}</h3><div class="training-meta"><span>▥ ${count||'À définir'} exercices</span>${p.minutes?`<span>◷ ~${p.minutes} min</span>`:''}</div><p class="training-exercises">${p.exercises.length?p.exercises.join(' · '):'Programme détaillé à compléter'}</p>${p.sets?`<div class="training-progressrow"><span>Progression de la séance</span><strong>${p.sets.done}/${p.sets.total} séries</strong></div><div class="training-progressbar"><span style="width:${100*p.sets.done/p.sets.total}%"></span></div>`:''}<button type="button" class="training-cta"><span>${cta}</span><span>→</span></button>`;session.querySelector('.training-detail-link').onclick=()=>openWorkout(localISO(selected));session.querySelector('.training-cta').onclick=()=>openWorkout(localISO(selected));holder.append(session);
+ // V149 — The assigned session opens only on request; the actions follow the same state.
+ const title=session.querySelector('h3'),status=session.querySelector('.training-status'),meta=session.querySelector('.training-meta');
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='train149-day-toggle';toggle.setAttribute('aria-controls','train149SessionBody train149DayActions');
+ const copy=document.createElement('span');copy.className='train149-day-copy';
+ const name=document.createElement('span');name.className='train149-day-name';name.textContent=title.textContent;
+ const info=document.createElement('span');info.className='training-meta';info.append(...meta.childNodes);
+ copy.append(status,name,info);
+ const arrow=document.createElement('span');arrow.className='train149-day-arrow';arrow.setAttribute('aria-hidden','true');arrow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+ toggle.append(copy,arrow);title.remove();meta.remove();
+ const body=document.createElement('div');body.id='train149SessionBody';body.append(...session.childNodes);session.append(toggle,body);
+ const actions=$('train149DayActions');
+ function setExpanded(expanded){toggle.setAttribute('aria-expanded',String(expanded));body.hidden=!expanded;actions.hidden=!expanded;session.classList.toggle('train149-collapsed',!expanded)}
+ toggle.onclick=()=>setExpanded(toggle.getAttribute('aria-expanded')!=='true');setExpanded(false);
  }else{holder.innerHTML='<div class="training-empty"><span class="training-empty-icon" aria-hidden="true">🌿</span><strong>Aucune séance prévue</strong></div>';}
  const after=Object.keys(train41Data.calendar).filter(k=>k>localISO(selected)&&train41Assigned(k)).sort()[0];$('trainingUpcoming').hidden=!after;if(after){const next=train41Assigned(after),d=parseISO(after);$('upcomingTitle').textContent=next.name;const count=next.exercises.length;$('upcomingMeta').textContent=capitalize(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(d))+' · '+count+' exercices';$('upcomingGo').onclick=()=>selectDate(d);}
 }
