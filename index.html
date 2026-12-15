@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V152</title>
+  <title>UTS Coaching App — V153</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3054,6 +3054,50 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #suiviScreen #trackingCards .tracking-card:is(.tracking-card-steps,.tracking-card-sleep,.tracking-card-weight,.tracking-card-energy)::after{
  right:auto;left:-35%;bottom:-75%;width:81%;height:108%;background:var(--v151-wave2);transform:rotate(25deg);
 }
+
+/* V153 — Fiche exercice : identité glacier/menthe, maquette validée. */
+#exerciseDetailScreen .ex67-head{margin-bottom:12px}
+#exerciseDetailScreen .ex67-head-center::after{margin:0 auto}
+#exerciseDetailScreen .ex67-detail-card{
+ position:relative;isolation:isolate;overflow:hidden;padding:15px 13px;border-radius:19px;
+ border-color:#bce9e6;background:linear-gradient(120deg,#f0fbff,#e2f8f2);box-shadow:0 7px 18px #216b8012;
+}
+#exerciseDetailScreen .ex67-detail-card::before{
+ content:'';position:absolute;z-index:-1;right:-18%;bottom:-60%;width:76%;height:145%;border-radius:50%;transform:rotate(-35deg);background:linear-gradient(140deg,#b5eafa55,#9be9d251);pointer-events:none;
+}
+#exerciseDetailScreen .ex153-copy{position:relative;z-index:1;max-width:100%}
+#exerciseDetailScreen .ex67-detail-title{font-size:20px;max-width:78%;margin:7px 0 4px;color:#143a50}
+#exerciseDetailScreen .ex67-detail-sub{font-size:12px;color:#608191}
+#exerciseDetailScreen .ex153-art{position:absolute;right:8px;bottom:0;width:28%;height:100%;display:grid;place-items:center;color:#73cfc0;opacity:.64;pointer-events:none}
+#exerciseDetailScreen .ex153-art svg{width:100%;max-height:100%;filter:drop-shadow(0 1px 0 #fff)}
+#exerciseDetailScreen .ex153-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;max-width:85%}
+#exerciseDetailScreen .ex153-tags>span{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#d0f0edb5;color:#246c72;font-size:10.5px;font-weight:700}
+#exerciseDetailScreen .ex153-tags>span[hidden]{display:none!important}
+#exerciseDetailScreen .ex153-tags svg,#exerciseDetailScreen .ex153-advice svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#exerciseDetailScreen .ex67-section-title{font-size:14px;color:#153b51;margin:16px 2px 9px}
+#exerciseDetailScreen .ex67-video-frame{position:relative;isolation:isolate;border-radius:18px;background:linear-gradient(145deg,#205d78,#14384f);border:1px solid #3c7a92;box-shadow:0 7px 18px #184c6526}
+#exerciseDetailScreen .ex67-video-empty{position:relative;isolation:isolate;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 13px;overflow:hidden}
+#exerciseDetailScreen .ex67-video-empty::before{content:'';position:absolute;z-index:-1;right:-10%;bottom:-58%;width:115%;height:88%;background:#64b8de19;border-radius:50%;transform:rotate(-11deg)}
+#exerciseDetailScreen .ex67-video-empty .ex67-play{width:49px;height:49px;margin-bottom:8px;border-color:#b4e7f6a0;background:#c7f2ff1a}
+#exerciseDetailScreen .ex67-play svg{width:24px;height:24px}
+#exerciseDetailScreen .ex67-video-empty strong{font-size:14px}
+#exerciseDetailScreen .ex67-video-empty p{font-size:10.5px;color:#d2e8f0;margin:5px 0 0}
+#exerciseDetailScreen .ex153-clapper{position:absolute;z-index:-1;right:8%;top:13%;width:54px;height:54px;fill:none;stroke:#8fd5f1;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.13;transform:rotate(-12deg)}
+#exerciseDetailScreen .ex67-video-hint{font-size:10px}
+#exerciseDetailScreen .ex153-advice{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 11px;border-radius:15px;border:1px solid #c7ebe8;background:linear-gradient(120deg,#eefaff,#e5f8f3);box-shadow:0 4px 13px #24777a0b}
+#exerciseDetailScreen .ex153-advice-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#d9f5f3,#c4eee3);color:#159783}
+#exerciseDetailScreen .ex153-advice-icon svg{width:24px;height:24px}
+#exerciseDetailScreen .ex153-advice>div{min-width:0;border-left:1px solid #bce2e3;padding-left:10px}
+#exerciseDetailScreen .ex153-advice strong{font-size:12px;color:#173e53}
+#exerciseDetailScreen .ex153-advice p{margin:3px 0 0;font-size:11px;line-height:1.45;color:#557789}
+#exerciseDetailScreen .ex67-perf-box{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#fff,#eef9fc);border-color:#cfe6ed;box-shadow:0 6px 17px #25526912}
+#exerciseDetailScreen .ex67-perf-box::before,#exerciseDetailScreen .ex67-perf-box::after{content:'';position:absolute;z-index:-1;pointer-events:none;bottom:-43px;width:55%;height:75px;border-radius:50%;background:#b9e9ea50;transform:rotate(24deg);left:-18%}
+#exerciseDetailScreen .ex67-perf-box::after{left:auto;right:-18%;transform:rotate(-25deg);background:#b5e8f25c}
+#exerciseDetailScreen .ex67-none{padding:13px 5px;gap:8px;color:#607e90}
+#exerciseDetailScreen .ex67-none .symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#d6f3ed;color:#159783}
+#exerciseDetailScreen .ex67-none .symbol svg{width:22px;height:22px}
+#exerciseDetailScreen .ex67-none strong{font-size:13px;color:#173c50}
+@media(max-width:350px){#exerciseDetailScreen .ex67-detail-title{font-size:18px}#exerciseDetailScreen .ex67-detail-card{padding:12px 10px}#exerciseDetailScreen .ex153-tags{max-width:100%}}
 </style>
 </head>
 <body>
@@ -3200,11 +3244,12 @@ html:not(.uts-premium) #homeScreen .home-hero{
   </form>
 </main>
 <main class="screen ex67-screen" id="exerciseDetailScreen" hidden>
-  <div class="ex67-head"><button type="button" class="ex67-back" id="ex67DetailBack" aria-label="Retour à la bibliothèque d’exercices">‹</button><div class="ex67-head-center"><h1>Exercice</h1></div><div aria-hidden="true"></div></div>
-  <section class="ex67-detail-card"><div class="ex67-detail-kicker">FICHE EXERCICE</div><h2 id="ex67DetailName" class="ex67-detail-title"></h2><p id="ex67DetailCategory" class="ex67-detail-sub"></p></section>
+  <div class="ex67-head"><button type="button" class="ex67-back" id="ex67DetailBack" aria-label="Retour à la bibliothèque d’exercices">‹</button><div class="ex67-head-center" aria-hidden="true"></div><div aria-hidden="true"></div></div>
+  <section class="ex67-detail-card" aria-labelledby="ex67DetailName"><div class="ex153-art" id="ex153Art" aria-hidden="true"></div><div class="ex153-copy"><div class="ex67-detail-kicker">FICHE EXERCICE</div><h2 id="ex67DetailName" class="ex67-detail-title"></h2><p id="ex67DetailCategory" class="ex67-detail-sub"></p><div class="ex153-tags"><span id="ex153Equipment" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-3 3M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l3-3"/></svg><span></span></span><span id="ex153Muscle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span></span></span></div></div></section>
   <h3 class="ex67-section-title">Vidéo d’exécution</h3>
   <div id="ex67VideoFrame" class="ex67-video-frame" aria-label="Lecteur vidéo de l’exercice"></div>
   <p id="ex67VideoHint" class="ex67-video-hint"></p>
+  <aside class="ex153-advice"><span class="ex153-advice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0c-1 .8-1 1.5-1 3H9c0-1.5 0-2.2-1-3ZM12 1v2M3 5l2 2m16-2-2 2M1 12h2m18 0h2"/></svg></span><div><strong>Conseils d’exécution</strong><p id="ex153Tip"></p></div></aside>
 
   <h3 class="ex67-section-title">Mes performances</h3>
   <section class="ex67-perf-box" id="ex67Performance" aria-live="polite"></section>
@@ -4023,11 +4068,11 @@ function ex67RenderVideo(){const frame=$('ex67VideoFrame'),raw=ex67Data.videos[e
  $('ex67VideoUrl').value=raw;$('ex67VideoError').hidden=true;
  if(video){if(video.kind==='youtube'){const iframe=document.createElement('iframe');iframe.title='Vidéo d’exécution de '+ex67NameCategory(ex67Active).name;iframe.src=video.url;iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';frame.append(iframe)}else{const el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';el.src=video.url;el.setAttribute('aria-label','Vidéo d’exécution');frame.append(el)}
   $('ex67VideoHint').textContent='Regarde le mouvement avant de reproduire l’exercice. La lecture nécessite une connexion et dépend de la disponibilité de la vidéo.';
- }else{const empty=document.createElement('div');empty.className='ex67-video-empty';empty.innerHTML='<span class="ex67-play" aria-hidden="true">▷</span><strong>Vidéo à ajouter</strong><p>Ton coach pourra associer ici la démonstration de l’exercice.</p>';frame.append(empty);$('ex67VideoHint').textContent='Aucun tutoriel n’est encore associé à cet exercice.'}
+ }else{const empty=document.createElement('div');empty.className='ex67-video-empty';empty.innerHTML='<span class="ex67-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m8 4 12 8-12 8Z"/></svg></span><strong>Vidéo à ajouter</strong><p>Ton coach pourra associer ici la démonstration de l’exercice.</p><svg class="ex153-clapper" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 23h44v31H10zM8 12 50 2l4 15-42 10zM19 10l7 13M34 6l7 13"/><path d="m28 31 13 8-13 8z"/></svg>';frame.append(empty);$('ex67VideoHint').textContent='Aucun tutoriel n’est encore associé à cet exercice.'}
 }
 function ex67FormatDate(date){const [y,m,d]=date.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',year:'numeric'}).format(new Date(y,m-1,d,12))}
 function ex67RenderPerformance(){const holder=$('ex67Performance');holder.replaceChildren();const hist=ex67History(ex67Active);
- if(!hist.length){const empty=document.createElement('div');empty.className='ex67-none';empty.innerHTML='<span class="symbol" aria-hidden="true">▤</span><strong>Aucune performance enregistrée</strong><span>Lorsque tu valideras des séries de cet exercice dans Training, tes charges et répétitions apparaîtront ici.</span>';holder.append(empty);return;}
+ if(!hist.length){const empty=document.createElement('div');empty.className='ex67-none';empty.innerHTML='<span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 20v-5m7 5V9m7 11V3"/></svg></span><strong>Aucune performance enregistrée</strong><span>Lorsque tu valideras des séries de cet exercice dans Training, tes charges et répétitions apparaîtront ici.</span>';holder.append(empty);return;}
  const allSets=hist.flatMap(r=>r.sets),withLoad=allSets.filter(s=>s.kg!==null),best=withLoad.length?Math.max(...withLoad.map(s=>s.kg)):null;
  const volume=hist.reduce((n,r)=>n+r.volume,0),totalSets=allSets.length;
  const stats=document.createElement('div');stats.className='ex67-perf-grid';
@@ -4043,7 +4088,35 @@ function ex67RenderPerformance(){const holder=$('ex67Performance');holder.replac
  }
  holder.append(list);
 }
-function ex67OpenDetail(id){ex67Active=id;const ex=ex67NameCategory(id);$('ex67DetailName').textContent=ex.name;$('ex67DetailCategory').textContent=ex.category;ex67RenderVideo();ex67RenderPerformance();$('ex67VideoConfig').open=false;showScreen('exerciseDetailScreen')}
+/* V153 — Métadonnées visuelles dérivées du catalogue, sans inventer le matériel. */
+function ex153Decorate(ex){
+ const n=ex67Normalize(ex.name),category=ex.category;
+ const equipmentRules=[[/elastique/,'Élastique'],[/smith/,'Smith machine'],[/poulie|cable|corde(?! a sauter)/,'Poulie'],[/halteres?/,'Haltères'],[/kettlebell/,'Kettlebell'],[/barre/,'Barre'],[/machine|pec deck|leg curl|leg extension|chest press|hack squat|presse a cuisses/,'Machine'],[/tapis/,'Tapis'],[/corde a sauter/,'Corde'],[/rameur/,'Rameur'],[/velo/,'Vélo']];
+ const equipment=equipmentRules.find(([re])=>re.test(n))?.[1]||'';
+ const eq=$('ex153Equipment');eq.hidden=!equipment;eq.querySelector('span').textContent=equipment;
+ const muscle=$('ex153Muscle');muscle.querySelector('span').textContent=category;muscle.hidden=!category;
+ const art={
+ 'Fessiers':'<path d="M38 8c0 25-13 32-18 48-5 17 1 36 10 54m38-102c-2 26 19 31 24 48 6 23-12 39-30 29-8 11-11 23-12 35M63 42c-9 7-14 20-10 31 3 8 9 13 15 12M53 27c-18-2-27 13-29 23"/><path d="m96 40 8-7m-5 17 11-2m-12 12 9 4"/>',
+ 'Bras':'<path d="M30 96c-10-12-12-26-6-40l13-27 15 5-5 28 15-5 15-26 15 6-9 34c-4 16-17 26-33 27zM37 29l-4-10 10-7 15 8-6 14M77 31l4-13 13 2 6 12-8 5"/>',
+ 'Quadriceps':'<path d="M33 10c-9 24-8 49 0 77l-5 29m24-106c11 23 9 47-1 77l4 29M71 10c-9 24-8 49 0 77l-5 29m24-106c11 23 9 47-1 77l4 29M34 30c9 14 11 33 5 47m33-47c9 14 11 33 5 47"/>',
+ 'Ischio-jambiers':'<path d="M33 10c-9 24-8 49 0 77l-5 29m24-106c11 23 9 47-1 77l4 29M71 10c-9 24-8 49 0 77l-5 29m24-106c11 23 9 47-1 77l4 29M34 25q-8 28 5 55m33-55q-8 28 5 55"/>',
+ 'Cardio':'<path d="M12 65h23l10-28 15 56 15-32h33M60 108C25 90 8 65 16 39c6-20 31-24 44-6 13-18 38-14 44 6 8 26-9 51-44 69Z"/>',
+ 'Mollets':'<path d="M38 12c-8 23-8 41 0 62l-6 32 23 3M55 12c12 22 14 40 0 62l-3 32M74 12c-8 23-8 41 0 62l-6 32 23 3M91 12c12 22 14 40 0 62l-3 32"/>',
+ 'Pectoraux':'<path d="M44 12v12L22 34l-12 24 15 10 11-16v57h48V52l11 16 15-10-12-24-22-10V12M60 33v39M36 43q12 20 24 16 12 4 24-16"/>',
+ 'Dos':'<path d="M44 12v12L22 34l-12 24 15 10 11-16v57h48V52l11 16 15-10-12-24-22-10V12M60 28v70M35 41l25 27 25-27M42 76l18 17 18-17"/>',
+ 'Épaules':'<path d="M44 12v12L22 34l-12 24 15 10 11-16v57h48V52l11 16 15-10-12-24-22-10V12M23 34q19 1 13 18m61-18q-19 1-13 18"/>',
+ 'Abdominaux':'<path d="M44 12v12L22 34l-12 24 15 10 11-16v57h48V52l11 16 15-10-12-24-22-10V12M60 40v57M45 49h30m-30 15h30m-30 15h30"/>',
+ 'Mobilité':'<circle cx="60" cy="18" r="10"/><path d="M60 30v44m-38-31 38 9 38-9M60 74l-26 35m26-35 26 35"/>'
+ };
+ const fallback='<path d="M35 33v54m-12-43v32m-12-22v12m74-33v54m12-43v32m12-22v12M35 60h50"/>';
+ $('ex153Art').innerHTML='<svg viewBox="0 0 120 124" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(art[category]||fallback)+'</svg>';
+ let tip='Adapte la charge à ton niveau et privilégie une exécution maîtrisée, sans douleur.';
+ if(/abduction/.test(n))tip='Garde le buste stable et contrôle le mouvement sur toute l’amplitude confortable, sans élan.';
+ else if(category==='Cardio')tip='Commence progressivement et adapte ton intensité à ton niveau.';
+ else if(category==='Mobilité')tip='Effectue les mouvements lentement, sans forcer une amplitude douloureuse.';
+ $('ex153Tip').textContent=tip;
+}
+function ex67OpenDetail(id){ex67Active=id;const ex=ex67NameCategory(id);$('ex67DetailName').textContent=ex.name;$('ex67DetailCategory').textContent=ex.category;ex153Decorate(ex);ex67RenderVideo();ex67RenderPerformance();$('ex67VideoConfig').open=false;showScreen('exerciseDetailScreen')}
 $('ex67OpenLibrary').onclick=ex67OpenLibrary;
 $('ex67LibraryBack').onclick=()=>{renderTraining();showScreen('trainingScreen')};
 $('ex67DetailBack').onclick=()=>{ex67RenderList();showScreen('exerciseLibraryScreen')};
