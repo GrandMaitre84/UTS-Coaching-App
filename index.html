@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V147</title>
+  <title>UTS Coaching App — V148</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3009,6 +3009,9 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #nut145DayToggle:focus-visible{outline:2px solid #54b3b7;outline-offset:2px}
 #nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup.nut145-collapsed #nut145DayBody,
 #nutritionScreen:not(.nut61-subpage-view):not(.nut46-editor) #nut142DayGroup.nut145-collapsed #nut145DayActions{display:none!important}
+
+/* V148 — Réserve de défilement temporaire limitée à l'éditeur d'entraînement. */
+#trainingEditorScreen{padding-bottom:calc(38px + var(--t148-extra-scroll,0px))}
 </style>
 </head>
 <body>
@@ -4054,7 +4057,37 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&i===1){e.preventDefault();controls[0].focus()}
  }
 });
-$('t41AddExercise').onclick=()=>{if(train41Draft.exercises.length>=30)return;train41Draft.exercises.push({id:train41Id(),name:'',equipment:'',alternative:null,sets:[{kg:'',reps:'',repMin:'8',repMax:'12'}]});train41RenderEditor();const inputs=$('t41Exercises').querySelectorAll('.t41-ex-card>input');inputs[inputs.length-1]?.focus()};
+/* V148 — Aligner le nouvel exercice dans le défilement interne, y compris après l'ouverture du clavier iOS. */
+function train148FocusNewExercise(card){
+ const editor=$('trainingEditorScreen'),input=card?.querySelector(':scope > input');
+ if(!input)return;
+ const viewport=window.visualViewport;
+ let frame=0,stopped=false;
+ const isActive=()=>card.isConnected&&!editor.hidden&&document.activeElement===input;
+ function align(){
+  if(stopped||!isActive())return;
+  const visibleTop=Math.max(scroll.getBoundingClientRect().top,viewport?.offsetTop||0);
+  const desired=Math.max(0,scroll.scrollTop+card.getBoundingClientRect().top-visibleTop-12);
+  const max=Math.max(0,scroll.scrollHeight-scroll.clientHeight);
+  const extra=Math.max(0,desired-max);
+  if(extra>1){
+   const current=Number.parseFloat(editor.style.getPropertyValue('--t148-extra-scroll'))||0;
+   editor.style.setProperty('--t148-extra-scroll',Math.ceil(current+extra+2)+'px');
+  }
+  scroll.scrollTop=desired;
+ }
+ function schedule(){if(stopped)return;cancelAnimationFrame(frame);frame=requestAnimationFrame(align)}
+ function stop(){if(stopped)return;stopped=true;cancelAnimationFrame(frame);viewport?.removeEventListener('resize',schedule);viewport?.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);scroll.removeEventListener('pointerdown',stop);scroll.removeEventListener('touchstart',stop);}
+ input.addEventListener('blur',()=>{stop();editor.style.removeProperty('--t148-extra-scroll')},{once:true});
+ viewport?.addEventListener('resize',schedule);viewport?.addEventListener('scroll',schedule);
+ window.addEventListener('resize',schedule);scroll.addEventListener('pointerdown',stop,{passive:true});scroll.addEventListener('touchstart',stop,{passive:true});
+ // Focus synchrone dans le clic : nécessaire à l'ouverture du clavier sur iOS.
+ try{input.focus({preventScroll:true})}catch(e){input.focus()}
+ align();schedule();
+ for(const delay of [100,280,550])setTimeout(schedule,delay);
+ setTimeout(stop,850);
+}
+$('t41AddExercise').onclick=()=>{if(train41Draft.exercises.length>=30)return;train41Draft.exercises.push({id:train41Id(),name:'',equipment:'',alternative:null,sets:[{kg:'',reps:'',repMin:'8',repMax:'12'}]});train41RenderEditor();const card=$('t41Exercises').lastElementChild;train148FocusNewExercise(card)};
 $('t41SaveTemplate').onclick=train41SaveEditor;
 $('t41SessionName').addEventListener('input',()=>{$('t41SessionName').setCustomValidity('');if(train41Draft)train41Draft.name=$('t41SessionName').value});
 $('trainingAssignBtn').onclick=train41OpenAssign;
