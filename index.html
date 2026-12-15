@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V159</title>
+  <title>UTS Coaching App — V160</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3154,6 +3154,17 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #exerciseDetailScreen .ex158-perf>section{margin-top:9px;padding-top:9px;border-top:1px solid #cfe6ed}
 #exerciseDetailScreen .ex158-perf:not([open])>section{display:none}
 #exerciseDetailScreen .ex158-perf>summary:focus-visible{outline:2px solid #159783;outline-offset:3px;border-radius:10px}
+/* V160 — Neutraliser le flash tactile natif iOS sur les deux accordéons. */
+#exerciseDetailScreen .ex153-advice,
+#exerciseDetailScreen .ex158-perf,
+#exerciseDetailScreen .ex153-advice>summary,
+#exerciseDetailScreen .ex158-perf>summary,
+#exerciseDetailScreen .ex153-advice>summary *,
+#exerciseDetailScreen .ex158-perf>summary *{-webkit-tap-highlight-color:transparent}
+#exerciseDetailScreen .ex153-advice>summary,
+#exerciseDetailScreen .ex158-perf>summary{-webkit-user-select:none;user-select:none}
+#exerciseDetailScreen .ex153-advice>summary:focus:not(:focus-visible),
+#exerciseDetailScreen .ex158-perf>summary:focus:not(:focus-visible){outline:none}
 </style>
 </head>
 <body>
