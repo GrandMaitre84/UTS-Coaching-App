@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V171</title>
+  <title>UTS Coaching App — V172</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3370,6 +3370,28 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  box-shadow:0 5px 14px #299f9b1a;font-weight:850;
 }
 @media(max-width:350px){#recapScreen #recap169Details>summary{padding-inline:9px;gap:5px}#recapScreen #recap169Details>summary strong{font-size:12px}#recapScreen #recap169Details>summary span{font-size:9px;padding-inline:5px}}
+/* V172 — Bandeau Ressources assorti à Nutrition, Entraînement et Suivi. */
+#academyResourcesScreen .v172-resources-hero{
+ position:relative;isolation:isolate;min-height:101px;overflow:hidden;
+ border-radius:20px;display:flex;align-items:center;justify-content:center;
+ padding:19px 47px 17px;border:1px solid #ccecf2;margin:0 0 15px;
+ background:linear-gradient(116deg,#e5e5fa 0%,#e0f6ff 46%,#c9f5e7 100%);
+ box-shadow:0 8px 19px rgba(34,100,122,.10);
+}
+#academyResourcesScreen .v172-resources-hero::before,#academyResourcesScreen .v172-resources-hero::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ right:-20%;bottom:-88px;width:95%;height:145px;background:#76dcca24;transform:rotate(-8deg);
+}
+#academyResourcesScreen .v172-resources-hero::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb1a;transform:none}
+#academyResourcesScreen .v172-resources-hero .acad43-back{position:absolute;top:8px;left:8px;z-index:2;background:#ffffffd9;border-color:#d3e5ea}
+#academyResourcesScreen .v172-resources-copy{min-width:0;width:100%;text-align:center}
+#academyResourcesScreen .v172-resources-hero h1{font-size:23px;line-height:1.18;color:#193e57;font-weight:850;letter-spacing:-.6px;margin:0}
+#academyResourcesScreen .v172-resources-hero h1::after{display:none;content:none}
+#academyResourcesScreen .v172-resources-hero .acad43-lead{margin:6px auto 0;max-width:100%;font-size:11px;line-height:1.45;color:#5a8296}
+@media(max-width:350px){
+ #academyResourcesScreen .v172-resources-hero{min-height:94px;padding:16px 43px}
+ #academyResourcesScreen .v172-resources-hero h1{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -3596,8 +3618,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
   <details class="v76-help"><summary>Comment fonctionne le déblocage ?</summary><p>Dans l’application finale, la semaine sera calculée automatiquement à partir de la date de début du coaching. Les vidéos futures ne seront pas accessibles.</p></details>
 </main>
 <main class="screen academy-resources-screen" id="academyResourcesScreen" hidden>
- <header class="acad43-top"><button type="button" id="acad43Back" class="acad43-back" aria-label="Retour à l’Académie">‹</button><h1>Ressources</h1><span aria-hidden="true"></span></header>
- <p class="acad43-lead">Toutes les fiches visuelles de tes vidéos, à consulter ou à garder sur ton téléphone.</p>
+ <header class="acad43-top v172-resources-hero"><button type="button" id="acad43Back" class="acad43-back" aria-label="Retour à l’Académie">‹</button><div class="v172-resources-copy"><h1>Ressources</h1><p class="acad43-lead">Toutes les fiches visuelles de tes vidéos, à consulter ou à garder sur ton téléphone.</p></div></header>
  <section class="acad43-overview"><div><strong>Ma bibliothèque de fiches</strong><span>Un résumé PDF pour chaque vidéo</span></div><b id="acad43Count">0 / 13</b></section>
  <p id="acad43Notice" class="acad43-notice" role="status" aria-live="polite"></p>
  <div id="acad43Categories" aria-label="Catégories de ressources"></div>
