@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V145</title>
+  <title>UTS Coaching App — V146</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3432,7 +3432,7 @@ html:not(.uts-premium) #homeScreen .home-hero{
           <div class="nut46-days" id="nut46WeekDays" role="group" aria-label="Jours du calendrier nutritionnel"></div>
           <div class="nut46-calendar-foot"><label for="nut46JumpDate">Aller à une date</label><input type="date" id="nut46JumpDate" aria-label="Choisir une date du calendrier nutritionnel"></div>
         </div>
-        <section class="nut46-selected" id="nut142Selected" aria-label="Journée sélectionnée"><div class="nut145-day-head"><small>JOUR SÉLECTIONNÉ</small><h2 id="nut46SelectedDate">Aujourd’hui</h2><p id="nut46SelectedName">Aucune journée prévue</p><button type="button" id="nut145DayToggle" aria-expanded="true" aria-controls="nut145DayActions nut145DayBody" aria-label="Replier la journée nutritionnelle" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></div><div class="nut46-selection-actions" id="nut145DayActions"><button type="button" class="nut46-primary" id="nut46AssignButton">＋ Ajouter une journée</button><button type="button" class="nut46-danger" id="nut46RemoveAssignment" hidden>Retirer</button></div></section>
+        <section class="nut46-selected" id="nut142Selected" aria-label="Journée sélectionnée"><div class="nut145-day-head"><small>JOUR SÉLECTIONNÉ</small><h2 id="nut46SelectedDate">Aujourd’hui</h2><p id="nut46SelectedName">Aucune journée prévue</p><button type="button" id="nut145DayToggle" aria-expanded="false" aria-controls="nut145DayActions nut145DayBody" aria-label="Déplier la journée nutritionnelle" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></div><div class="nut46-selection-actions" id="nut145DayActions"><button type="button" class="nut46-primary" id="nut46AssignButton">＋ Ajouter une journée</button><button type="button" class="nut46-danger" id="nut46RemoveAssignment" hidden>Retirer</button></div></section>
         <div class="nut46-empty" id="nut46NoAssignment" hidden><div class="nut46-illustration" aria-hidden="true">🌿</div><strong>Aucun repas programmé pour ce jour</strong><p>Choisis une journée enregistrée ou crée ton propre modèle alimentaire.</p><button type="button" class="nut46-secondary" id="nut46EmptyCreate" data-premium-only>Créer une journée personnalisée</button></div>
       </section>
       <section id="nut51Goals" hidden aria-label="Définir mes objectifs nutritionnels">
@@ -5408,7 +5408,7 @@ function nut46RenderWeek(){const selected=parseISO(nut46Selected),first=mondayOf
  $('nut46SelectedDate').textContent=nut46DateCaption(nut46Selected);const template=nut46Assigned();const r=template?nut46ReadRun():null;
  // V142 — Move the existing day header, keeping the same controls and event handlers.
  const selectedCard=$('nut142Selected');if(template){$('nut142DayGroup').prepend(selectedCard)}else{$('nut46NoAssignment').before(selectedCard)}
- $('nut145DayToggle').hidden=!template;nut145SetExpanded(true);
+ $('nut145DayToggle').hidden=!template;nut145SetExpanded(!template);
  $('nut46SelectedName').textContent=template?template.name+' · '+r.meals.length+' repas'+(r.meals.some(m=>m.checked)?' · suivi commencé':''):'Aucune journée alimentaire programmée';
  $('nut46AssignButton').textContent=template?'⇄ Changer cette journée':'＋ Ajouter une journée';$('nut46RemoveAssignment').hidden=!template;$('nut46NoAssignment').hidden=!!template;
 }
