@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V209</title>
+  <title>UTS Coaching App — V210</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -4197,8 +4197,8 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 <main class="screen tracking-extra-screen badge-screen" id="trackingBadgesScreen" hidden>
  <div class="tracking-extra-heading"><button type="button" class="tracking-extra-back" aria-label="Retour au suivi">‹</button><div><h1>Badges</h1><span></span></div><div></div></div>
  <section class="badge-level" aria-label="Progression des badges">
-  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 20 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
-  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
+  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 24 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
+  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
   <p>Débloque des succès en avançant dans ton coaching.</p>
  </section>
  <div class="badge-catalogue-head"><div><strong>Tes succès</strong><small>Appuie sur un badge pour découvrir son objectif</small></div></div>
@@ -5798,17 +5798,22 @@ const V192_WALKER_IDS={'steps:day-1000':'steps:grade-wood','steps:day-2500':'ste
 // V208 — Séances terminées cumulées, sans condition de régularité ni de charge.
 // Les paliers au-delà de 20 sont repris à titre provisoire de la maquette.
 const TRAINING_SESSION_GRADES=[
- [1,'Bois','wood'],
- [10,'Bronze','bronze'],
- [20,'Argent','silver'],
- [50,'Or','gold'],
- [100,'Platine','platinum'],
- [250,'Saphir','sapphire'],
- [500,'Améthyste','amethyst'],
- [1000,'Diamant','diamond']
+ [1,'Sportif de bois','wood'],
+ [5,'Sportif de fer','iron'],
+ [10,'Sportif de bronze','bronze'],
+ [20,'Sportif d’argent','silver'],
+ [50,'Sportif d’or','gold'],
+ [100,'Sportif de platine','platinum'],
+ [150,'Sportif de saphir','sapphire'],
+ [250,'Sportif de rubis','ruby'],
+ [350,'Sportif de topaze','topaz'],
+ [500,'Sportif d’améthyste','amethyst'],
+ [750,'Sportif d’émeraude','emerald'],
+ [1000,'Sportif de diamant','diamond']
 ];
-TRAINING_SESSION_GRADES.forEach(([n,title,tier])=>addBadge('training','sessions-'+n,title+' · '+n.toLocaleString('fr-FR')+' séance'+(n>1?'s':''),`Terminer ${n.toLocaleString('fr-FR')} séance${n>1?'s':''} d’entraînement au total`,'sessions',n,tier));
-if(badgeCatalogue.length!==20)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 20');
+// V210 — Identifiants liés aux seuils : conservation des huit paliers V209.
+TRAINING_SESSION_GRADES.forEach(([n,title,tier])=>addBadge('training','sessions-'+n,title,`Terminer ${n.toLocaleString('fr-FR')} séance${n>1?'s':''} d’entraînement au total`,'sessions',n,tier));
+if(badgeCatalogue.length!==24)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 24');
 let badgeCategoryFilter='all',badgeDemoSteps=0,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
 try{
@@ -5912,12 +5917,16 @@ let sessionMedalSerial=0;
 function sessionMedalSvg(b){
  const palettes={
   wood:['#f4d0a6','#b67d50','#714b33','#35271e','#ffe0bd'],
+  iron:['#cdd7de','#8797a2','#52616b','#29333b','#e2e8ec'],
   bronze:['#ffe0c5','#c48561','#794a36','#30231f','#ffd5b5'],
   silver:['#fcfcff','#b9beca','#717887','#292e38','#f5f6fa'],
   gold:['#fff1c1','#d3ac59','#967039','#3d3021','#fff0bc'],
   platinum:['#f8f6ff','#c2c9d8','#7d879e','#2c3444','#f4f3ff'],
   sapphire:['#e4f1ff','#779dc9','#416694','#172a48','#e4efff'],
+  ruby:['#ffe0e8','#cb7590','#913e58','#452131','#ffe1e9'],
+  topaz:['#fff0c8','#e0a45f','#a26632','#492e1d','#fff0d3'],
   amethyst:['#f4e3ff','#bc91d7','#79549a','#382546','#f3e5ff'],
+  emerald:['#dcfff0','#79c3a9','#397d66','#173e32','#e1fff1'],
   diamond:['#ffffff','#c3dfec','#8195ac','#354456','#f4fbff']
  };
  const [light,mid,shade,dark,ink]=palettes[b.tier]||palettes.bronze;
@@ -5977,7 +5986,10 @@ function badgeStatuses(){
 }
 // V200 — Accord du grade de marche selon le profil, sans changer l'identifiant du badge.
 function badgeDisplayName(b){
- return b.category==='steps'&&prof50Data.sex==='female'?b.name.replace(/^Marcheur\b/,'Marcheuse'):b.name;
+ if(prof50Data.sex!=='female')return b.name;
+ if(b.category==='steps')return b.name.replace(/^Marcheur\b/,'Marcheuse');
+ if(b.category==='training')return b.name.replace(/^Sportif\b/,'Sportive');
+ return b.name;
 }
 function renderTrackingBadges(){
  const statuses=badgeStatuses();const earned=badgeCatalogue.filter(b=>statuses.get(b.id).earned).length;
