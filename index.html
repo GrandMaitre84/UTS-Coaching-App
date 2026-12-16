@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V210</title>
+  <title>UTS Coaching App — V211</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -5802,16 +5802,16 @@ const TRAINING_SESSION_GRADES=[
  [5,'Sportif de fer','iron'],
  [10,'Sportif de bronze','bronze'],
  [20,'Sportif d’argent','silver'],
- [50,'Sportif d’or','gold'],
- [100,'Sportif de platine','platinum'],
- [150,'Sportif de saphir','sapphire'],
- [250,'Sportif de rubis','ruby'],
- [350,'Sportif de topaze','topaz'],
- [500,'Sportif d’améthyste','amethyst'],
- [750,'Sportif d’émeraude','emerald'],
- [1000,'Sportif de diamant','diamond']
+ [30,'Sportif d’or','gold'],
+ [40,'Sportif de platine','platinum'],
+ [50,'Sportif de saphir','sapphire'],
+ [60,'Sportif de rubis','ruby'],
+ [70,'Sportif de topaze','topaz'],
+ [80,'Sportif d’améthyste','amethyst'],
+ [90,'Sportif d’émeraude','emerald'],
+ [100,'Sportif de diamant','diamond']
 ];
-// V210 — Identifiants liés aux seuils : conservation des huit paliers V209.
+// V211 — Seuils validés par le coach ; les identifiants restent liés au nombre de séances, indépendamment du matériau.
 TRAINING_SESSION_GRADES.forEach(([n,title,tier])=>addBadge('training','sessions-'+n,title,`Terminer ${n.toLocaleString('fr-FR')} séance${n>1?'s':''} d’entraînement au total`,'sessions',n,tier));
 if(badgeCatalogue.length!==24)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 24');
 let badgeCategoryFilter='all',badgeDemoSteps=0,badgeLastFocus=null;
