@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V192</title>
+  <title>UTS Coaching App — V193</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4082,7 +4082,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  <div class="badge-catalogue-head"><div><strong>Tes succès</strong><small>Appuie sur un badge pour découvrir son objectif</small></div></div>
  <div class="badge-filters" id="trackingBadgeFilters" role="group" aria-label="Filtrer les badges"></div>
  <div id="trackingBadgeList" class="badge-catalogue"></div>
- <details class="badge-demo-control"><summary>Tester un déblocage (démo)</summary><label for="badgeDemoSteps">Nombre de pas simulé pour une journée</label><select id="badgeDemoSteps"><option value="0">Aucune simulation</option><option value="1000">1 000 pas</option><option value="2500">2 500 pas</option><option value="5000">5 000 pas</option><option value="10000">10 000 pas</option><option value="12000">12 000 pas</option><option value="15000">15 000 pas</option><option value="17500">17 500 pas</option><option value="20000">20 000 pas</option><option value="22000">22 000 pas</option><option value="23500">23 500 pas</option><option value="25000">25 000 pas</option><option value="30000">30 000 pas</option></select><p>Simulation temporaire, sans modifier le suivi réel du client.</p></details>
+ <details class="badge-demo-control"><summary>Tester un déblocage (démo)</summary><label for="badgeDemoSteps">Nombre de pas simulé pour une journée</label><select id="badgeDemoSteps"><option value="0">Aucune simulation</option><option value="1000">1 000 pas</option><option value="2500">2 500 pas</option><option value="5000">5 000 pas</option><option value="8000">8 000 pas</option><option value="10000">10 000 pas</option><option value="12000">12 000 pas</option><option value="15000">15 000 pas</option><option value="18000">18 000 pas</option><option value="20000">20 000 pas</option><option value="25000">25 000 pas</option><option value="30000">30 000 pas</option><option value="35000">35 000 pas</option></select><p>Simulation temporaire, sans modifier le suivi réel du client.</p></details>
  <p class="badge-help">Les badges sont attribués à partir des données réellement enregistrées. Les données fictives des graphiques ne débloquent aucun succès.</p>
 </main>
 
@@ -5658,17 +5658,20 @@ const WALKER_GRADES=[
  [1000,'Marcheur de bois','wood'],
  [2500,'Marcheur de fer','iron'],
  [5000,'Marcheur de bronze','bronze'],
- [10000,'Marcheur d’argent','silver'],
- [12000,'Marcheur d’or','gold'],
- [15000,'Marcheur de platine','platinum'],
- [17500,'Marcheur de saphir','sapphire'],
- [20000,'Marcheur de rubis','ruby'],
- [22000,'Marcheur de topaze','topaz'],
- [23500,'Marcheur d’améthyste','amethyst'],
- [25000,'Marcheur d’émeraude','emerald'],
- [30000,'Marcheur de diamant','diamond']
+ [8000,'Marcheur d’argent','silver'],
+ [10000,'Marcheur d’or','gold'],
+ [12000,'Marcheur de platine','platinum'],
+ [15000,'Marcheur de saphir','sapphire'],
+ [18000,'Marcheur de rubis','ruby'],
+ [20000,'Marcheur de topaze','topaz'],
+ [25000,'Marcheur d’améthyste','amethyst'],
+ [30000,'Marcheur d’émeraude','emerald'],
+ [35000,'Marcheur de diamant','diamond']
 ];
-WALKER_GRADES.forEach(([n,title,tier])=>addBadge('steps','day-'+n,title,`${n.toLocaleString('fr-FR')} pas en un jour`,'dailySteps',n,tier));
+// V193 — Identifiants stables par matière, indépendants du nombre de pas.
+WALKER_GRADES.forEach(([n,title,tier])=>addBadge('steps','grade-'+tier,title,`${n.toLocaleString('fr-FR')} pas en un jour`,'dailySteps',n,tier));
+// Correspondance des identifiants de marche utilisés en V192, pour conserver les grades obtenus.
+const V192_WALKER_IDS={'steps:day-1000':'steps:grade-wood','steps:day-2500':'steps:grade-iron','steps:day-5000':'steps:grade-bronze','steps:day-10000':'steps:grade-silver','steps:day-12000':'steps:grade-gold','steps:day-15000':'steps:grade-platinum','steps:day-17500':'steps:grade-sapphire','steps:day-20000':'steps:grade-ruby','steps:day-22000':'steps:grade-topaz','steps:day-23500':'steps:grade-amethyst','steps:day-25000':'steps:grade-emerald','steps:day-30000':'steps:grade-diamond'};
 // Conserver les identifiants, seuils et règles d'origine des huit badges d'entraînement nommés par matière.
 // Les grades affichés correspondent désormais exactement à la matière du nom.
 [
@@ -5686,7 +5689,14 @@ WALKER_GRADES.forEach(([n,title,tier])=>addBadge('steps','day-'+n,title,`${n.toL
 if(badgeCatalogue.length!==20)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 20');
 let badgeCategoryFilter='all',badgeDemoSteps=0,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
-try{const saved=JSON.parse(localStorage.getItem(BADGE_EARNED_KEY)||'[]');if(Array.isArray(saved))badgeEarnedSaved=new Set(saved.filter(x=>typeof x==='string'));}catch(e){}
+try{
+ const saved=JSON.parse(localStorage.getItem(BADGE_EARNED_KEY)||'[]');
+ if(Array.isArray(saved)){
+  const valid=saved.filter(x=>typeof x==='string');
+  badgeEarnedSaved=new Set(valid.map(id=>Object.prototype.hasOwnProperty.call(V192_WALKER_IDS,id)?V192_WALKER_IDS[id]:id));
+  if(valid.some(id=>Object.prototype.hasOwnProperty.call(V192_WALKER_IDS,id)))localStorage.setItem(BADGE_EARNED_KEY,JSON.stringify([...badgeEarnedSaved]));
+ }
+}catch(e){}
 function badgeRecords(){
  let rows=[];try{const val=JSON.parse(localStorage.getItem(BADGE_CHECKIN_KEY)||'[]');if(Array.isArray(val))rows=val;}catch(e){}
  const dates=new Map();
