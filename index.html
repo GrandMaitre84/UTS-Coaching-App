@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V190</title>
+  <title>UTS Coaching App — V191</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -654,13 +654,14 @@
 .badge-medallion.tier-ruby{--medal-border:#bb5276;--medal-core:#f4abc5;--medal-shadow:#913650}
 .badge-medallion.tier-sapphire{--medal-border:#4381ca;--medal-core:#a6d0f9;--medal-shadow:#29568f}
 .badge-medallion.tier-topaz{--medal-border:#d7963f;--medal-core:#ffdb9a;--medal-shadow:#a3631d}
+.badge-medallion.tier-amethyst{--medal-border:#8954bf;--medal-core:#d4a9f5;--medal-shadow:#6a329a}
 .badge-medallion.tier-emerald{--medal-border:#3aa98d;--medal-core:#a9ead6;--medal-shadow:#227e66}
 .badge-medallion.tier-diamond{--medal-border:#4fbacb;--medal-core:#d4faff;--medal-shadow:#29899c}
 /* Distinction lisible même avant déblocage, sans enlever l'état verrouillé. */
-.badge-medallion.tier-wood,.badge-medallion.tier-iron,.badge-medallion.tier-bronze,.badge-medallion.tier-silver,.badge-medallion.tier-gold,.badge-medallion.tier-platinum,.badge-medallion.tier-ruby,.badge-medallion.tier-sapphire,.badge-medallion.tier-topaz,.badge-medallion.tier-emerald,.badge-medallion.tier-diamond{
+.badge-medallion.tier-wood,.badge-medallion.tier-iron,.badge-medallion.tier-bronze,.badge-medallion.tier-silver,.badge-medallion.tier-gold,.badge-medallion.tier-platinum,.badge-medallion.tier-ruby,.badge-medallion.tier-sapphire,.badge-medallion.tier-topaz,.badge-medallion.tier-amethyst,.badge-medallion.tier-emerald,.badge-medallion.tier-diamond{
  background:linear-gradient(145deg,#fff 0%,var(--medal-core) 18%,var(--medal-border) 46%,#fff 72%,var(--medal-border) 100%);
 }
-.badge-medallion.tier-wood:before,.badge-medallion.tier-iron:before,.badge-medallion.tier-bronze:before,.badge-medallion.tier-silver:before,.badge-medallion.tier-gold:before,.badge-medallion.tier-platinum:before,.badge-medallion.tier-ruby:before,.badge-medallion.tier-sapphire:before,.badge-medallion.tier-topaz:before,.badge-medallion.tier-emerald:before,.badge-medallion.tier-diamond:before{
+.badge-medallion.tier-wood:before,.badge-medallion.tier-iron:before,.badge-medallion.tier-bronze:before,.badge-medallion.tier-silver:before,.badge-medallion.tier-gold:before,.badge-medallion.tier-platinum:before,.badge-medallion.tier-ruby:before,.badge-medallion.tier-sapphire:before,.badge-medallion.tier-topaz:before,.badge-medallion.tier-amethyst:before,.badge-medallion.tier-emerald:before,.badge-medallion.tier-diamond:before{
  background:linear-gradient(135deg,#fff 0%,var(--medal-core) 38%,var(--medal-border) 100%);
 }
 .badge-medallion[class*="tier-"]:not(.is-earned){filter:saturate(.42);opacity:.64}
@@ -752,6 +753,11 @@
  --v189-rim:linear-gradient(135deg,#fff2c4,#f6a729 23%,#a75604 49%,#ffdc6b 76%,#da8011);
  --v189-face:linear-gradient(145deg,#ffe1a0,#f6a329 34%,#b96307 70%,#ffd16a);
 }
+.badge-medallion.tier-amethyst{
+ --medal-shadow:#fcf1ff;--v189-glyph-shadow:#42206b;
+ --v189-rim:linear-gradient(135deg,#f3d9ff,#a365e0 22%,#542186 48%,#e0adff 74%,#7636b0);
+ --v189-face:linear-gradient(145deg,#d7a5ff,#9952cb 34%,#60208d 70%,#ba79ee);
+}
 .badge-medallion.tier-emerald{
  --medal-shadow:#eafff5;--v189-glyph-shadow:#00452b;
  --v189-rim:linear-gradient(135deg,#c0ffe0,#13b977 22%,#00613e 48%,#7bffc7 74%,#008c57);
@@ -760,6 +766,7 @@
 .badge-medallion.tier-ruby,
 .badge-medallion.tier-sapphire,
 .badge-medallion.tier-topaz,
+.badge-medallion.tier-amethyst,
 .badge-medallion.tier-emerald{
  --v189-texture:radial-gradient(circle at 22% 16%,#fff9 0%,#fff0 21%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20opacity%3D%22.36%22%20d%3D%22M50%200%2086%2012%2070%2030%2050%2018Z%22%2F%3E%3Cpath%20opacity%3D%22.19%22%20d%3D%22M0%2042%2014%2012%2031%2030%2021%2051Z%22%2F%3E%3Cpath%20opacity%3D%22.44%22%20d%3D%22M100%2042%2088%2082%2071%2070%2079%2049Z%22%2F%3E%3Cpath%20opacity%3D%22.20%22%20d%3D%22M12%2082%2050%20100%2050%2082%2031%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.10%22%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.18%22%20d%3D%22M31%2030%2050%2018%2070%2030%2050%2045Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2308172c%22%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M86%2012%20100%2042%2079%2049%2070%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.26%22%20d%3D%22M0%2042%2021%2051%2031%2070%2012%2082Z%22%2F%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M88%2082%2050%20100%2050%2082%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.13%22%20d%3D%22M50%2045%2070%2030%2079%2049%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.12%22%20d%3D%22M31%2030%2050%2045%2031%2070%2021%2051Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.27%22%20stroke-width%3D%22.75%22%3E%3Cpath%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20d%3D%22M50%200V18M86%2012%2070%2030M100%2042%2079%2049M88%2082%2071%2070M50%20100V82M12%2082%2031%2070M0%2042%2021%2051M14%2012%2031%2030%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
@@ -4068,14 +4075,14 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 <main class="screen tracking-extra-screen badge-screen" id="trackingBadgesScreen" hidden>
  <div class="tracking-extra-heading"><button type="button" class="tracking-extra-back" aria-label="Retour au suivi">‹</button><div><h1>Badges</h1><span></span></div><div></div></div>
  <section class="badge-level" aria-label="Progression des badges">
-  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 19 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
-  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
+  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 20 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
+  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
   <p>Débloque des succès en avançant dans ton coaching.</p>
  </section>
  <div class="badge-catalogue-head"><div><strong>Tes succès</strong><small>Appuie sur un badge pour découvrir son objectif</small></div></div>
  <div class="badge-filters" id="trackingBadgeFilters" role="group" aria-label="Filtrer les badges"></div>
  <div id="trackingBadgeList" class="badge-catalogue"></div>
- <details class="badge-demo-control"><summary>Tester un déblocage (démo)</summary><label for="badgeDemoSteps">Nombre de pas simulé pour une journée</label><select id="badgeDemoSteps"><option value="0">Aucune simulation</option><option value="1000">1 000 pas</option><option value="2500">2 500 pas</option><option value="5000">5 000 pas</option><option value="10000">10 000 pas</option><option value="12000">12 000 pas</option><option value="15000">15 000 pas</option><option value="17500">17 500 pas</option><option value="20000">20 000 pas</option><option value="22000">22 000 pas</option><option value="25000">25 000 pas</option><option value="30000">30 000 pas</option></select><p>Simulation temporaire, sans modifier le suivi réel du client.</p></details>
+ <details class="badge-demo-control"><summary>Tester un déblocage (démo)</summary><label for="badgeDemoSteps">Nombre de pas simulé pour une journée</label><select id="badgeDemoSteps"><option value="0">Aucune simulation</option><option value="1000">1 000 pas</option><option value="2500">2 500 pas</option><option value="5000">5 000 pas</option><option value="10000">10 000 pas</option><option value="12000">12 000 pas</option><option value="15000">15 000 pas</option><option value="17500">17 500 pas</option><option value="20000">20 000 pas</option><option value="22000">22 000 pas</option><option value="23500">23 500 pas</option><option value="25000">25 000 pas</option><option value="30000">30 000 pas</option></select><p>Simulation temporaire, sans modifier le suivi réel du client.</p></details>
  <p class="badge-help">Les badges sont attribués à partir des données réellement enregistrées. Les données fictives des graphiques ne débloquent aucun succès.</p>
 </main>
 
@@ -5657,6 +5664,7 @@ const WALKER_GRADES=[
  [17500,'Marcheur de rubis','ruby'],
  [20000,'Marcheur de saphir','sapphire'],
  [22000,'Marcheur de topaze','topaz'],
+ [23500,'Marcheur d’améthyste','amethyst'],
  [25000,'Marcheur d’émeraude','emerald'],
  [30000,'Marcheur de diamant','diamond']
 ];
@@ -5675,7 +5683,7 @@ WALKER_GRADES.forEach(([n,title,tier])=>addBadge('steps','day-'+n,title,`${n.toL
  [10000,'Force or','gold'],
  [20000,'Force platine','platinum']
 ].forEach(([n,title,tier])=>addBadge('training','volume-'+n,title,`Soulever ${n.toLocaleString('fr-FR')} kg de volume cumulé`,'volume',n,tier));
-if(badgeCatalogue.length!==19)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 19');
+if(badgeCatalogue.length!==20)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 20');
 let badgeCategoryFilter='all',badgeDemoSteps=0,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
 try{const saved=JSON.parse(localStorage.getItem(BADGE_EARNED_KEY)||'[]');if(Array.isArray(saved))badgeEarnedSaved=new Set(saved.filter(x=>typeof x==='string'));}catch(e){}
@@ -5742,7 +5750,7 @@ function renderTrackingBadges(){
   const number=document.createElement('small');number.textContent=items.filter(b=>statuses.get(b.id).earned).length+' / '+badgeCatalogue.filter(b=>b.category===category.id).length;
   heading.append(name,number);group.append(heading);
   if(category.id==='steps'){
-   const hint=document.createElement('p');hint.className='badge-grouphead-note';hint.textContent='Grades Marcheur : bois → fer → bronze → argent → or → platine → rubis → saphir → topaze → émeraude → diamant';group.append(hint);
+   const hint=document.createElement('p');hint.className='badge-grouphead-note';hint.textContent='Grades Marcheur : bois → fer → bronze → argent → or → platine → rubis → saphir → topaze → améthyste → émeraude → diamant';group.append(hint);
   }
   const grid=document.createElement('div');grid.className='badge-grid';
   for(const b of items){const s=statuses.get(b.id);const btn=document.createElement('button');btn.type='button';btn.className='badge-item'+(s.earned?' is-earned':'');btn.setAttribute('aria-label',b.name+' — '+(s.earned?'Obtenu'+(s.demo?' (simulation)':''):'À débloquer'));
