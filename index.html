@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V199</title>
+  <title>UTS Coaching App — V200</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5850,6 +5850,10 @@ function badgeStatuses(){
  const status=new Map();for(const b of badgeCatalogue){const real=badgeEarnedSaved.has(b.id);status.set(b.id,{earned:real||badgeIsQualified(b,demo),demo:!real&&badgeIsQualified(b,demo)})}
  return status;
 }
+// V200 — Accord du grade de marche selon le profil, sans changer l'identifiant du badge.
+function badgeDisplayName(b){
+ return b.category==='steps'&&prof50Data.sex==='female'?b.name.replace(/^Marcheur\b/,'Marcheuse'):b.name;
+}
 function renderTrackingBadges(){
  const statuses=badgeStatuses();const earned=badgeCatalogue.filter(b=>statuses.get(b.id).earned).length;
  const total=badgeCatalogue.length,percent=total?Math.round(100*earned/total):0;
@@ -5869,11 +5873,11 @@ function renderTrackingBadges(){
   const number=document.createElement('small');number.textContent=items.filter(b=>statuses.get(b.id).earned).length+' / '+badgeCatalogue.filter(b=>b.category===category.id).length;
   heading.append(name,number);group.append(heading);
   if(category.id==='steps'){
-   const hint=document.createElement('p');hint.className='badge-grouphead-note';hint.textContent='Grades Marcheur : bois → fer → bronze → argent → or → platine → saphir → rubis → topaze → améthyste → émeraude → diamant';group.append(hint);
+   const hint=document.createElement('p');hint.className='badge-grouphead-note';hint.textContent='Grades '+(prof50Data.sex==='female'?'Marcheuse':'Marcheur')+' : bois → fer → bronze → argent → or → platine → saphir → rubis → topaze → améthyste → émeraude → diamant';group.append(hint);
   }
   const grid=document.createElement('div');grid.className='badge-grid';
-  for(const b of items){const s=statuses.get(b.id);const btn=document.createElement('button');btn.type='button';btn.className='badge-item'+(s.earned?' is-earned':'');btn.setAttribute('aria-label',b.name+' — '+(s.earned?'Obtenu'+(s.demo?' (simulation)':''):'À débloquer'));
-   const medal=badgeMedal(b,s.earned);const detailMedal=badgeMedal(b,s.earned);const label=document.createElement('span');label.className='badge-item-name';label.textContent=b.name;btn.append(medal,label);btn.onclick=()=>showBadgeDialog(b,s,detailMedal,btn);grid.append(btn)}
+  for(const b of items){const s=statuses.get(b.id);const btn=document.createElement('button');btn.type='button';btn.className='badge-item'+(s.earned?' is-earned':'');btn.setAttribute('aria-label',badgeDisplayName(b)+' — '+(s.earned?'Obtenu'+(s.demo?' (simulation)':''):'À débloquer'));
+   const medal=badgeMedal(b,s.earned);const detailMedal=badgeMedal(b,s.earned);const label=document.createElement('span');label.className='badge-item-name';label.textContent=badgeDisplayName(b);btn.append(medal,label);btn.onclick=()=>showBadgeDialog(b,s,detailMedal,btn);grid.append(btn)}
   group.append(grid);container.append(group);
  }
  if(!container.childElementCount){const empty=document.createElement('div');empty.className='badge-empty';empty.textContent='Aucun badge obtenu pour le moment. Continue ton parcours !';container.append(empty)}
@@ -5882,7 +5886,7 @@ function showBadgeDialog(b,s,detailMedal,trigger){
  badgeLastFocus=trigger||document.activeElement;
  const modal=$('badgeOverlay');$('badgeDialogMedal').replaceChildren(detailMedal);
  $('badgeDialogCategory').textContent='SUCCÈS · '+badgeCategories.find(c=>c.id===b.category).name.toUpperCase();
- $('badgeDialogTitle').textContent=b.name;$('badgeDialogDescription').textContent=b.detail;
+ $('badgeDialogTitle').textContent=badgeDisplayName(b);$('badgeDialogDescription').textContent=b.detail;
  const status=$('badgeDialogState');status.className='badge-dialog-state'+(s.earned?' earned':'');status.textContent=s.earned?(s.demo?'Obtenu (simulation)':'✓ Badge obtenu'):'À débloquer';
  modal.hidden=false;
  // Le SVG est déjà préparé ; le focus ne doit pas déclencher de défilement.
