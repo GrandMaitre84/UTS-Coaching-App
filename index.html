@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V202</title>
+  <title>UTS Coaching App — V203</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2725,12 +2725,12 @@
 #academyScreen .academy-learning-head strong{font-size:14px;line-height:1.25;color:#163b50}
 #academyScreen .academy-learning-head>span{padding:7px 10px}
 #academyScreen .academy-learning-foot{margin-top:10px}
-#academyScreen .academy-learning .academy-weekcard{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:13px;margin:17px -5px 0;padding:11px 15px;min-height:66px;border-radius:14px;box-shadow:none;background:linear-gradient(110deg,#b2e8f4,#c0f1e2 65%,#a7ebda);border-color:#b4e8e4}
-#academyScreen .academy-weekcard>div{flex:1;width:auto;min-width:0}
-#academyScreen .academy-weekcard strong{font-size:19px;line-height:1.2;text-align:left}
-#academyScreen .academy-weekcard small{font-size:12px;line-height:1.3;text-align:left;margin-top:3px}
-#academyScreen .v202-week-icon{color:#147f99;width:46px;flex:0 0 46px;display:grid;place-items:center;border-right:1px solid #65b8c5;padding-right:10px}
-#academyScreen .v202-week-icon svg{width:29px;height:29px}
+#academyScreen .academy-learning .academy-weekcard{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;margin:12px 0 0;padding:9px 12px;min-height:44px;border-radius:10px;box-shadow:none;background:#e5edf5;border-color:#cfdeeb}
+#academyScreen .academy-weekcard>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;width:100%;min-width:0;flex-wrap:wrap}
+#academyScreen .academy-weekcard strong{font-size:14px;line-height:1.3;text-align:left;color:#294b64;font-weight:800}
+#academyScreen .academy-learning .academy-weekcard small{font-size:11px;line-height:1.3;text-align:right;margin:0 0 0 auto;color:#52758b}
+/* V203 — Semaine : bandeau informatif discret, sans icône ni vagues. */
+#academyScreen .academy-learning .academy-weekcard::before,#academyScreen .academy-learning .academy-weekcard::after{content:none;display:none}
 #academyScreen .v181-academy-group{margin:0 0 10px}
 #academyScreen .v181-academy-group>summary{justify-content:flex-start;gap:10px;min-height:54px;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.3;color:#193e57}
 #academyScreen .v181-academy-group>summary::before{content:none}
@@ -4016,7 +4016,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
     <div class="academy-learning-head"><strong><span class="aca130-learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span>Niveau d’apprentissage</strong><span id="academyLearningPercent" aria-live="polite">0 %</span></div>
     <div class="academy-learning-track" id="academyLearningProgress" role="progressbar" aria-label="Niveau d’apprentissage" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-valuetext="0 vidéo terminée sur 13"><span id="academyLearningFill"></span></div>
     <div class="academy-learning-foot"><span id="academyLearningCount">0 / 13 vidéos terminées</span><span id="academyLearningGoal">Objectif : 100 %</span></div>
-    <div class="academy-weekcard" aria-label="Semaine actuelle du programme"><span class="v202-week-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><circle cx="10" cy="14" r=".7"/><circle cx="14" cy="14" r=".7"/><circle cx="10" cy="17" r=".7"/></svg></span><div><strong id="academyCurrentWeek">Semaine 3</strong><small id="academyUnlockedCount">3 vidéos débloquées</small></div></div>
+    <div class="academy-weekcard" aria-label="Semaine actuelle du programme"><div><strong id="academyCurrentWeek">Semaine 3</strong><small id="academyUnlockedCount">3 vidéos débloquées</small></div></div>
   </section>
   <details class="v181-academy-group v181-formation" id="v181Formation">
    <summary><span class="v202-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><span class="v202-section-label">Parcours de formation</span><span class="v181-academy-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
