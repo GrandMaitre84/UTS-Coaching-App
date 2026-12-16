@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V218</title>
+  <title>UTS Coaching App — V219</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -784,6 +784,8 @@
 }
 .badge-medallion.walk-medal[class*="tier-"]::before,.badge-medallion.walk-medal[class*="tier-"]::after{content:none}
 .badge-medallion.walk-medal[class*="tier-"]:not(.is-earned){filter:saturate(.64);opacity:.69}
+/* V219 — Couleurs de la marche plus riches, sans changer l'illustration. */
+.badge-medallion.walk-medal[class*="tier-"].is-earned .badge-glyph{filter:saturate(1.13) contrast(1.08)}
 .badge-medallion.walk-medal[class*="tier-"] .badge-glyph{display:block;width:100%;height:100%;filter:none}
 .badge-medallion.walk-medal[class*="tier-"] .badge-glyph svg{
  display:block;width:100%;height:100%;fill:none;stroke:none;filter:none;overflow:visible;
@@ -5851,18 +5853,18 @@ function badgeRecords(){
 }
 // V194 — Graphismes vectoriels autonomes, exclusifs aux grades de marche.
 const WALK_MEDAL_PALETTES={
- wood:['#f4cb98','#b47743','#5b321b','#29150d','#d5a26b'],
- iron:['#e4e9ed','#74818b','#343c42','#171b20','#d2d9de'],
- bronze:['#ffd3a0','#b56e39','#603419','#28170f','#efb47d'],
- silver:['#ffffff','#b5c2cb','#59646d','#303941','#e3edf2'],
- gold:['#fff1a0','#dca329','#80520a','#3e2708','#ffe09a'],
- platinum:['#f4fdff','#b9d1e0','#526b80','#243b4f','#e8f7ff'],
- sapphire:['#c9f3ff','#1679ef','#0744af','#071b52','#85d6ff'],
- ruby:['#ffd1da','#ec2952','#a00029','#410316','#ff96ad'],
- topaz:['#fff0ab','#f5a328','#a65405','#482004','#ffd074'],
- amethyst:['#f1d9ff','#a65ce6','#69249f','#30104d','#dcb2ff'],
- emerald:['#c7ffe6','#0ebc84','#00694b','#002e24','#8af6cc'],
- diamond:['#ffffff','#a6d9f9','#648bad','#294962','#e7faff']
+ wood:['#e8b477','#a45a29','#754018','#351b0c','#cb8648'],
+ iron:['#c9ced2','#777d83','#42474c','#202327','#a8b0b7'],
+ bronze:['#ffc18a','#c36c32','#8a421e','#3f1e0e','#eaa46a'],
+ silver:['#f4f7fa','#a4aeb9','#59636f','#29313b','#cdd6df'],
+ gold:['#ffe6a0','#ecac24','#a86b07','#4b2b02','#f4c64d'],
+ platinum:['#edf7ff','#a9bbcf','#637b94','#293a4f','#d3e2f0'],
+ sapphire:['#90d4ff','#1261f0','#1046c5','#081b63','#58a4ff'],
+ ruby:['#ff9da7','#e9213c','#ab0a28','#4b0312','#f75b70'],
+ topaz:['#ffdb7d','#fa9b12','#bd5805','#542402','#ffc44a'],
+ amethyst:['#e0adff','#a83fea','#7018b4','#350753','#c880f6'],
+ emerald:['#8afbd0','#0ac28b','#008359','#003b2b','#48e0ad'],
+ diamond:['#ffffff','#9acde8','#648fae','#354a64','#c8ebfb']
 };
 let walkMedalSerial=0;
 function walkingMedalSvg(b){
@@ -5924,7 +5926,7 @@ function walkingMedalSvg(b){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs>'+
  '<linearGradient id="'+id+'rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+light+'"/><stop offset=".24" stop-color="'+mid+'"/><stop offset=".49" stop-color="'+shade+'"/><stop offset=".73" stop-color="'+light+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient>'+
  '<radialGradient id="'+id+'face" cx=".35" cy=".2" r=".92"><stop stop-color="'+mid+'"/><stop offset=".42" stop-color="'+shade+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>'+
- '<linearGradient id="'+id+'engrave" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="'+light+'"/><stop offset=".45" stop-color="'+engrave+'"/><stop offset=".7" stop-color="'+mid+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient>'+
+ '<linearGradient id="'+id+'engrave" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="'+light+'"/><stop offset=".38" stop-color="'+engrave+'"/><stop offset=".75" stop-color="'+mid+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient>'+
  '<clipPath id="'+id+'clip"><path d="'+inner+'"/></clipPath></defs>'+
  '<path d="'+outer+'" fill="url(#'+id+'rim)" stroke="'+shade+'" stroke-width="1"/>'+
  '<g stroke="'+light+'" stroke-opacity=".44" stroke-width=".55"><path fill="'+light+'" fill-opacity=".29" d="M29 3H71L69.34 7H30.66Z M97 29V71L93 69.34V30.66Z"/><path fill="'+dark+'" fill-opacity=".45" d="M71 3L97 29 93 30.66 69.34 7Z M71 97H29L30.66 93H69.34Z M3 71V29L7 30.66V69.34Z"/><path fill="'+light+'" fill-opacity=".23" d="M3 29L29 3 30.66 7 7 30.66Z M97 71L71 97 69.34 93 93 69.34Z"/></g>'+
