@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V206</title>
+  <title>UTS Coaching App — V207</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3807,6 +3807,9 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 #academyScreen .v205-quiz-empty strong{display:block;font-size:13px;font-weight:800}
 #academyScreen .v205-quiz-empty p{margin:5px 0 0;color:#6b7b91;font-size:12px;line-height:1.45}
 
+/* V207 — Chiffres de la semaine et des vidéos, accents bleu et turquoise. */
+#academyScreen .academy-weekcard .v207-week-number{color:#247fbd;font-weight:850}
+#academyScreen .academy-weekcard .v207-video-number{color:#008d83;font-weight:850}
 </style>
 </head>
 <body>
@@ -4022,7 +4025,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
     <div class="academy-learning-head"><strong><span class="aca130-learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span>Niveau d’apprentissage</strong><span id="academyLearningPercent" aria-live="polite">0 %</span></div>
     <div class="academy-learning-track" id="academyLearningProgress" role="progressbar" aria-label="Niveau d’apprentissage" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-valuetext="0 vidéo terminée sur 13"><span id="academyLearningFill"></span></div>
     <div class="academy-learning-foot"><span id="academyLearningCount">0 / 13 vidéos terminées</span><span id="academyLearningGoal">Objectif : 100 %</span></div>
-    <div class="academy-weekcard" aria-label="Semaine actuelle du programme"><div><strong id="academyCurrentWeek">Semaine 3</strong><small id="academyUnlockedCount">3 vidéos débloquées</small></div></div>
+    <div class="academy-weekcard" aria-label="Semaine actuelle du programme"><div><strong id="academyCurrentWeek">Semaine <span class="v207-week-number">3</span></strong><small id="academyUnlockedCount"><span class="v207-video-number">3</span> <span class="v207-video-label">vidéos débloquées</span></small></div></div>
   </section>
   <details class="v181-academy-group v181-formation" id="v181Formation">
    <summary><span class="v202-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><span class="v202-section-label">Parcours de formation</span><span class="v181-academy-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
@@ -5317,9 +5320,10 @@ function academyRender(){
  $('academyLearningProgress').setAttribute('aria-valuemax',String(total));
  $('academyLearningProgress').setAttribute('aria-valuenow',String(completed));
  $('academyLearningProgress').setAttribute('aria-valuetext',completed+' vidéo'+(completed!==1?'s':'')+' terminée'+(completed!==1?'s':'')+' sur '+total);
- $('academyCurrentWeek').textContent='Semaine '+academyWeek;
+ $('academyCurrentWeek').querySelector('.v207-week-number').textContent=String(academyWeek);
  const unlocked=academyModules.flatMap(m=>m.lessons).filter(l=>l.week<=academyWeek).length;
- $('academyUnlockedCount').textContent=unlocked+' vidéo'+(unlocked>1?'s':'')+' débloquée'+(unlocked>1?'s':'');
+ $('academyUnlockedCount').querySelector('.v207-video-number').textContent=String(unlocked);
+ $('academyUnlockedCount').querySelector('.v207-video-label').textContent='vidéo'+(unlocked>1?'s':'')+' débloquée'+(unlocked>1?'s':'');
  $('academyDemoWeek').value=String(academyWeek);
  const box=$('academyCategories');box.replaceChildren();
  academyModules.forEach(mod=>{
