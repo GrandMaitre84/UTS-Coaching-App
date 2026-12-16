@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V213</title>
+  <title>UTS Coaching App — V214</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -5916,40 +5916,89 @@ function walkingMedalSvg(b){
 // V208 — SVG autonome, même géométrie que la collection Marche. Aucun motif au-dessus du nombre.
 let sessionMedalSerial=0;
 function sessionMedalSvg(b){
+ // V214 — Collection homogène : matière réelle, blason facetté, lauriers évolutifs.
  const palettes={
-  wood:['#f4d0a6','#b67d50','#714b33','#35271e','#ffe0bd'],
-  iron:['#cdd7de','#8797a2','#52616b','#29333b','#e2e8ec'],
-  bronze:['#ffe0c5','#c48561','#794a36','#30231f','#ffd5b5'],
-  silver:['#fcfcff','#b9beca','#717887','#292e38','#f5f6fa'],
-  gold:['#fff1c1','#d3ac59','#967039','#3d3021','#fff0bc'],
-  platinum:['#f8f6ff','#c2c9d8','#7d879e','#2c3444','#f4f3ff'],
-  sapphire:['#e4f1ff','#779dc9','#416694','#172a48','#e4efff'],
-  ruby:['#ffe0e8','#cb7590','#913e58','#452131','#ffe1e9'],
-  topaz:['#fff0c8','#e0a45f','#a26632','#492e1d','#fff0d3'],
-  amethyst:['#f4e3ff','#bc91d7','#79549a','#382546','#f3e5ff'],
-  emerald:['#dcfff0','#79c3a9','#397d66','#173e32','#e1fff1'],
-  diamond:['#ffffff','#c3dfec','#8195ac','#354456','#f4fbff']
+  wood:['#ffe0a6','#a85e2d','#673319','#30180e','#e7b576'],
+  iron:['#e4e6e9','#72777d','#393c40','#17191c','#c9ccd0'],
+  bronze:['#ffe0b6','#b66a36','#783714','#351709','#f9b779'],
+  silver:['#ffffff','#b8beca','#727984','#30343c','#f3f5f8'],
+  gold:['#fff4b1','#d9a133','#936008','#3c2504','#ffe198'],
+  platinum:['#f4fcff','#b3c5d5','#586f86','#233449','#e5f2ff'],
+  sapphire:['#e4faff','#1874ed','#083db0','#071a50','#98ceff'],
+  ruby:['#ffe4e7','#e32346','#9d092e','#420617','#ff9caf'],
+  topaz:['#fff5b4','#f2a218','#b65205','#4d2004','#ffd477'],
+  amethyst:['#f5e1ff','#a740e6','#6516a4','#2e074f','#dfb5ff'],
+  emerald:['#e0fff3','#12b98a','#006e50','#003125','#9af4d1'],
+  diamond:['#ffffff','#c3e8fa','#809dbb','#37475f','#f3fbff']
  };
- const [light,mid,shade,dark,ink]=palettes[b.tier]||palettes.bronze;
- const id='utssession'+(++sessionMedalSerial), outer='M29 3H71L97 29V71L71 97H29L3 71V29Z', inner='M30.66 7H69.34L93 30.66V69.34L69.34 93H30.66L7 69.34V30.66Z';
- const n=String(b.threshold), size=n.length>3?29:n.length===3?35:43;
- const wood=b.tier==='wood'?'<g fill="none" stroke="'+light+'" stroke-width=".34" opacity=".14">'+Array.from({length:11},(_,i)=>'<path d="M5 '+(12+i*8)+' Q30 '+(8+i*8)+' 54 '+(13+i*8)+' T96 '+(11+i*8)+'"/>').join('')+'</g>':'';
- const facets=b.tier==='diamond'?'<g fill="'+light+'" opacity=".14"><path d="M8 70L24 79 31 93 47 78 61 91 73 70 92 70 69 93H31Z"/><path d="M31 93L47 78 61 91 73 70 69 93Z" opacity=".6"/></g>':'';
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs>'+
- '<linearGradient id="'+id+'rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="'+light+'"/><stop offset=".26" stop-color="'+mid+'"/><stop offset=".47" stop-color="'+shade+'"/><stop offset=".73" stop-color="'+light+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient>'+
- '<radialGradient id="'+id+'face" cx="39%" cy="24%" r="90%"><stop stop-color="'+shade+'"/><stop offset=".52" stop-color="'+dark+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>'+
- '<linearGradient id="'+id+'ink" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="'+light+'"/><stop offset=".55" stop-color="'+ink+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient>'+
- '<linearGradient id="'+id+'wave" x1="0%" y1="100%" x2="100%" y2="0%"><stop stop-color="'+shade+'"/><stop offset=".5" stop-color="'+mid+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient>'+
- '<clipPath id="'+id+'clip"><path d="'+inner+'"/></clipPath></defs>'+
- '<path d="'+outer+'" fill="url(#'+id+'rim)" stroke="'+shade+'" stroke-width=".65"/>'+
- '<path d="'+inner+'" fill="url(#'+id+'face)" stroke="'+light+'" stroke-opacity=".82" stroke-width=".65"/>'+
- '<g clip-path="url(#'+id+'clip)">'+wood+
- '<path d="M2 66C24 63 35 82 53 81S77 65 98 67V98H2Z" fill="'+mid+'" opacity=".12"/>'+
- '<path d="M2 79C25 93 39 85 57 74S81 64 98 69" fill="none" stroke="url(#'+id+'wave)" stroke-width="2.4" opacity=".83"/>'+
- '<path d="M5 68C23 68 35 86 55 86S79 73 96 76" fill="none" stroke="'+ink+'" stroke-width=".65" opacity=".36"/>'+
- '<path d="M5 87C27 96 43 90 61 81S81 74 95 78" fill="none" stroke="'+mid+'" stroke-width="1.2" opacity=".48"/>'+facets+
- '<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="650" font-size="'+size+'" letter-spacing="-1" fill="'+dark+'" stroke="none" opacity=".72" transform="translate(0 1.15)">'+n+'</text>'+
- '<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="650" font-size="'+size+'" letter-spacing="-1" fill="url(#'+id+'ink)" stroke="none">'+n+'</text></g></svg>';
+ const rank=Math.max(0,TRAINING_SESSION_GRADES.findIndex(g=>g[2]===b.tier));
+ const [light,mid,shade,dark,accent]=palettes[b.tier]||palettes.bronze;
+ const id='utssession'+(++sessionMedalSerial),gem=rank>=6;
+ const url=k=>'url(#'+id+k+')';
+ const outer='M50 2L79 17L96 34V72L79 88L50 98L21 88L4 72V34L21 17Z';
+ const inner='M50 8L76 21L90 36V69L75 83L50 92L25 83L10 69V36L24 21Z';
+ const gradient=(key,stops,radial=false)=>radial?
+  '<radialGradient id="'+id+key+'" cx="38%" cy="24%" r="85%">'+stops.map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join('')+'</radialGradient>':
+  '<linearGradient id="'+id+key+'" x1="13%" y1="0%" x2="84%" y2="100%">'+stops.map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+ const rim=gradient('rim',[[0,light],[.2,mid],[.34,light],[.5,shade],[.73,mid],[.88,light],[1,shade]]);
+ const face=gradient('face',[[0,gem?mid:light],[.27,mid],[.6,shade],[1,dark]],true);
+ const relief=gradient('relief',[[0,light],[.34,accent],[.65,mid],[.85,light],[1,shade]]);
+ const numeral=gradient('number',[[0,'#ffffff'],[.38,light],[.72,accent],[1,mid]]);
+ let texture='';
+ if(rank===0){
+  // Veines organiques et nœuds du bois, y compris sur les bords.
+  texture='<g fill="none" stroke-linecap="round">'+Array.from({length:27},(_,i)=>{
+   const y=5+i*3.7,amp=3+Math.sin(i*.8)*2;
+   return '<path d="M0 '+y.toFixed(2)+' C23 '+(y-amp*3).toFixed(2)+' 29 '+(y+amp*4).toFixed(2)+' 52 '+(y+amp).toFixed(2)+' S80 '+(y-amp*2).toFixed(2)+' 100 '+(y-3).toFixed(2)+'" stroke="'+(i%3===0?light:dark)+'" stroke-width="'+(i%4===0?.85:.37)+'" opacity="'+(i%3===0?.32:.48)+'"/>';
+  }).join('')+'<g transform="rotate(-16 24 30)" stroke="'+dark+'" opacity=".65">'+[2,4,6,9,13].map((r,i)=>'<ellipse cx="24" cy="30" rx="'+r+'" ry="'+(r*.4)+'" stroke-width=".45"/>').join('')+'</g></g>';
+ }else if(!gem){
+  // Fer martelé / métaux brossés : micro-stries et lueurs de surface.
+  texture='<g>'+Array.from({length:75},(_,i)=>{
+   const y=i*1.6,x=(i*17)%90;
+   return '<path d="M'+(rank===1?x-15:-12)+' '+y.toFixed(2)+' L'+(rank===1?x+12:110)+' '+(y-18).toFixed(2)+'" fill="none" stroke="'+(i%3===0?dark:light)+'" stroke-width="'+(i%5===0?.55:.23)+'" opacity="'+(rank===1?.26:.17)+'"/>';
+  }).join('')+'</g>';
+  if(rank===1)texture+='<g fill="none" stroke="'+dark+'" opacity=".35" stroke-width=".5"><path d="M12 27L23 24 27 35 17 42 13 54M27 35L41 31 48 40M75 20L69 32 80 38 86 31M75 76L65 67 72 56 85 60M24 69L32 75 29 85M38 13L46 23 58 16"/></g>';
+ }else{
+  // Taille de joaillerie : facettes triangulaires distinctes et reflets du matériau.
+  const a=[[50,8],[76,21],[90,36],[90,69],[75,83],[50,92],[25,83],[10,69],[10,36],[24,21]];
+  const q=[[50,25],[65,32],[77,45],[76,61],[65,72],[50,79],[35,72],[24,61],[23,45],[35,32]];
+  const poly=(pts,color,op)=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+color+'" opacity="'+op+'"/>';
+  texture='<g>'+a.map((p,i)=>{
+   const j=(i+1)%10,colors=[light,accent,mid,shade,dark];
+   const c1=b.tier==='diamond'?['#e1faff','#d9d2fa','#9ed5f6','#fff4d8','#bfd7f2'][i%5]:colors[(i*3)%5];
+   const c2=b.tier==='diamond'?['#9bb2cd','#ffffff','#b2b9e8','#d4f4ff','#f4e2cb'][i%5]:colors[(i*2+1)%5];
+   return poly([p,a[j],q[i]],c1,.42+(i%3)*.17)+poly([a[j],q[j],q[i]],c2,.5+(i%2)*.22)+poly([q[i],q[j],[50,53]],colors[(i+2)%5],.14+(i%3)*.1);
+  }).join('')+'<polygon points="'+q.map(p=>p.join(',')).join(' ')+'" fill="'+dark+'" opacity=".22"/><g fill="none" stroke="'+light+'" stroke-width=".45" opacity=".27">'+a.map((p,i)=>'<path d="M'+p.join(' ')+'L'+q[i].join(' ')+'L'+q[(i+1)%10].join(' ')+'"/>').join('')+'</g></g>';
+ }
+ // Les feuilles remontent progressivement et deviennent plus nombreuses.
+ const count=3+Math.floor(rank*7/11),start=rank===0?142:147,end=rank<3?122-rank*12:Math.max(77,119-rank*4.2);
+ const points=Array.from({length:count},(_,i)=>{
+  const t=i/(count-1),angle=(start+(end-start)*t)*Math.PI/180;
+  // Branche inférieure gauche puis remontée le long du contour.
+  return [43-32*Math.sin(t*1.37),83- (24+rank*2.7)*t, -48+65*t];
+ });
+ const leaf=(x,y,rot,flip)=>{
+  const w=2.4+rank*.085,len=6.9+rank*.15;
+  return '<g transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+rot.toFixed(2)+') scale('+flip+' 1)"><path d="M0 0Q-'+(w*1.25).toFixed(2)+' -'+(len*.55).toFixed(2)+' 0 -'+len.toFixed(2)+'Q'+w.toFixed(2)+' -'+(len*.58).toFixed(2)+' 0 0Z" fill="'+url('relief')+'" stroke="'+dark+'" stroke-width=".33"/><path d="M0 -.5L0 -'+(len-.8).toFixed(2)+'" fill="none" stroke="'+light+'" stroke-width=".35" opacity=".7"/></g>';
+ };
+ const branch='<path d="M48 86Q18 79 11 '+(83-(24+rank*2.7)).toFixed(1)+'" fill="none" stroke="'+url('relief')+'" stroke-width="1.25" stroke-linecap="round"/>'+points.map(([x,y,rot],i)=>leaf(x,y,rot-32,1)+(rank>=3&&i<count-1?leaf(x,y,rot+57,1):'')).join('');
+ const laurel='<g>'+branch+'<g transform="translate(100 0) scale(-1 1)">'+branch+'</g></g>';
+ const jewel=(y,size)=>'<g><path d="M50 '+(y-size)+'L'+(50+size*.7)+' '+y+'L50 '+(y+size)+'L'+(50-size*.7)+' '+y+'Z" fill="'+url('relief')+'" stroke="'+shade+'" stroke-width=".5"/><path d="M50 '+(y-size)+'L50 '+y+'L'+(50-size*.7)+' '+y+'Z" fill="'+light+'" opacity=".8"/><path d="M50 '+y+'L'+(50+size*.7)+' '+y+'L50 '+(y+size)+'Z" fill="'+dark+'" opacity=".36"/></g>';
+ const n=String(b.threshold),size=n.length>=3?30:n.length===2?39:45;
+ // Petit pictogramme de musculation, constant sur toute la série.
+ const dumbbell='<g transform="translate(50 69)" fill="'+url('relief')+'" stroke="'+dark+'" stroke-width=".45"><rect x="-13" y="-1.25" width="26" height="2.5" rx=".8"/><rect x="-11" y="-5.5" width="3.5" height="11" rx="1"/><rect x="-7.8" y="-4.2" width="3" height="8.4" rx=".7"/><rect x="7.5" y="-5.5" width="3.5" height="11" rx="1"/><rect x="4.8" y="-4.2" width="3" height="8.4" rx=".7"/><path d="M-13 0H13" stroke="'+light+'" stroke-width=".6" opacity=".8"/></g>';
+ const lower=rank>=8?'<g fill="none" stroke="'+url('relief')+'" stroke-linecap="round"><path d="M13 74Q23 88 50 91Q77 88 87 74" stroke-width="1.6"/><path d="M23 81Q36 89 50 94Q64 89 77 81" stroke-width=".65" opacity=".8"/></g>':'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs>'+rim+face+relief+numeral+'<clipPath id="'+id+'clip"><path d="'+inner+'"/></clipPath></defs>'+
+ '<path d="'+outer+'" fill="'+url('rim')+'" stroke="'+shade+'" stroke-width=".6"/>'+
+ '<path d="M50 2L79 17L96 34L90 36L76 21L50 8L24 21L10 36L4 34L21 17Z" fill="'+light+'" opacity=".32"/>'+
+ '<path d="M4 72L21 88L50 98L79 88L96 72L90 69L75 83L50 92L25 83L10 69Z" fill="'+dark+'" opacity=".36"/>'+
+ '<path d="'+inner+'" fill="'+url('face')+'" stroke="'+light+'" stroke-width=".8" stroke-opacity=".85"/>'+
+ '<g clip-path="'+url('clip')+'">'+texture+'</g>'+
+ '<path d="'+inner+'" fill="none" stroke="'+dark+'" stroke-width="1.3" opacity=".42"/>'+
+ laurel+lower+
+ '<text x="50" y="46" dy=".32em" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-weight="700" font-size="'+size+'" fill="'+dark+'" stroke="'+dark+'" stroke-width="1.2" transform="translate(0 1.15)" opacity=".8">'+n+'</text>'+
+ '<text x="50" y="46" dy=".32em" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-weight="700" font-size="'+size+'" fill="'+url('number')+'" stroke="'+light+'" stroke-width=".25">'+n+'</text>'+
+ dumbbell+jewel(7,5)+jewel(93,rank>=8?6:5)+'</svg>';
 }
 function badgeMedal(b,earned){
  const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':b.category==='training'?' session-medal':'');wrap.setAttribute('aria-hidden','true');
