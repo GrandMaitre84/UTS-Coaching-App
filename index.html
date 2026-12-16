@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V194</title>
+  <title>UTS Coaching App — V195</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -777,7 +777,7 @@
  --v189-texture:radial-gradient(circle at 24% 19%,#fff 0%,#fff0 14%),radial-gradient(circle at 75% 73%,#fff 0%,#fff0 13%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20opacity%3D%22.36%22%20d%3D%22M50%200%2086%2012%2070%2030%2050%2018Z%22%2F%3E%3Cpath%20opacity%3D%22.19%22%20d%3D%22M0%2042%2014%2012%2031%2030%2021%2051Z%22%2F%3E%3Cpath%20opacity%3D%22.44%22%20d%3D%22M100%2042%2088%2082%2071%2070%2079%2049Z%22%2F%3E%3Cpath%20opacity%3D%22.20%22%20d%3D%22M12%2082%2050%20100%2050%2082%2031%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.10%22%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.18%22%20d%3D%22M31%2030%2050%2018%2070%2030%2050%2045Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2308172c%22%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M86%2012%20100%2042%2079%2049%2070%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.26%22%20d%3D%22M0%2042%2021%2051%2031%2070%2012%2082Z%22%2F%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M88%2082%2050%20100%2050%2082%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.13%22%20d%3D%22M50%2045%2070%2030%2079%2049%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.12%22%20d%3D%22M31%2030%2050%2045%2031%2070%2021%2051Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.27%22%20stroke-width%3D%22.75%22%3E%3Cpath%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20d%3D%22M50%200V18M86%2012%2070%2030M100%2042%2079%2049M88%2082%2071%2070M50%20100V82M12%2082%2031%2070M0%2042%2021%2051M14%2012%2031%2030%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
-/* V194 — Collection Marche : médailles facettées, empreinte gravée et ornements de grade. */
+/* V195 — Collection Marche : médailles facettées, gravure paysagère et ornements de grade. */
 .badge-medallion.walk-medal[class*="tier-"],.badge-medallion.walk-medal[class*="tier-"].is-earned{
  clip-path:none;background:none;isolation:isolate;
 }
@@ -5747,19 +5747,39 @@ function walkingMedalSvg(b){
  }
  let ornament='';
  if(rank>=8){
-  // Lauriers fins réservés aux quatre grades supérieurs.
+  // Lauriers latéraux des grades supérieurs.
   const leaves=Array.from({length:7},(_,i)=>{
-   const a=(114+i*10)*Math.PI/180,x=50+33*Math.cos(a),y=50+33*Math.sin(a);
-   return '<path d="M0 0Q-5 -2 -5 -8Q0 -7 0 0M0 0Q5 -2 5 -8Q0 -7 0 0" transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(i*10-5)+')" fill="url(#'+id+'engrave)" opacity=".93"/>';
+   const a=(166-i*11)*Math.PI/180,x=50+34*Math.cos(a),y=50+34*Math.sin(a);
+   return '<path d="M0 0Q-5 -2 -5 -7Q0 -6 0 0M0 0Q5 -2 5 -7Q0 -6 0 0" transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(70-i*11)+')" fill="url(#'+id+'engrave)" opacity=".91"/>';
   }).join('');
-  ornament='<g fill="none" stroke="url(#'+id+'engrave)" stroke-width="1.1"><path d="M47 84Q14 79 16 42M53 84Q86 79 84 42"/></g>'+leaves+'<g transform="translate(100 0) scale(-1 1)">'+leaves+'</g>';
+  ornament='<g fill="none" stroke="url(#'+id+'engrave)" stroke-width=".95"><path d="M45 84Q14 79 16 42M55 84Q86 79 84 42"/></g>'+leaves+'<g transform="translate(100 0) scale(-1 1)">'+leaves+'</g>';
   if(rank>=10)ornament+=circle(36,.97);
- }else{
-  if(rank>=3)ornament+=circle(36,Math.min(.99,.48+(rank-3)*.125));
-  ornament+='<g fill="none" stroke="url(#'+id+'engrave)" stroke-width="1.05" stroke-linejoin="round" opacity=".9"><path d="M18 72L32 77 44 66 51 72 62 63 82 75M28 80L44 66 48 78 62 63 68 74 73 72"/></g>';
+ }else if(rank>=3){
+  ornament+=circle(36,Math.min(.99,.48+(rank-3)*.125));
  }
- // Une empreinte de semelle : avant-pied et talon distincts, sillons de gravure lisibles en petit.
- const foot='<g transform="rotate(22 50 44)"><path d="M43 19Q50 15 57 19Q63 23 62 31L59 44Q57 49 51 51L44 50Q39 47 39 40L38 30Q38 22 43 19Z M44 55Q50 53 56 56L57 64Q56 69 50 70L45 69Q41 67 42 61Z" fill="url(#'+id+'engrave)" stroke="'+dark+'" stroke-width="1.15"/><g fill="none" stroke="'+dark+'" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M40 26L49 23 59 26M39 32L48 29 61 33M40 39L48 35 59 39M42 45L49 42 57 45M49 23L48 29M48 35L49 42M43 59L56 61M43 65L56 64M50 55L50 60"/></g></g>';
+ // V195 — Gravure paysagère, marcheur unisexe et sentier.
+ const ink='url(#'+id+'engrave)';
+ const landscape=
+ '<g stroke-linejoin="round" stroke-linecap="round">'+
+ '<circle cx="64" cy="27" r="10.5" fill="'+ink+'" opacity=".78"/>'+
+ '<path d="M16 43L27 32 34 39 48 22 64 42 73 35 84 46V53L74 43 65 48 48 30 34 47 27 39 16 49Z" fill="'+dark+'" opacity=".95"/>'+
+ '<path d="M16 43L27 32 34 39 48 22 64 42 73 35 84 46" fill="none" stroke="'+ink+'" stroke-width="1.7"/>'+
+ '<path d="M42 29L48 22 56 33 49 30 45 34 46 28Z M24 35L27 32 31 37 27 36Z M69 39L73 35 78 41 73 39Z" fill="'+ink+'" opacity=".95"/>'+
+ '<path d="M16 56Q29 52 38 55T64 53 84 53M17 64Q29 60 39 62M66 61L82 57" fill="none" stroke="'+ink+'" stroke-width=".8" opacity=".36"/>'+
+ '<path d="M20 81C33 77 63 78 68 70C73 64 62 63 65 59Q68 56 77 55Q68 59 74 64C88 75 55 81 44 85H28Z" fill="'+ink+'" opacity=".92"/>'+
+ '<path d="M22 76Q30 74 37 74M73 80Q80 78 85 74" fill="none" stroke="'+ink+'" stroke-width="1" opacity=".5"/>'+
+ '</g>';
+ const figure='<g transform="translate(-2 -1)">'+
+ '<g stroke="'+dark+'" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">'+
+ '<path d="M42 48Q37 48 36 53L34 63Q35 65 39 65L43 59 46 51Z" fill="'+ink+'"/>'+
+ '<path d="M47 46Q50 45 53 48L55 57 51 65 42 65 43 55Z" fill="'+ink+'"/>'+
+ '<path d="M43 63L49 64 47 70 39 78 33 79 31 77 40 73Z" fill="'+ink+'"/>'+
+ '<path d="M49 63L54 64 57 72 62 77 66 78 66 81H59L52 76 48 70Z" fill="'+ink+'"/>'+
+ '<path d="M51 49L55 50 58 57 64 58 64 61 56 61 51 56Z" fill="'+ink+'"/>'+
+ '<circle cx="51" cy="41" r="4.4" fill="'+ink+'"/>'+
+ '</g><path d="M64 59L62 79" fill="none" stroke="'+ink+'" stroke-width="1.2" stroke-linecap="round"/>'+
+ '</g>';
+ const scene=landscape+figure;
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs>'+
  '<linearGradient id="'+id+'rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+light+'"/><stop offset=".24" stop-color="'+mid+'"/><stop offset=".49" stop-color="'+shade+'"/><stop offset=".73" stop-color="'+light+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient>'+
  '<radialGradient id="'+id+'face" cx=".35" cy=".2" r=".92"><stop stop-color="'+mid+'"/><stop offset=".42" stop-color="'+shade+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>'+
@@ -5768,7 +5788,7 @@ function walkingMedalSvg(b){
  '<path d="'+outer+'" fill="url(#'+id+'rim)" stroke="'+shade+'" stroke-width="1"/>'+
  '<g stroke="'+light+'" stroke-opacity=".44" stroke-width=".55"><path fill="'+light+'" fill-opacity=".29" d="M29 3H71L68 13H32Z M97 29V71L87 68V32Z"/><path fill="'+dark+'" fill-opacity=".45" d="M71 3L97 29 87 32 68 13Z M71 97H29L32 87H68Z M3 71V29L13 32V68Z"/><path fill="'+light+'" fill-opacity=".23" d="M3 29L29 3 32 13 13 32Z M97 71L71 97 68 87 87 68Z"/></g>'+
  '<path d="'+inner+'" fill="url(#'+id+'face)" stroke="'+light+'" stroke-opacity=".72" stroke-width=".85"/>'+
- '<g clip-path="url(#'+id+'clip)">'+texture+ornament+foot+'</g></svg>';
+ '<g clip-path="url(#'+id+'clip)">'+texture+ornament+scene+'</g></svg>';
 }
 function badgeMedal(b,earned){
  const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':'');wrap.setAttribute('aria-hidden','true');
