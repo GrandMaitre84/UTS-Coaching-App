@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V205</title>
+  <title>UTS Coaching App — V206</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2759,14 +2759,6 @@
  #academyScreen .v202-demo-icon{width:29px;flex-basis:29px}
 }
 
-/* V205 — Rubrique Quiz : lavande pastel, alignée sur les autres rubriques. */
-#academyScreen .v205-quiz>summary{border-color:#d6c9ed;background:linear-gradient(100deg,#eee7fa 0%,#e8def8 68%,#e2d5f5 100%)}
-#academyScreen .v205-quiz>summary::before{background:#a38acb;width:4px}
-#academyScreen .v205-quiz .v202-section-icon{color:#8063b1;border-color:#c8b7e5}
-#academyScreen .v205-quiz .v181-academy-chevron{color:#8063b1;border-color:#d1c1e8}
-#academyScreen .v205-quiz-empty{padding:14px 15px;border:1px solid #e1d8f1;border-radius:13px;background:#fcfaff;color:#28465a}
-#academyScreen .v205-quiz-empty strong{display:block;font-size:13px;font-weight:800}
-#academyScreen .v205-quiz-empty p{margin:5px 0 0;color:#6b7b91;font-size:12px;line-height:1.45}
 </style>
 <style>
 /* V96 — Académie : titre harmonisé avec les pages principales. */
@@ -3805,6 +3797,15 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 .device :is(summary,a[href],[role="button"]):focus-visible{outline:2px solid #3096ba;outline-offset:2px}
 .badge-grid .badge-item>.badge-medallion,.badge-grid .badge-item>.badge-item-name{pointer-events:none}
 .badge-dialog-x,.badge-dialog-close{touch-action:manipulation}
+
+/* V206 — Rubrique Quiz : couleurs prioritaires après les styles génériques. */
+#academyScreen #v205Quiz>summary{border-color:#cdbce8;background:linear-gradient(100deg,#f0e9fb 0%,#e9ddf8 68%,#e1d2f3 100%)}
+#academyScreen #v205Quiz>summary::before{background:#a38acb;width:4px}
+#academyScreen .v205-quiz .v202-section-icon{color:#8063b1;border-color:#c8b7e5}
+#academyScreen .v205-quiz .v181-academy-chevron{color:#8063b1;border-color:#d1c1e8}
+#academyScreen .v205-quiz-empty{padding:14px 15px;border:1px solid #e1d8f1;border-radius:13px;background:#fcfaff;color:#28465a}
+#academyScreen .v205-quiz-empty strong{display:block;font-size:13px;font-weight:800}
+#academyScreen .v205-quiz-empty p{margin:5px 0 0;color:#6b7b91;font-size:12px;line-height:1.45}
 
 </style>
 </head>
