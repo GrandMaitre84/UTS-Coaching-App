@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V188</title>
+  <title>UTS Coaching App — V189</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -674,6 +674,102 @@
 .badge-item.is-earned .badge-medallion,.badge-dialog-medal .badge-medallion.is-earned{filter:none;opacity:1;background:linear-gradient(145deg,#fff 0%,var(--medal-core) 19%,var(--medal-border) 43%,#fff 68%,var(--medal-border) 100%)}
 .badge-item.is-earned .badge-medallion:before,.badge-dialog-medal .badge-medallion.is-earned:before{background:linear-gradient(132deg,#fff 0%,var(--medal-core) 35%,var(--medal-border) 100%)}
 .badge-medallion .badge-glyph{z-index:1;font-size:26px;line-height:1;filter:drop-shadow(0 1px 1px #234b542a);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI Emoji',sans-serif}
+
+/* V189 — Matières évolutives : bois veiné, métaux brossés, gemmes facettées et diamant irisé. */
+.badge-medallion[class*="tier-"]{
+ background:var(--v189-rim);
+ isolation:isolate;
+}
+.badge-medallion[class*="tier-"]::before,
+.badge-medallion[class*="tier-"].is-earned::before{
+ inset:3px;background:var(--v189-face);
+}
+.badge-medallion[class*="tier-"]::after{
+ inset:4px;
+ background:var(--v189-texture,linear-gradient(145deg,#fff3 0%,transparent 42%,#0001 100%));
+ box-shadow:none;border:0;
+}
+.badge-medallion[class*="tier-"].is-earned{
+ background:var(--v189-rim);filter:none;opacity:1;
+}
+.badge-medallion[class*="tier-"]:not(.is-earned){
+ filter:saturate(.72);opacity:.73;
+}
+.badge-medallion[class*="tier-"] .badge-glyph{
+ z-index:2;filter:none;
+}
+.badge-medallion[class*="tier-"] .badge-glyph svg{
+ filter:drop-shadow(0 1px 0 var(--v189-glyph-shadow,#ffffff80));
+}
+.badge-medallion.tier-wood{
+ --medal-shadow:#643412;
+ --v189-rim:linear-gradient(145deg,#f3d09a,#a96935 37%,#68401d 70%,#d89d60);
+ --v189-face:linear-gradient(125deg,#dfad70,#b8773b 56%,#9a5528);
+ --v189-texture:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23562a12%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20opacity%3D%22.28%22%20stroke-width%3D%221.1%22%20d%3D%22M-5%2012Q18%207%2038%2014T78%2013%20110%209M-5%2021Q19%2027%2045%2019T105%2023M-5%2032Q28%2024%2052%2033T105%2028M-5%2046Q19%2040%2037%2045T72%2045%20105%2040M-5%2054Q20%2059%2047%2051T105%2057M-5%2067Q23%2060%2040%2066T105%2063M-5%2078Q20%2082%2049%2075T105%2077M-5%2088Q18%2083%2042%2090T105%2086%22%2F%3E%3Cpath%20opacity%3D%22.21%22%20stroke-width%3D%22.6%22%20d%3D%22M0%2017Q35%2011%2060%2017T100%2016M0%2037Q24%2031%2053%2039T100%2034M0%2049Q30%2046%2058%2048T100%2047M0%2072Q23%2069%2057%2073T100%2070M0%2095Q25%2089%2055%2096T100%2094%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.badge-medallion.tier-iron{
+ --medal-shadow:#e0e9ed;--v189-glyph-shadow:#111e2bb0;
+ --v189-rim:linear-gradient(145deg,#c7d1d9,#647585 33%,#2b3742 70%,#8697a4);
+ --v189-face:linear-gradient(145deg,#8394a3,#465868 47%,#26323f);
+ --v189-texture:repeating-linear-gradient(165deg,#fff0 0px,#ffffff13 1px,#00000010 2px,#fff0 3px);
+}
+.badge-medallion.tier-bronze{
+ --medal-shadow:#693515;
+ --v189-rim:linear-gradient(135deg,#ffe2bb,#c87c40 33%,#8d451e 63%,#ecb475 86%,#a85e30);
+ --v189-face:linear-gradient(130deg,#f7c18b,#c77a40 44%,#9b4b22);
+ --v189-texture:repeating-linear-gradient(150deg,#fff0 0px,#ffffff13 1px,#fff0 3px);
+}
+.badge-medallion.tier-silver{
+ --medal-shadow:#52616f;
+ --v189-rim:linear-gradient(140deg,#fff,#a9b5c1 24%,#71808c 50%,#f7fafb 75%,#9ba9b5);
+ --v189-face:linear-gradient(135deg,#f8fafc,#c5cfd7 31%,#edf1f4 52%,#8e9ba8);
+ --v189-texture:repeating-linear-gradient(155deg,#fff0 0px,#ffffff36 1px,#fff0 3px);
+}
+.badge-medallion.tier-gold{
+ --medal-shadow:#78500a;
+ --v189-rim:linear-gradient(135deg,#fff3ad,#f3b92e 24%,#a36b07 48%,#fff5b9 73%,#c88a0f);
+ --v189-face:linear-gradient(135deg,#fff0a1,#efb72c 38%,#ffe182 62%,#ba7c0e);
+ --v189-texture:linear-gradient(145deg,#fff7 0%,transparent 35%,transparent 68%,#fff4);
+}
+.badge-medallion.tier-platinum{
+ --medal-shadow:#426278;
+ --v189-rim:linear-gradient(135deg,#fff,#b9d1df 24%,#7c98ad 44%,#f9ffff 66%,#a2b9cb);
+ --v189-face:linear-gradient(145deg,#fff,#c8e1ed 28%,#f5fbff 48%,#9fb7cc 76%,#e0f3ff);
+ --v189-texture:linear-gradient(130deg,#fff7,transparent 35%,#fff6 53%,transparent 72%);
+}
+.badge-medallion.tier-ruby{
+ --medal-shadow:#fff4f5;--v189-glyph-shadow:#500013;
+ --v189-rim:linear-gradient(135deg,#ffd0df,#eb2154 22%,#8b092f 48%,#ff91ae 72%,#b3003b);
+ --v189-face:linear-gradient(145deg,#ff7294,#cf1246 33%,#9a002f 68%,#ed3263);
+}
+.badge-medallion.tier-sapphire{
+ --medal-shadow:#effaff;--v189-glyph-shadow:#052c67;
+ --v189-rim:linear-gradient(135deg,#cef2ff,#1882e5 22%,#07398f 50%,#77d6ff 74%,#0a51bc);
+ --v189-face:linear-gradient(145deg,#62baff,#1269d6 31%,#083c9b 68%,#268df1);
+}
+.badge-medallion.tier-topaz{
+ --medal-shadow:#633500;--v189-glyph-shadow:#ffd981;
+ --v189-rim:linear-gradient(135deg,#fff2c4,#f6a729 23%,#a75604 49%,#ffdc6b 76%,#da8011);
+ --v189-face:linear-gradient(145deg,#ffe1a0,#f6a329 34%,#b96307 70%,#ffd16a);
+}
+.badge-medallion.tier-emerald{
+ --medal-shadow:#eafff5;--v189-glyph-shadow:#00452b;
+ --v189-rim:linear-gradient(135deg,#c0ffe0,#13b977 22%,#00613e 48%,#7bffc7 74%,#008c57);
+ --v189-face:linear-gradient(145deg,#6aefb6,#0b9e63 34%,#00653e 70%,#22c68b);
+}
+.badge-medallion.tier-ruby,
+.badge-medallion.tier-sapphire,
+.badge-medallion.tier-topaz,
+.badge-medallion.tier-emerald{
+ --v189-texture:radial-gradient(circle at 22% 16%,#fff9 0%,#fff0 21%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20opacity%3D%22.36%22%20d%3D%22M50%200%2086%2012%2070%2030%2050%2018Z%22%2F%3E%3Cpath%20opacity%3D%22.19%22%20d%3D%22M0%2042%2014%2012%2031%2030%2021%2051Z%22%2F%3E%3Cpath%20opacity%3D%22.44%22%20d%3D%22M100%2042%2088%2082%2071%2070%2079%2049Z%22%2F%3E%3Cpath%20opacity%3D%22.20%22%20d%3D%22M12%2082%2050%20100%2050%2082%2031%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.10%22%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.18%22%20d%3D%22M31%2030%2050%2018%2070%2030%2050%2045Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2308172c%22%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M86%2012%20100%2042%2079%2049%2070%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.26%22%20d%3D%22M0%2042%2021%2051%2031%2070%2012%2082Z%22%2F%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M88%2082%2050%20100%2050%2082%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.13%22%20d%3D%22M50%2045%2070%2030%2079%2049%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.12%22%20d%3D%22M31%2030%2050%2045%2031%2070%2021%2051Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.27%22%20stroke-width%3D%22.75%22%3E%3Cpath%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20d%3D%22M50%200V18M86%2012%2070%2030M100%2042%2079%2049M88%2082%2071%2070M50%20100V82M12%2082%2031%2070M0%2042%2021%2051M14%2012%2031%2030%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.badge-medallion.tier-diamond{
+ --medal-shadow:#245879;--v189-glyph-shadow:#ffffffc0;
+ --v189-rim:conic-gradient(from 25deg,#f9ffff,#90d9ff,#d6c6ff,#faffff,#87dbe8,#d4e5ff,#fff);
+ --v189-face:conic-gradient(from 25deg at 50% 48%,#efffff,#9bceff,#e6dbff,#ffffff,#9ce8f2,#dbe6ff,#f4ffff);
+ --v189-texture:radial-gradient(circle at 24% 19%,#fff 0%,#fff0 14%),radial-gradient(circle at 75% 73%,#fff 0%,#fff0 13%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20opacity%3D%22.36%22%20d%3D%22M50%200%2086%2012%2070%2030%2050%2018Z%22%2F%3E%3Cpath%20opacity%3D%22.19%22%20d%3D%22M0%2042%2014%2012%2031%2030%2021%2051Z%22%2F%3E%3Cpath%20opacity%3D%22.44%22%20d%3D%22M100%2042%2088%2082%2071%2070%2079%2049Z%22%2F%3E%3Cpath%20opacity%3D%22.20%22%20d%3D%22M12%2082%2050%20100%2050%2082%2031%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.10%22%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.18%22%20d%3D%22M31%2030%2050%2018%2070%2030%2050%2045Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2308172c%22%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M86%2012%20100%2042%2079%2049%2070%2030Z%22%2F%3E%3Cpath%20opacity%3D%22.26%22%20d%3D%22M0%2042%2021%2051%2031%2070%2012%2082Z%22%2F%3E%3Cpath%20opacity%3D%22.24%22%20d%3D%22M88%2082%2050%20100%2050%2082%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.13%22%20d%3D%22M50%2045%2070%2030%2079%2049%2071%2070Z%22%2F%3E%3Cpath%20opacity%3D%22.12%22%20d%3D%22M31%2030%2050%2045%2031%2070%2021%2051Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.27%22%20stroke-width%3D%22.75%22%3E%3Cpath%20d%3D%22M50%2018%2070%2030%2079%2049%2071%2070%2050%2082%2031%2070%2021%2051%2031%2030Z%22%2F%3E%3Cpath%20d%3D%22M50%200V18M86%2012%2070%2030M100%2042%2079%2049M88%2082%2071%2070M50%20100V82M12%2082%2031%2070M0%2042%2021%2051M14%2012%2031%2030%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
 .badge-empty{padding:23px;text-align:center;color:#849daa;background:#fff;border:1px dashed #d1e4e8;border-radius:15px;font-size:12px;line-height:1.6}
 .badge-demo-control{margin:16px 0 12px;padding:12px;border-radius:13px;border:1px dashed #cde1e8;background:#f7fbfc}
 .badge-demo-control summary{font-size:11px;color:#61899a;font-weight:800;cursor:pointer}
