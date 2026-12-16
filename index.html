@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V174</title>
+  <title>UTS Coaching App — V175</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3410,6 +3410,30 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  background:var(--v151-end);border-color:var(--v151-border)
 }
 #trackingDetailScreen[data-health-metric] .tracking-period button.selected{color:var(--v174-ink)}
+/* V175 — Bandeaux santé thématiques, décor discret et lisibilité des graphiques. */
+#trackingDetailScreen .v175-health-hero{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ min-height:94px;padding:17px 48px;box-sizing:border-box;margin:0 0 15px;border-radius:20px;
+ border:1px solid var(--v151-border,#ccecf2);
+ background:linear-gradient(116deg,var(--v151-light,#f5fbfe),var(--v151-end,#e5f4fc));
+ box-shadow:0 8px 19px #22647a14;
+}
+#trackingDetailScreen .v175-health-hero h1{font-size:23px;line-height:1.2;font-weight:850;letter-spacing:-.6px;color:#193e57;margin:0}
+#trackingDetailScreen .v175-health-hero #trackingBack{position:absolute;top:8px;left:8px;z-index:2;background:#ffffffed;border-color:var(--v151-border,#d3e5ea)}
+#trackingDetailScreen .v175-health-hero::before,#trackingDetailScreen .v175-health-hero::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ right:-20%;bottom:-88px;width:95%;height:145px;background:var(--v151-wave,#c6e8fa80);transform:rotate(-8deg);
+}
+#trackingDetailScreen .v175-health-hero::after{right:-15%;bottom:-108px;width:72%;background:var(--v151-wave2,#d6eefb95);transform:none}
+#trackingDetailScreen[data-health-metric] .tracking-chart-card,
+#trackingDetailScreen[data-health-metric] .tracking-avg-card{position:relative;isolation:isolate;overflow:hidden}
+#trackingDetailScreen[data-health-metric] .tracking-chart-card::before,
+#trackingDetailScreen[data-health-metric] .tracking-avg-card::before{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ width:75%;height:45%;right:-26%;bottom:-29%;background:var(--v151-wave);opacity:.45;transform:rotate(-18deg)
+}
+#trackingDetailScreen[data-health-metric] .tracking-avg-card::before{height:125%;bottom:-85%;right:-19%;width:62%;opacity:.55}
+@media(max-width:350px){#trackingDetailScreen .v175-health-hero{min-height:84px;padding:15px 43px}#trackingDetailScreen .v175-health-hero h1{font-size:21px}}
 </style>
 </head>
 <body>
@@ -3807,7 +3831,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  <p class="cycle-privacy">Journal de démonstration : informations de santé conservées localement dans ce navigateur, sans chiffrement ni synchronisation. Utilise un appareil privé ; les calculs ne constituent pas un avis médical.</p>
 </main>
 <main class="screen tracking-detail" id="trackingDetailScreen" hidden>
- <div class="tracking-detail-title"><button type="button" id="trackingBack" aria-label="Retour au suivi">‹</button><div><h1 id="trackingMetricTitle">Sommeil</h1><span></span></div><div></div></div>
+ <header class="tracking-detail-title v175-health-hero"><button type="button" id="trackingBack" aria-label="Retour au suivi">‹</button><div><h1 id="trackingMetricTitle">Sommeil</h1></div></header>
  <div class="tracking-period" id="trackingPeriods" role="group" aria-label="Choisir la période">
   <button type="button" data-period="7" class="selected">7 jours</button><button type="button" data-period="30">1 mois</button><button type="button" data-period="all">Depuis toujours</button>
  </div>
@@ -5160,10 +5184,10 @@ function renderTrackingCards(){
 function trackingSubset(){return trackingPeriod==='all'?trackingData:trackingData.slice(-Number(trackingPeriod));}
 function openTrackingDetail(id){trackingSelected=id;trackingPeriod='7';renderTrackingDetail();showScreen('trackingDetailScreen')}
 /* V174 — Teintes de courbe assorties aux quatre cartes santé. */
-const tracking174Colors={steps:'#3685b4',sleep:'#7c68bd',weight:'#218e80',energy:'#a47a24'};
+const tracking174Colors={steps:'#3685b4',sleep:'#7c68bd',weight:'#218e80',energy:'#907616'};
 function renderTrackingDetail(){
  const metric=trackingMetric(trackingSelected),data=trackingSubset(),vals=data.map(d=>d[metric.id]);
- const screen=$('trackingDetailScreen'),ink=tracking174Colors[metric.id];
+ const screen=$('trackingDetailScreen'),ink=tracking174Colors[metric.id],curve=metric.id==='energy'?'#ad912a':ink;
  screen.dataset.healthMetric=metric.id;screen.style.setProperty('--v174-ink',ink);
  const latest=vals.length?vals[vals.length-1]:null;
  const mean=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
@@ -5185,27 +5209,27 @@ function renderTrackingDetail(){
  if(metric.id==='steps'){low=Math.max(0,low)}
  if(high<=low)high=low+1;
  const px=i=>L+(vals.length===1?pw/2:i/(vals.length-1)*pw),py=v=>T+(high-v)/(high-low)*ph;
- const defs=create('defs');const grad=create('linearGradient',{id:'trackingFillV7',x1:'0',y1:'0',x2:'0',y2:'1'});grad.append(create('stop',{offset:'0%','stop-color':ink,'stop-opacity':'.23'}),create('stop',{offset:'100%','stop-color':ink,'stop-opacity':'0'}));defs.append(grad);svg.append(defs);
+ const defs=create('defs');const grad=create('linearGradient',{id:'trackingFillV7',x1:'0',y1:'0',x2:'0',y2:'1'});grad.append(create('stop',{offset:'0%','stop-color':curve,'stop-opacity':'.23'}),create('stop',{offset:'100%','stop-color':curve,'stop-opacity':'0'}));defs.append(grad);svg.append(defs);
  for(let k=0;k<5;k++){
   const v=high-(high-low)*k/4, y=T+ph*k/4;
-  svg.append(create('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e5edf0','stroke-dasharray':'4 6','stroke-width':'1'}));
+  svg.append(create('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:ink,'stroke-opacity':'.22','stroke-dasharray':'4 6','stroke-width':'1'}));
   const label=metric.id==='steps'?Math.round(v/100)/10+'k':trackingNumber(v,1);
-  svg.append(create('text',{x:L-8,y:y+3,fill:'#91a5af','font-size':'10','text-anchor':'end'},label));
+  svg.append(create('text',{x:L-8,y:y+3,fill:'#657d8a','font-size':'10','text-anchor':'end'},label));
  }
  const dates=(iso)=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(iso+'T12:00:00Z'));
- svg.append(create('text',{x:L,y:H-4,fill:'#9badb7','font-size':'10'},dates(data[0].date)));
- svg.append(create('text',{x:W-R,y:H-4,fill:'#9badb7','font-size':'10','text-anchor':'end'},dates(data[data.length-1].date)));
+ svg.append(create('text',{x:L,y:H-4,fill:'#657d8a','font-size':'10'},dates(data[0].date)));
+ svg.append(create('text',{x:W-R,y:H-4,fill:'#657d8a','font-size':'10','text-anchor':'end'},dates(data[data.length-1].date)));
  const points=vals.map((v,i)=>[px(i),py(v)]);
  const line=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
  const area=line+' L'+px(vals.length-1).toFixed(2)+' '+(T+ph)+' L'+px(0).toFixed(2)+' '+(T+ph)+' Z';
  svg.append(create('path',{d:area,fill:'url(#trackingFillV7)'}));
- svg.append(create('path',{d:line,fill:'none',stroke:ink,'stroke-width':'2.8','stroke-linecap':'round','stroke-linejoin':'round'}));
+ svg.append(create('path',{d:line,fill:'none',stroke:curve,'stroke-width':'2.8','stroke-linecap':'round','stroke-linejoin':'round'}));
  const circles=[];
  points.forEach(([x,y],i)=>{
   if(data.length>32 && i%2!==0 && i!==data.length-1)return;
-  const c=create('circle',{cx:x,cy:y,r:data.length>30?'2.3':'3.7',fill:ink,stroke:'#fff','stroke-width':'1.6'});circles.push(c);svg.append(c);
+  const c=create('circle',{cx:x,cy:y,r:data.length>30?'2.3':'3.7',fill:curve,stroke:'#fff','stroke-width':'1.6'});circles.push(c);svg.append(c);
  });
- const dot=create('circle',{r:'6',fill:'#fff',stroke:ink,'stroke-width':'2.4',visibility:'hidden'});
+ const dot=create('circle',{r:'6',fill:'#fff',stroke:curve,'stroke-width':'2.4',visibility:'hidden'});
  svg.append(dot);
  // Toute la zone graphique accepte le toucher pour sélectionner le relevé le plus proche.
  const touch=create('rect',{x:L,y:T,width:pw,height:ph,fill:'transparent',style:'cursor:crosshair'});svg.append(touch);
