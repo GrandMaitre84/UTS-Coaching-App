@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V172</title>
+  <title>UTS Coaching App — V173</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -207,6 +207,8 @@
 .training-session-top {display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .training-status {display:inline-flex;align-items:center;gap:5px;background:#e3f9f0;color:#198b76;padding:6px 8px;border-radius:7px;font-weight:850;font-size:10px;line-height:12px;letter-spacing:.2px;}
 .training-status.muted {background:#edf6fa;color:#467e94;}
+/* V173 — Statut terminé en vert pastel, distinct des séances prévues. */
+.training-status.completed {background:#d9f5e7;color:#19805e;}
 .training-detail-link {padding:6px 9px;border:1px solid #deedf1;background:#f9fcfd;color:#608194;border-radius:9px;font-size:11px;font-weight:750;}
 .training-session h3 {font-size:18px;letter-spacing:-.4px;line-height:23px;margin:9px 0;}
 .training-meta {display:flex;gap:15px;flex-wrap:wrap;color:#4d6f82;font-size:11px;font-weight:650;margin-bottom:9px;}
@@ -4634,7 +4636,7 @@ function renderTraining(){syncPlanning();$('trainingMonthTitle').textContent=cap
  if(assigned){const run=train41Data.runs[dateKey],exercises=run?.templateId===assigned.id?run.exercises:assigned.exercises;const total=exercises.reduce((n,e)=>n+e.sets.length,0),done=exercises.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);const status=run?.templateId===assigned.id&&run?.finishedAt?'TERMINÉE':done?'EN COURS':'PRÉVUE';p={title:train41Escape(assigned.name),status,exercises:exercises.map(e=>train41Escape(e.name)),minutes:null,sets:{done,total}};}
  $('trainingAssignBtn').textContent=assigned||p?'⇄ Changer la séance de ce jour':'＋ Ajouter une séance à ce jour';$('trainingUnassignBtn').hidden=!assigned;
  const holder=$('trainingSessionHolder');holder.replaceChildren();$('train149DayActions').hidden=false;
- if(p){const session=document.createElement('article');session.className='training-session';const count=p.exercises.length||p.count;const cta=p.status==='EN COURS'?'Reprendre la séance':p.status==='TERMINÉE'?'Voir le bilan':(p.exercises.length?'Commencer la séance':'Voir la séance');session.innerHTML=`<div class="training-session-top"><span class="training-status ${p.status==='EN COURS'?'':'muted'}">${p.status}</span><button class="training-detail-link" type="button">Détails ···</button></div><h3>${p.title}</h3><div class="training-meta"><span>▥ ${count||'À définir'} exercices</span>${p.minutes?`<span>◷ ~${p.minutes} min</span>`:''}</div><p class="training-exercises">${p.exercises.length?p.exercises.join(' · '):'Programme détaillé à compléter'}</p>${p.sets?`<div class="training-progressrow"><span>Progression de la séance</span><strong>${p.sets.done}/${p.sets.total} séries</strong></div><div class="training-progressbar"><span style="width:${100*p.sets.done/p.sets.total}%"></span></div>`:''}<button type="button" class="training-cta"><span>${cta}</span><span>→</span></button>`;session.querySelector('.training-detail-link').onclick=()=>openWorkout(localISO(selected));session.querySelector('.training-cta').onclick=()=>openWorkout(localISO(selected));holder.append(session);
+ if(p){const session=document.createElement('article');session.className='training-session';const count=p.exercises.length||p.count;const cta=p.status==='EN COURS'?'Reprendre la séance':p.status==='TERMINÉE'?'Voir le bilan':(p.exercises.length?'Commencer la séance':'Voir la séance');session.innerHTML=`<div class="training-session-top"><span class="training-status ${p.status==='TERMINÉE'?'completed':p.status==='EN COURS'?'':'muted'}">${p.status}</span><button class="training-detail-link" type="button">Détails ···</button></div><h3>${p.title}</h3><div class="training-meta"><span>▥ ${count||'À définir'} exercices</span>${p.minutes?`<span>◷ ~${p.minutes} min</span>`:''}</div><p class="training-exercises">${p.exercises.length?p.exercises.join(' · '):'Programme détaillé à compléter'}</p>${p.sets?`<div class="training-progressrow"><span>Progression de la séance</span><strong>${p.sets.done}/${p.sets.total} séries</strong></div><div class="training-progressbar"><span style="width:${100*p.sets.done/p.sets.total}%"></span></div>`:''}<button type="button" class="training-cta"><span>${cta}</span><span>→</span></button>`;session.querySelector('.training-detail-link').onclick=()=>openWorkout(localISO(selected));session.querySelector('.training-cta').onclick=()=>openWorkout(localISO(selected));holder.append(session);
  // V149 — The assigned session opens only on request; the actions follow the same state.
  const title=session.querySelector('h3'),status=session.querySelector('.training-status'),meta=session.querySelector('.training-meta');
  const toggle=document.createElement('button');toggle.type='button';toggle.className='train149-day-toggle';toggle.setAttribute('aria-controls','train149SessionBody train149DayActions');
