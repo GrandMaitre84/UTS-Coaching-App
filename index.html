@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V187</title>
+  <title>UTS Coaching App — V188</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -642,28 +642,28 @@
 .badge-item-name{font-size:10.2px;font-weight:750;line-height:1.2;max-width:100%;text-align:center;min-height:26px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
 .badge-item:not(.is-earned) .badge-item-name{color:#879aa4}
 .badge-medallion{position:relative;width:55px;height:57px;flex:none;display:grid;place-items:center;clip-path:polygon(50% 0%,86% 12%,100% 42%,88% 82%,50% 100%,12% 82%,0 42%,14% 12%);background:linear-gradient(145deg,#e7eff2,#afc4cc 47%,#eaf2f5 80%);filter:grayscale(.65);opacity:.64}
-.badge-medallion:before{content:'';position:absolute;inset:4px;clip-path:inherit;background:linear-gradient(140deg,#dfeaec,#b1c8ce 65%,#d9e7e9)}
-.badge-medallion:after{content:'';position:absolute;inset:9px;clip-path:inherit;border:1px solid #ffffffa4}
-/* V20 — Les 11 matières du parcours Marcheur, avec une icône chaussure colorée selon le grade. */
-.badge-medallion.tier-wood{--medal-border:#875a3e;--medal-core:#d5aa7b;--medal-shadow:#5f3b27}
-.badge-medallion.tier-iron{--medal-border:#647987;--medal-core:#bfced5;--medal-shadow:#354955}
-.badge-medallion.tier-bronze{--medal-border:#b9784b;--medal-core:#e8ad80;--medal-shadow:#7c4934}
-.badge-medallion.tier-silver{--medal-border:#91afbe;--medal-core:#e6f2f8;--medal-shadow:#5e7d90}
-.badge-medallion.tier-gold{--medal-border:#d1a44f;--medal-core:#fff0bd;--medal-shadow:#9d702c}
-.badge-medallion.tier-platinum{--medal-border:#779eaf;--medal-core:#f2fcff;--medal-shadow:#507484}
-.badge-medallion.tier-ruby{--medal-border:#c3405a;--medal-core:#ff9bab;--medal-shadow:#7e2740}
-.badge-medallion.tier-sapphire{--medal-border:#376ac8;--medal-core:#9fd4ff;--medal-shadow:#1e458c}
-.badge-medallion.tier-topaz{--medal-border:#c98934;--medal-core:#ffe08b;--medal-shadow:#965820}
-.badge-medallion.tier-emerald{--medal-border:#259f79;--medal-core:#9af2cf;--medal-shadow:#176b55}
-.badge-medallion.tier-diamond{--medal-border:#729dd5;--medal-core:#e6f8ff;--medal-shadow:#4d73ab}
+.badge-medallion:before{content:'';position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(140deg,#dfeaec,#b1c8ce 65%,#d9e7e9)}
+.badge-medallion:after{content:'';position:absolute;inset:6px;clip-path:inherit;background:linear-gradient(145deg,#ffffffb8 0%,#ffffff20 27%,transparent 53%,#ffffff28 100%);box-shadow:inset 0 0 5px #ffffff90;pointer-events:none}
+/* V188 — Finition Premium épurée, onze matières distinctes et motif Foulée dynamique. */
+.badge-medallion.tier-wood{--medal-border:#a5744c;--medal-core:#e8bc91;--medal-shadow:#704622}
+.badge-medallion.tier-iron{--medal-border:#58788c;--medal-core:#a8c1d1;--medal-shadow:#345363}
+.badge-medallion.tier-bronze{--medal-border:#ca8053;--medal-core:#f3be96;--medal-shadow:#8c4b2a}
+.badge-medallion.tier-silver{--medal-border:#9ca8b5;--medal-core:#e4e9ef;--medal-shadow:#647281}
+.badge-medallion.tier-gold{--medal-border:#d5a038;--medal-core:#ffe5a0;--medal-shadow:#996b19}
+.badge-medallion.tier-platinum{--medal-border:#8daec5;--medal-core:#e1f3fc;--medal-shadow:#537e99}
+.badge-medallion.tier-ruby{--medal-border:#bb5276;--medal-core:#f4abc5;--medal-shadow:#913650}
+.badge-medallion.tier-sapphire{--medal-border:#4381ca;--medal-core:#a6d0f9;--medal-shadow:#29568f}
+.badge-medallion.tier-topaz{--medal-border:#d7963f;--medal-core:#ffdb9a;--medal-shadow:#a3631d}
+.badge-medallion.tier-emerald{--medal-border:#3aa98d;--medal-core:#a9ead6;--medal-shadow:#227e66}
+.badge-medallion.tier-diamond{--medal-border:#4fbacb;--medal-core:#d4faff;--medal-shadow:#29899c}
 /* Distinction lisible même avant déblocage, sans enlever l'état verrouillé. */
 .badge-medallion.tier-wood,.badge-medallion.tier-iron,.badge-medallion.tier-bronze,.badge-medallion.tier-silver,.badge-medallion.tier-gold,.badge-medallion.tier-platinum,.badge-medallion.tier-ruby,.badge-medallion.tier-sapphire,.badge-medallion.tier-topaz,.badge-medallion.tier-emerald,.badge-medallion.tier-diamond{
- background:linear-gradient(145deg,#fffafa 0%,var(--medal-border) 48%,var(--medal-core) 87%);
+ background:linear-gradient(145deg,#fff 0%,var(--medal-core) 18%,var(--medal-border) 46%,#fff 72%,var(--medal-border) 100%);
 }
 .badge-medallion.tier-wood:before,.badge-medallion.tier-iron:before,.badge-medallion.tier-bronze:before,.badge-medallion.tier-silver:before,.badge-medallion.tier-gold:before,.badge-medallion.tier-platinum:before,.badge-medallion.tier-ruby:before,.badge-medallion.tier-sapphire:before,.badge-medallion.tier-topaz:before,.badge-medallion.tier-emerald:before,.badge-medallion.tier-diamond:before{
- background:linear-gradient(130deg,#ffffffdc,var(--medal-core) 45%,var(--medal-border) 100%);
+ background:linear-gradient(135deg,#fff 0%,var(--medal-core) 38%,var(--medal-border) 100%);
 }
-.badge-medallion[class*="tier-"]:not(.is-earned){filter:grayscale(.65);opacity:.67}
+.badge-medallion[class*="tier-"]:not(.is-earned){filter:saturate(.42);opacity:.64}
 .badge-medallion[class*="tier-"].is-earned{filter:none;opacity:1}
 .badge-medallion .badge-glyph svg{display:block;width:29px;height:29px;fill:none;stroke:var(--medal-shadow,#355369);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #ffffff96)}
 .badge-dialog-medal .badge-glyph svg{width:39px;height:39px}
@@ -671,8 +671,8 @@
 .badge-medallion.tier-wood .badge-glyph svg{stroke-width:2.25}
 .badge-grouphead-note{font-size:10px;color:#7c97a5;margin:0 0 11px;line-height:1.5}
 
-.badge-item.is-earned .badge-medallion,.badge-dialog-medal .badge-medallion.is-earned{filter:none;opacity:1;background:linear-gradient(145deg,#fff7de,var(--medal-border) 45%,#f9f0c9)}
-.badge-item.is-earned .badge-medallion:before,.badge-dialog-medal .badge-medallion.is-earned:before{background:linear-gradient(132deg,#fffbec,var(--medal-core) 67%,var(--medal-border))}
+.badge-item.is-earned .badge-medallion,.badge-dialog-medal .badge-medallion.is-earned{filter:none;opacity:1;background:linear-gradient(145deg,#fff 0%,var(--medal-core) 19%,var(--medal-border) 43%,#fff 68%,var(--medal-border) 100%)}
+.badge-item.is-earned .badge-medallion:before,.badge-dialog-medal .badge-medallion.is-earned:before{background:linear-gradient(132deg,#fff 0%,var(--medal-core) 35%,var(--medal-border) 100%)}
 .badge-medallion .badge-glyph{z-index:1;font-size:26px;line-height:1;filter:drop-shadow(0 1px 1px #234b542a);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI Emoji',sans-serif}
 .badge-empty{padding:23px;text-align:center;color:#849daa;background:#fff;border:1px dashed #d1e4e8;border-radius:15px;font-size:12px;line-height:1.6}
 .badge-demo-control{margin:16px 0 12px;padding:12px;border-radius:13px;border:1px dashed #cde1e8;background:#f7fbfc}
@@ -5620,13 +5620,11 @@ function badgeMedal(b,earned){
  const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'');wrap.setAttribute('aria-hidden','true');
  const glyph=document.createElement('span');glyph.className='badge-glyph';
  if(b.category==='steps'){
-  // V20 : tous les badges de marche utilisent une chaussure, colorée par la matière/pierre du grade.
+  // V188 : deux courbes de foulée, communes aux badges de marche.
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('aria-hidden','true');
-  const body=document.createElementNS('http://www.w3.org/2000/svg','path');body.setAttribute('d','M4.5 21.2h22.2c.5 0 .8-.4.8-.8v-1.2c0-.6-.4-1.1-1-1.3l-4.1-1.2-4.4-5.2a1.8 1.8 0 0 0-1.4-.7h-5.2v4.7l-4.1 1.8c-1 .4-1.7 1.3-1.9 2.4l-.3 1.1c-.1.2.1.4.4.4Z');
-  const lace1=document.createElementNS('http://www.w3.org/2000/svg','path');lace1.setAttribute('d','M12.6 13.7h4.1');
-  const lace2=document.createElementNS('http://www.w3.org/2000/svg','path');lace2.setAttribute('d','M12.9 16.2h4.4');
-  const accent=document.createElementNS('http://www.w3.org/2000/svg','path');accent.setAttribute('d','M21.6 16.8 24 18');
-  svg.append(body,lace1,lace2,accent);glyph.append(svg);
+  const upper=document.createElementNS('http://www.w3.org/2000/svg','path');upper.setAttribute('d','M3 13 C9 18 12 13 17 10 C22 7 26 9 29 13 C23 10 20 12 15 15 C10 18 6 17 3 13 Z');upper.setAttribute('fill','currentColor');upper.setAttribute('stroke','none');
+  const lower=document.createElementNS('http://www.w3.org/2000/svg','path');lower.setAttribute('d','M3 19 C9 24 13 19 18 16 C23 13 27 15 29 19 C23 16 20 18 15 21 C10 24 6 23 3 19 Z');lower.setAttribute('fill','currentColor');lower.setAttribute('stroke','none');
+  svg.style.color='var(--medal-shadow,#355369)';svg.append(upper,lower);glyph.append(svg);
  }else{glyph.textContent=badgeCategories.find(c=>c.id===b.category)?.glyph||'✦'}
  wrap.append(glyph);return wrap;
 }
