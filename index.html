@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V183</title>
+  <title>UTS Coaching App — V184</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3574,6 +3574,36 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #academyScreen .v181-academy-group>summary{padding:9px 10px 9px 15px;font-size:14px}
  #academyScreen .v181-academy-chevron{width:24px;height:24px;flex-basis:24px}
 }
+/* V184 — Carte Ressources : bleu ardoise pastel et typographie harmonisée. */
+#academyScreen #academyResourcesButton{
+ isolation:isolate;overflow:hidden;position:relative;
+ background:linear-gradient(115deg,#f3f8fd 0%,#e7f0fa 52%,#cfdfef 100%);
+ border:1px solid #bdd2e5;
+ box-shadow:0 6px 15px #17445c12;
+}
+#academyScreen #academyResourcesButton::before,
+#academyScreen #academyResourcesButton::after{
+ content:'';display:block;position:absolute;z-index:-1;pointer-events:none;
+ width:72%;height:130%;right:-17%;bottom:-76%;border-radius:50%;
+ background:#a9c5e14d;transform:rotate(-20deg);
+}
+#academyScreen #academyResourcesButton::after{
+ width:59%;height:100%;right:-13%;bottom:-66%;background:#90b3d43d;transform:rotate(-12deg);
+}
+#academyScreen #academyResourcesButton .res-entry-icon{
+ background:linear-gradient(135deg,#e1edf9,#c8dbee);color:#386c94;
+}
+#academyScreen #academyResourcesButton .res-entry-copy strong{
+ font-size:14px;line-height:1.25;font-weight:800;letter-spacing:-.15px;color:#11273b;text-transform:none;
+}
+#academyScreen #academyResourcesButton .res-entry-copy small{
+ font-size:11px;line-height:1.3;color:#527589;margin-top:2px;
+}
+#academyScreen #academyResourcesButton .res-entry-arrow{background:#ffffffa8;color:#386c94}
+@media(max-width:350px){
+ #academyScreen #academyResourcesButton .res-entry-copy strong{font-size:13px}
+ #academyScreen #academyResourcesButton .res-entry-copy small{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -3799,7 +3829,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
    <summary><span>Ressources complémentaires</span><span class="v181-academy-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
   <button type="button" id="academyResourcesButton" class="academy-resources-entry" aria-label="Ouvrir les ressources PDF de l’Académie">
    <span class="res-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 13h7M9 17h6"/></svg></span>
-   <span class="res-entry-copy"><strong>RESSOURCES</strong><small>Fiches PDF et résumés de tes vidéos</small></span>
+   <span class="res-entry-copy"><strong>Ressources</strong><small>Fiches PDF et résumés de tes vidéos</small></span>
    <span class="res-entry-arrow" aria-hidden="true">›</span>
   </button>
   </details>
