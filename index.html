@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V207</title>
+  <title>UTS Coaching App — V208</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -787,6 +787,14 @@
 .badge-medallion.walk-medal[class*="tier-"] .badge-glyph svg{
  display:block;width:100%;height:100%;fill:none;stroke:none;filter:none;overflow:visible;
 }
+
+/* V208 — Médailles de séances : octogone satiné, chiffre central, courbes gravées. */
+.badge-medallion.session-medal[class*="tier-"],.badge-medallion.session-medal[class*="tier-"].is-earned{clip-path:none;background:none;isolation:isolate}
+.badge-medallion.session-medal[class*="tier-"]::before,.badge-medallion.session-medal[class*="tier-"]::after{content:none}
+.badge-medallion.session-medal[class*="tier-"]:not(.is-earned){filter:saturate(.64);opacity:.69}
+.badge-medallion.session-medal[class*="tier-"] .badge-glyph{display:block;width:100%;height:100%;filter:none}
+.badge-medallion.session-medal[class*="tier-"] .badge-glyph svg,.badge-grid .badge-item>.badge-medallion.session-medal .badge-glyph svg{display:block;width:100%;height:100%;fill:none;stroke:none;filter:none;overflow:visible}
+.badge-grid .badge-item>.badge-medallion.session-medal,.badge-dialog-medal .badge-medallion.session-medal{aspect-ratio:1/1}
 
 /* V196 — Médailles agrandies dans la grille, sans modifier la fenêtre de détail. */
 .badge-grid .badge-item>.badge-medallion{
@@ -5770,20 +5778,19 @@ const WALKER_GRADES=[
 WALKER_GRADES.forEach(([n,title,tier])=>addBadge('steps','grade-'+tier,title,`${n.toLocaleString('fr-FR')} pas en un jour`,'dailySteps',n,tier));
 // Correspondance des identifiants de marche utilisés en V192, pour conserver les grades obtenus.
 const V192_WALKER_IDS={'steps:day-1000':'steps:grade-wood','steps:day-2500':'steps:grade-iron','steps:day-5000':'steps:grade-bronze','steps:day-10000':'steps:grade-silver','steps:day-12000':'steps:grade-gold','steps:day-15000':'steps:grade-platinum','steps:day-17500':'steps:grade-sapphire','steps:day-20000':'steps:grade-ruby','steps:day-22000':'steps:grade-topaz','steps:day-23500':'steps:grade-amethyst','steps:day-25000':'steps:grade-emerald','steps:day-30000':'steps:grade-diamond'};
-// Conserver les identifiants, seuils et règles d'origine des huit badges d'entraînement nommés par matière.
-// Les grades affichés correspondent désormais exactement à la matière du nom.
-[
- [10,'Séries bronze','bronze'],
- [25,'Séries argent','silver'],
- [50,'Séries or','gold'],
- [100,'Séries platine','platinum']
-].forEach(([n,title,tier])=>addBadge('training','sets-'+n,title,`Valider ${n} séries au total`,'sets',n,tier));
-[
- [1000,'Force bronze','bronze'],
- [5000,'Force argent','silver'],
- [10000,'Force or','gold'],
- [20000,'Force platine','platinum']
-].forEach(([n,title,tier])=>addBadge('training','volume-'+n,title,`Soulever ${n.toLocaleString('fr-FR')} kg de volume cumulé`,'volume',n,tier));
+// V208 — Séances terminées cumulées, sans condition de régularité ni de charge.
+// Les paliers au-delà de 20 sont repris à titre provisoire de la maquette.
+const TRAINING_SESSION_GRADES=[
+ [1,'Bois','wood'],
+ [10,'Bronze','bronze'],
+ [20,'Argent','silver'],
+ [50,'Or','gold'],
+ [100,'Platine','platinum'],
+ [250,'Saphir','sapphire'],
+ [500,'Améthyste','amethyst'],
+ [1000,'Diamant','diamond']
+];
+TRAINING_SESSION_GRADES.forEach(([n,title,tier])=>addBadge('training','sessions-'+n,title+' · '+n.toLocaleString('fr-FR')+' séance'+(n>1?'s':''),`Terminer ${n.toLocaleString('fr-FR')} séance${n>1?'s':''} d’entraînement au total`,'sessions',n,tier));
 if(badgeCatalogue.length!==20)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 20');
 let badgeCategoryFilter='all',badgeDemoSteps=0,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
@@ -5883,10 +5890,45 @@ function walkingMedalSvg(b){
  '<path d="'+inner+'" fill="url(#'+id+'face)" stroke="'+light+'" stroke-opacity=".72" stroke-width=".85"/>'+
  '<g clip-path="url(#'+id+'clip)">'+'<g transform="translate(50 50) scale(1.16) translate(-50 -50)">'+texture+ornament+scene+'</g></g></svg>';
 }
+// V208 — SVG autonome, même géométrie que la collection Marche. Aucun motif au-dessus du nombre.
+let sessionMedalSerial=0;
+function sessionMedalSvg(b){
+ const palettes={
+  wood:['#f4d0a6','#b67d50','#714b33','#35271e','#ffe0bd'],
+  bronze:['#ffe0c5','#c48561','#794a36','#30231f','#ffd5b5'],
+  silver:['#fcfcff','#b9beca','#717887','#292e38','#f5f6fa'],
+  gold:['#fff1c1','#d3ac59','#967039','#3d3021','#fff0bc'],
+  platinum:['#f8f6ff','#c2c9d8','#7d879e','#2c3444','#f4f3ff'],
+  sapphire:['#e4f1ff','#779dc9','#416694','#172a48','#e4efff'],
+  amethyst:['#f4e3ff','#bc91d7','#79549a','#382546','#f3e5ff'],
+  diamond:['#ffffff','#c3dfec','#8195ac','#354456','#f4fbff']
+ };
+ const [light,mid,shade,dark,ink]=palettes[b.tier]||palettes.bronze;
+ const id='utssession'+(++sessionMedalSerial), outer='M29 3H71L97 29V71L71 97H29L3 71V29Z', inner='M30.66 7H69.34L93 30.66V69.34L69.34 93H30.66L7 69.34V30.66Z';
+ const n=String(b.threshold), size=n.length>3?29:n.length===3?35:43;
+ const wood=b.tier==='wood'?'<g fill="none" stroke="'+light+'" stroke-width=".34" opacity=".14">'+Array.from({length:11},(_,i)=>'<path d="M5 '+(12+i*8)+' Q30 '+(8+i*8)+' 54 '+(13+i*8)+' T96 '+(11+i*8)+'"/>').join('')+'</g>':'';
+ const facets=b.tier==='diamond'?'<g fill="'+light+'" opacity=".14"><path d="M8 70L24 79 31 93 47 78 61 91 73 70 92 70 69 93H31Z"/><path d="M31 93L47 78 61 91 73 70 69 93Z" opacity=".6"/></g>':'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs>'+
+ '<linearGradient id="'+id+'rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="'+light+'"/><stop offset=".26" stop-color="'+mid+'"/><stop offset=".47" stop-color="'+shade+'"/><stop offset=".73" stop-color="'+light+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient>'+
+ '<radialGradient id="'+id+'face" cx="39%" cy="24%" r="90%"><stop stop-color="'+shade+'"/><stop offset=".52" stop-color="'+dark+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>'+
+ '<linearGradient id="'+id+'ink" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="'+light+'"/><stop offset=".55" stop-color="'+ink+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient>'+
+ '<linearGradient id="'+id+'wave" x1="0%" y1="100%" x2="100%" y2="0%"><stop stop-color="'+shade+'"/><stop offset=".5" stop-color="'+mid+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient>'+
+ '<clipPath id="'+id+'clip"><path d="'+inner+'"/></clipPath></defs>'+
+ '<path d="'+outer+'" fill="url(#'+id+'rim)" stroke="'+shade+'" stroke-width=".65"/>'+
+ '<path d="'+inner+'" fill="url(#'+id+'face)" stroke="'+light+'" stroke-opacity=".82" stroke-width=".65"/>'+
+ '<g clip-path="url(#'+id+'clip)">'+wood+
+ '<path d="M2 66C24 63 35 82 53 81S77 65 98 67V98H2Z" fill="'+mid+'" opacity=".12"/>'+
+ '<path d="M2 79C25 93 39 85 57 74S81 64 98 69" fill="none" stroke="url(#'+id+'wave)" stroke-width="2.4" opacity=".83"/>'+
+ '<path d="M5 68C23 68 35 86 55 86S79 73 96 76" fill="none" stroke="'+ink+'" stroke-width=".65" opacity=".36"/>'+
+ '<path d="M5 87C27 96 43 90 61 81S81 74 95 78" fill="none" stroke="'+mid+'" stroke-width="1.2" opacity=".48"/>'+facets+
+ '<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="650" font-size="'+size+'" letter-spacing="-1" fill="'+dark+'" stroke="none" opacity=".72" transform="translate(0 1.15)">'+n+'</text>'+
+ '<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="650" font-size="'+size+'" letter-spacing="-1" fill="url(#'+id+'ink)" stroke="none">'+n+'</text></g></svg>';
+}
 function badgeMedal(b,earned){
- const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':'');wrap.setAttribute('aria-hidden','true');
+ const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':b.category==='training'?' session-medal':'');wrap.setAttribute('aria-hidden','true');
  const glyph=document.createElement('span');glyph.className='badge-glyph';
  if(b.category==='steps'){glyph.innerHTML=walkingMedalSvg(b)}
+ else if(b.category==='training'){glyph.innerHTML=sessionMedalSvg(b)}
  else{glyph.textContent=badgeCategories.find(c=>c.id===b.category)?.glyph||'✦'}
  wrap.append(glyph);return wrap;
 }
