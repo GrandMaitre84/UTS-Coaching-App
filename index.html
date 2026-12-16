@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V184</title>
+  <title>UTS Coaching App — V185</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3604,6 +3604,16 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #academyScreen #academyResourcesButton .res-entry-copy strong{font-size:13px}
  #academyScreen #academyResourcesButton .res-entry-copy small{font-size:10px}
 }
+/* V185 — Action de remise à zéro discrète, sous le mode démo. */
+#academyScreen .v185-academy-reset{margin:10px 0 0}
+#academyScreen #v185ResetLearning{
+ display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;
+ padding:8px 12px;border:1px solid #d5e5ea;border-radius:12px;background:#f7fbfc;
+ color:#567b8b;font-size:12px;font-weight:720;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#academyScreen #v185ResetLearning svg{width:16px;height:16px;flex:none}
+#academyScreen #v185ResetLearning:focus-visible{outline:2px solid #3096ba;outline-offset:3px}
+#academyScreen #v185ResetLearningStatus{margin:7px 3px 0;font-size:11px;line-height:1.4;color:#527b8b;text-align:center}
 </style>
 </head>
 <body>
@@ -3834,6 +3844,10 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
   </button>
   </details>
   <div class="academy-demo"><span>MODE DÉMO<br>Tester le déblocage hebdomadaire</span><select id="academyDemoWeek" aria-label="Simuler une semaine de coaching"></select></div>
+  <div class="v185-academy-reset">
+   <button type="button" id="v185ResetLearning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 4v8h8"/></svg>Réinitialiser l’apprentissage</button>
+   <p id="v185ResetLearningStatus" role="status" aria-live="polite" hidden></p>
+  </div>
   <details class="v76-help"><summary>Comment fonctionne le déblocage ?</summary><p>Dans l’application finale, la semaine sera calculée automatiquement à partir de la date de début du coaching. Les vidéos futures ne seront pas accessibles.</p></details>
 </main>
 <main class="screen academy-resources-screen" id="academyResourcesScreen" hidden>
@@ -5138,6 +5152,18 @@ function academyRender(){
 }
 for(let i=1;i<=13;i++){const opt=document.createElement('option');opt.value=String(i);opt.textContent='Semaine '+i;$('academyDemoWeek').append(opt)}
 $('academyDemoWeek').onchange=e=>{academyWeek=Number(e.target.value);academySave();academyRender()};
+/* V185 — Réinitialisation locale, volontaire et limitée aux validations de l'Académie. */
+$('v185ResetLearning').onclick=()=>{
+ if(!window.confirm('Réinitialiser ton niveau d’apprentissage et toutes tes vidéos terminées ? Ta semaine actuelle, tes PDF et le reste de tes données seront conservés.'))return;
+ const status=$('v185ResetLearningStatus');
+ try{
+  localStorage.setItem(ACAD_KEY,JSON.stringify({week:academyWeek,watched:[]}));
+ }catch(e){status.textContent='Impossible d’enregistrer la réinitialisation sur cet appareil.';status.hidden=false;return;}
+ watched.clear();currentLesson=null;openCategory='';
+ $('academyLearningCard').classList.remove('is-rewarding');
+ academyRender();
+ status.textContent='Apprentissage réinitialisé : 0 / 13 vidéos terminées.';status.hidden=false;
+};
 $('academyPlayerBack').onclick=()=>{academyRender();showScreen('academyScreen')};
 $('academyMarkViewed').onclick=()=>{
  if(!currentLesson)return;
