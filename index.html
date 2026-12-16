@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V179</title>
+  <title>UTS Coaching App — V180</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3511,6 +3511,24 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #suiviScreen #trackingCards .tracking-card,#suiviScreen .v85-performance-cards .tracking-feature{height:74px;min-height:74px;padding:11px 5px}
  #suiviScreen .v85-performance-cards .tracking-feature strong{font-size:13px}
 }
+/* V180 — Bandeau compact Académie, cohérent avec Suivi et Nutrition. */
+#academyScreen .v180-academy-hero{
+ position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;min-height:83px;
+ margin:0 0 14px;padding:13px 15px;border-radius:20px;border:1px solid #ccecf2;
+ background:linear-gradient(116deg,#e5e5fa 0%,#e0f6ff 46%,#c9f5e7 100%);
+ box-shadow:0 8px 19px #22647a14;
+}
+#academyScreen .v180-academy-hero::before,#academyScreen .v180-academy-hero::after{
+ content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ right:-20%;bottom:-88px;width:95%;height:145px;background:#76dcca24;transform:rotate(-8deg);
+}
+#academyScreen .v180-academy-hero::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb1a;transform:none}
+#academyScreen .v180-academy-copy{display:grid;gap:4px;text-align:center;justify-items:center;min-width:0}
+#academyScreen .v180-academy-copy h1{margin:0;color:#193e57;font-size:23px;line-height:1.15;font-weight:790;letter-spacing:-.7px}
+#academyScreen .v180-academy-copy h1::after{content:none;display:none}
+#academyScreen .v180-academy-copy p{margin:0;font-size:12px;line-height:1.4;color:#5a8296}
+@media(max-width:350px){#academyScreen .v180-academy-hero{min-height:77px;padding:11px 9px;margin-bottom:12px}#academyScreen .v180-academy-copy h1{font-size:21px}#academyScreen .v180-academy-copy p{font-size:11px}}
 </style>
 </head>
 <body>
@@ -3721,6 +3739,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 </main>
 
 <main class="screen academy-screen" id="academyScreen" aria-label="Académie" hidden>
+  <header class="v180-academy-hero"><div class="v180-academy-copy"><h1>Académie</h1><p>Apprendre, comprendre et progresser</p></div></header>
   <section class="academy-learning" id="academyLearningCard" aria-label="Progression de l’apprentissage">
     <div class="academy-learning-head"><strong><span class="aca130-learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span>Niveau d’apprentissage</strong><span id="academyLearningPercent" aria-live="polite">0 %</span></div>
     <div class="academy-learning-track" id="academyLearningProgress" role="progressbar" aria-label="Niveau d’apprentissage" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-valuetext="0 vidéo terminée sur 13"><span id="academyLearningFill"></span></div>
