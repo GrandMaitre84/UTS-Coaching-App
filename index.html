@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V200</title>
+  <title>UTS Coaching App — V201</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5757,7 +5757,8 @@ function walkingMedalSvg(b){
  const rank=Math.max(0,WALKER_GRADES.findIndex(g=>g[2]===b.tier));
  const id='utswalk'+(++walkMedalSerial);
  const outer='M29 3H71L97 29V71L71 97H29L3 71V29Z';
- const inner='M32 13H68L87 32V68L68 87H32L13 68V32Z';
+ // V201 — Lunette de 4 unités au lieu de 10, scène centrale agrandie.
+ const inner='M30.66 7H69.34L93 30.66V69.34L69.34 93H30.66L7 69.34V30.66Z';
  const circle=(r,amount)=>'<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="url(#'+id+'engrave)" stroke-width="1.65" stroke-linecap="round" stroke-dasharray="'+(2*Math.PI*r*amount).toFixed(2)+' '+(2*Math.PI*r).toFixed(2)+'" transform="rotate(-90 50 50)"/>';
  let texture='';
  if(rank===0){
@@ -5813,9 +5814,9 @@ function walkingMedalSvg(b){
  '<linearGradient id="'+id+'engrave" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="'+light+'"/><stop offset=".45" stop-color="'+engrave+'"/><stop offset=".7" stop-color="'+mid+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient>'+
  '<clipPath id="'+id+'clip"><path d="'+inner+'"/></clipPath></defs>'+
  '<path d="'+outer+'" fill="url(#'+id+'rim)" stroke="'+shade+'" stroke-width="1"/>'+
- '<g stroke="'+light+'" stroke-opacity=".44" stroke-width=".55"><path fill="'+light+'" fill-opacity=".29" d="M29 3H71L68 13H32Z M97 29V71L87 68V32Z"/><path fill="'+dark+'" fill-opacity=".45" d="M71 3L97 29 87 32 68 13Z M71 97H29L32 87H68Z M3 71V29L13 32V68Z"/><path fill="'+light+'" fill-opacity=".23" d="M3 29L29 3 32 13 13 32Z M97 71L71 97 68 87 87 68Z"/></g>'+
+ '<g stroke="'+light+'" stroke-opacity=".44" stroke-width=".55"><path fill="'+light+'" fill-opacity=".29" d="M29 3H71L69.34 7H30.66Z M97 29V71L93 69.34V30.66Z"/><path fill="'+dark+'" fill-opacity=".45" d="M71 3L97 29 93 30.66 69.34 7Z M71 97H29L30.66 93H69.34Z M3 71V29L7 30.66V69.34Z"/><path fill="'+light+'" fill-opacity=".23" d="M3 29L29 3 30.66 7 7 30.66Z M97 71L71 97 69.34 93 93 69.34Z"/></g>'+
  '<path d="'+inner+'" fill="url(#'+id+'face)" stroke="'+light+'" stroke-opacity=".72" stroke-width=".85"/>'+
- '<g clip-path="url(#'+id+'clip)">'+texture+ornament+scene+'</g></svg>';
+ '<g clip-path="url(#'+id+'clip)">'+'<g transform="translate(50 50) scale(1.16) translate(-50 -50)">'+texture+ornament+scene+'</g></g></svg>';
 }
 function badgeMedal(b,earned){
  const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':'');wrap.setAttribute('aria-hidden','true');
