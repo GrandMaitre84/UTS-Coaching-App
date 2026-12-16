@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V177</title>
+  <title>UTS Coaching App — V178</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3463,6 +3463,53 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 /* V177 — Accent corail pastel réservé à l'en-tête Performances. */
 #suiviScreen .v85-performance-section .tracking-group-head .v94-chevron{
  color:#b47c70;border-color:#edd5cf;
+}
+/* V178 — Six cartes Suivi de dimensions identiques, palettes distinctes. */
+#suiviScreen #trackingCards,
+#suiviScreen .tracking-feature-grid.v85-performance-cards{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;min-width:0;box-sizing:border-box;
+}
+#suiviScreen #trackingCards .tracking-card,
+#suiviScreen .v85-performance-cards .tracking-feature{
+ box-sizing:border-box;width:100%;min-width:0;height:76px;min-height:76px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:6px;padding:12px 8px;border-radius:17px;text-align:center;
+}
+#suiviScreen .v85-performance-cards .tracking-feature{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,var(--v178-light),var(--v178-end));
+ border:1px solid var(--v178-border);box-shadow:0 7px 17px rgba(31,83,106,.075);
+}
+#suiviScreen .v85-performance-cards #tr68Open{
+ --v178-light:#f5f7f9;--v178-end:#e4e9ef;--v178-border:#cfd9e2;
+ --v178-wave:#b8c7d780;--v178-wave2:#d0d9e395;--v178-ink:#60758b;
+}
+#suiviScreen .v85-performance-cards #trackingBadges{
+ --v178-light:#fff9f4;--v178-end:#fbe9dc;--v178-border:#efddce;
+ --v178-wave:#f4cba780;--v178-wave2:#f8dfc895;--v178-ink:#ab7956;
+}
+#suiviScreen .v85-performance-cards .tracking-feature::before,
+#suiviScreen .v85-performance-cards .tracking-feature::after{
+ content:'';display:block;position:absolute;z-index:-1;pointer-events:none;
+ inset:auto;opacity:1;border-radius:50%;width:73%;height:105%;
+ right:-36%;bottom:-61%;background:var(--v178-wave);transform:rotate(-30deg);
+}
+#suiviScreen .v85-performance-cards .tracking-feature::after{
+ right:auto;left:-35%;bottom:-75%;width:81%;height:108%;background:var(--v178-wave2);transform:rotate(25deg);
+}
+#suiviScreen .v85-performance-cards .tracking-feature .v85-feature-icon{
+ display:grid;place-items:center;position:relative;z-index:1;
+ width:24px;height:24px;flex:none;color:var(--v178-ink);
+}
+#suiviScreen .v85-performance-cards .v85-feature-icon svg{display:block;width:23px;height:23px;stroke-width:1.65px}
+#suiviScreen .v85-performance-cards .tracking-feature strong{
+ position:relative;z-index:1;flex:none;min-width:0;width:auto;margin:0;
+ font-size:14px;line-height:1.22;font-weight:780;letter-spacing:-.2px;text-wrap:balance;color:#193e53;
+}
+@media(max-width:350px){
+ #suiviScreen #trackingCards,#suiviScreen .tracking-feature-grid.v85-performance-cards{gap:8px}
+ #suiviScreen #trackingCards .tracking-card,#suiviScreen .v85-performance-cards .tracking-feature{height:74px;min-height:74px;padding:11px 5px}
+ #suiviScreen .v85-performance-cards .tracking-feature strong{font-size:13px}
 }
 </style>
 </head>
