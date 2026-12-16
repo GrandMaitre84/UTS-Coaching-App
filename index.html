@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V175</title>
+  <title>UTS Coaching App — V176</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3434,6 +3434,32 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 }
 #trackingDetailScreen[data-health-metric] .tracking-avg-card::before{height:125%;bottom:-85%;right:-19%;width:62%;opacity:.55}
 @media(max-width:350px){#trackingDetailScreen .v175-health-hero{min-height:84px;padding:15px 43px}#trackingDetailScreen .v175-health-hero h1{font-size:21px}}
+/* V176 — Fonds glacier communs, accents lavande et dorés plus discrets. */
+/* Les palettes des cartes de navigation, des Pas et du Poids restent intactes. */
+#trackingDetailScreen[data-health-metric="sleep"]{
+ --v151-light:#f7fbfe;
+ --v151-end:#edf1fb;
+ --v151-border:#d5e2ef;
+ --v151-wave:#d9d3f755;
+ --v151-wave2:#dce7f765;
+}
+#trackingDetailScreen[data-health-metric="energy"]{
+ --v151-light:#fafdfe;
+ --v151-end:#f0f7fa;
+ --v151-border:#d5e5ea;
+ --v151-wave:#f9efbd40;
+ --v151-wave2:#e1edf465;
+}
+#trackingDetailScreen:is([data-health-metric="sleep"],[data-health-metric="energy"]) .tracking-chart-card::before{opacity:.30}
+#trackingDetailScreen:is([data-health-metric="sleep"],[data-health-metric="energy"]) .tracking-avg-card::before{opacity:.40}
+#trackingDetailScreen[data-health-metric="sleep"] .tracking-avg-icon,
+#trackingDetailScreen[data-health-metric="sleep"] .tracking-records{
+ background:#f0eef9;border-color:#e0dcef;
+}
+#trackingDetailScreen[data-health-metric="energy"] .tracking-avg-icon,
+#trackingDetailScreen[data-health-metric="energy"] .tracking-records{
+ background:#fcf8e9;border-color:#efe7ce;
+}
 </style>
 </head>
 <body>
