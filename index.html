@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V198</title>
+  <title>UTS Coaching App — V199</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,11 +15,11 @@
       --navy:#16364b; --muted:#708799; --background:#f5fafc; --blue:#479af4;
       --mint:#52dbc7; --border:#e4eff2; --white:#fff; --shadow:0 9px 23px #185c7510;
     }
-    * { box-sizing:border-box; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     html,body { margin:0; min-height:100%; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--navy); }
     button { font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     button:focus-visible { outline:3px solid #1b86e4; outline-offset:3px; }
-    button:active { transform:scale(.985); }
+    /* V199 — Pas de redimensionnement du bouton au toucher. */
     [hidden] { display:none !important; }
     body { background:#e9f0f5; }
     .device-wrap { display:flex; min-height:100vh; justify-content:center; align-items:flex-start; padding:22px; }
@@ -475,7 +475,7 @@
 .tracking-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .tracking-card{min-width:0;min-height:93px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #9be5e2;background:linear-gradient(112deg,#4da8f4 0%,#48c2d8 55%,#4bdab9 100%);border-radius:17px;box-shadow:0 7px 16px #2a91b12c;color:#fff;padding:18px 8px;transition:transform .15s,box-shadow .15s,filter .15s}
 .tracking-card strong{font-size:17px;line-height:1.3;font-weight:800;letter-spacing:-.3px;text-shadow:0 1px 2px #287c9228}
-.tracking-card:active{transform:scale(.97);box-shadow:0 4px 10px #2a91b11d}
+.tracking-card:active{box-shadow:0 4px 10px #2a91b11d}
 .tracking-card:hover{filter:brightness(1.03)}
 .tracking-detail{padding:9px 15px 25px}
 .tracking-detail-title{display:grid;grid-template-columns:35px minmax(0,1fr) 35px;align-items:center;margin:5px 0 19px}
@@ -520,7 +520,7 @@
 .tracking-card::after{content:'';position:absolute;width:86px;height:86px;right:-44px;bottom:-55px;border-radius:50%;background:#bff3ed38;pointer-events:none}
 .tracking-card strong{z-index:1;font-size:16px;line-height:1.25;font-weight:850;letter-spacing:-.2px;text-shadow:none}
 .tracking-card:hover{border-color:#90dacf;box-shadow:0 9px 19px #1a52721a;filter:none}
-.tracking-card:active{transform:scale(.98)}
+
 .tracking-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .tracking-feature{display:flex;align-items:center;justify-content:center;min-height:88px;border-radius:18px;position:relative;overflow:hidden;padding:13px 9px;border:1px solid #cfe6ec;background:linear-gradient(138deg,#edf7ff 0%,#f4fcfd 48%,#e8fbf4 100%);color:#173c4f;box-shadow:0 9px 20px #183a500c;transition:transform .13s,box-shadow .13s,border-color .13s}
 .tracking-feature::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#53b7f0,#65e7bd)}
@@ -528,7 +528,7 @@
 .tracking-feature:nth-child(2){background:linear-gradient(138deg,#fffaf0 0%,#f9fdfb 52%,#ecfbf4 100%);border-color:#dde8d7}
 .tracking-feature:nth-child(2)::before{background:linear-gradient(90deg,#62d6c5,#e5c26b)}
 .tracking-feature strong{font-size:15px;line-height:1.25;font-weight:850;letter-spacing:-.2px;color:#183b4f;text-shadow:none}
-.tracking-feature:active{transform:scale(.98)}
+
 .tracking-feature:hover{box-shadow:0 12px 22px #183a5018;border-color:#bddfe6}
 .tracking-extra-screen{padding:10px 16px 26px}
 .tracking-extra-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;margin:4px 0 19px}
@@ -564,7 +564,7 @@
 .performance-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:17px}
 .performance-selector button{min-height:53px;padding:10px 8px;border:1px solid #deebf0;background:#fff;border-radius:13px;color:#4b7082;font-size:11px;font-weight:800;text-align:center;line-height:1.3;box-shadow:0 4px 11px #174f6209;transition:transform .15s,border-color .15s}
 .performance-selector button.active{background:linear-gradient(115deg,#dff9f4,#e7f8ff);border-color:#33c6b1;color:#0c766f;box-shadow:inset 0 0 0 1px #5bdac333,0 5px 16px #1cbba014}
-.performance-selector button:active{transform:scale(.98)}
+
 .performance-period{margin-bottom:12px}
 .performance-chart{padding:17px 14px 13px}
 .performance-chart .tracking-chart-top{margin-bottom:0}
@@ -634,8 +634,8 @@
 .badge-group-head strong{font-size:12px;color:#294d61}
 .badge-group-head small{font-size:10px;color:#8b9fac;font-variant-numeric:tabular-nums}
 .badge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.badge-item{min-width:0;min-height:119px;border:1px solid #e0ebf0;border-radius:15px;background:#fff;color:#244456;padding:8px 5px 7px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 6px 14px #194c620a;position:relative;transition:transform .14s,border-color .15s}
-.badge-item:active{transform:scale(.97)}
+.badge-item{min-width:0;min-height:119px;border:1px solid #e0ebf0;border-radius:15px;background:#fff;color:#244456;padding:8px 5px 7px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 6px 14px #194c620a;position:relative;transition:border-color .15s}
+
 .badge-item:hover{border-color:#88cfc2}
 .badge-item.is-earned{background:linear-gradient(145deg,#fffdfa,#f0fdf7);border-color:#afe1c9}
 .badge-item.is-earned:after{content:'✓';position:absolute;top:6px;right:6px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:#dcf8eb;color:#0c9d84;border:1px solid #b9e6d4;font-size:11px;font-weight:900}
@@ -1134,7 +1134,7 @@
 .nut31-add{margin-top:11px;width:100%;min-height:38px;border:1px dashed #91d9cd;border-radius:11px;background:#f5fffc;color:#139c8a;font-weight:830;font-size:11px}
 .nut31-validate-wrap{display:flex;justify-content:center;margin-top:12px}
 .nut31-validate{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-width:210px;min-height:46px;padding:7px 19px;border-radius:14px;border:1px solid #7fd9cd;background:linear-gradient(105deg,#abebf5 0%,#9eefd8 100%);box-shadow:0 6px 15px #3cc9b52b,inset 0 1px 0 #ffffffab;color:#174c54;font-size:12px;font-weight:900;letter-spacing:.05px;cursor:pointer;transition:transform .16s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease}
-.nut31-validate:active{transform:scale(.98)}
+
 .nut31-validate:hover{border-color:#55cab8;box-shadow:0 7px 19px #3cc9b53d}
 .nut31-validate:focus-within{outline:3px solid #348fc7;outline-offset:3px}
 .nut31-validate input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -2203,7 +2203,7 @@
 #suiviScreen .tracking-feature-badges::before{background:linear-gradient(90deg,#f0ca6c,#7edbb8)}
 #suiviScreen .tracking-feature-badges .tracking-feature-icon{background:#fff3d8;color:#e6ab20}
 #suiviScreen .tracking-card:hover,#suiviScreen .tracking-feature:hover{border-color:#bcd6df;box-shadow:0 10px 20px #1b597314}
-#suiviScreen .tracking-card:active,#suiviScreen .tracking-feature:active{transform:scale(.985)}
+
 
 /* V79 — version plus sobre, sans icônes cartoon sur la page Suivi */
 #suiviScreen .tracking-intro p{color:#6b7f8b}
@@ -3739,6 +3739,17 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 #academyScreen #v185ResetLearning svg{width:16px;height:16px;flex:none}
 #academyScreen #v185ResetLearning:focus-visible{outline:2px solid #3096ba;outline-offset:3px}
 #academyScreen #v185ResetLearningStatus{margin:7px 3px 0;font-size:11px;line-height:1.4;color:#527b8b;text-align:center}
+/* V199 — Interactions tactiles : couvre aussi les cartes dépliables et les liens. */
+.device :is(button,summary,a[href],[role="button"],label[for]),
+.device :is(button,summary,a[href],[role="button"],label[for]) *{
+ -webkit-tap-highlight-color:transparent;
+}
+.device :is(button,summary,a[href],[role="button"]){touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.device :is(button,summary,a[href],[role="button"]):focus:not(:focus-visible){outline:none}
+.device :is(summary,a[href],[role="button"]):focus-visible{outline:2px solid #3096ba;outline-offset:2px}
+.badge-grid .badge-item>.badge-medallion,.badge-grid .badge-item>.badge-item-name{pointer-events:none}
+.badge-dialog-x,.badge-dialog-close{touch-action:manipulation}
+
 </style>
 </head>
 <body>
@@ -5862,20 +5873,22 @@ function renderTrackingBadges(){
   }
   const grid=document.createElement('div');grid.className='badge-grid';
   for(const b of items){const s=statuses.get(b.id);const btn=document.createElement('button');btn.type='button';btn.className='badge-item'+(s.earned?' is-earned':'');btn.setAttribute('aria-label',b.name+' — '+(s.earned?'Obtenu'+(s.demo?' (simulation)':''):'À débloquer'));
-   const medal=badgeMedal(b,s.earned);const label=document.createElement('span');label.className='badge-item-name';label.textContent=b.name;btn.append(medal,label);btn.onclick=()=>showBadgeDialog(b,s);grid.append(btn)}
+   const medal=badgeMedal(b,s.earned);const detailMedal=badgeMedal(b,s.earned);const label=document.createElement('span');label.className='badge-item-name';label.textContent=b.name;btn.append(medal,label);btn.onclick=()=>showBadgeDialog(b,s,detailMedal,btn);grid.append(btn)}
   group.append(grid);container.append(group);
  }
  if(!container.childElementCount){const empty=document.createElement('div');empty.className='badge-empty';empty.textContent='Aucun badge obtenu pour le moment. Continue ton parcours !';container.append(empty)}
 }
-function showBadgeDialog(b,s){
- badgeLastFocus=document.activeElement;
- const modal=$('badgeOverlay');$('badgeDialogMedal').replaceChildren(badgeMedal(b,s.earned));
+function showBadgeDialog(b,s,detailMedal,trigger){
+ badgeLastFocus=trigger||document.activeElement;
+ const modal=$('badgeOverlay');$('badgeDialogMedal').replaceChildren(detailMedal);
  $('badgeDialogCategory').textContent='SUCCÈS · '+badgeCategories.find(c=>c.id===b.category).name.toUpperCase();
  $('badgeDialogTitle').textContent=b.name;$('badgeDialogDescription').textContent=b.detail;
  const status=$('badgeDialogState');status.className='badge-dialog-state'+(s.earned?' earned':'');status.textContent=s.earned?(s.demo?'Obtenu (simulation)':'✓ Badge obtenu'):'À débloquer';
- modal.hidden=false;$('badgeDialogX').focus();
+ modal.hidden=false;
+ // Le SVG est déjà préparé ; le focus ne doit pas déclencher de défilement.
+ $('badgeDialogX').focus({preventScroll:true});
 }
-function closeBadgeDialog(){if($('badgeOverlay').hidden)return;$('badgeOverlay').hidden=true;if(badgeLastFocus&&badgeLastFocus.isConnected)badgeLastFocus.focus();}
+function closeBadgeDialog(){if($('badgeOverlay').hidden)return;$('badgeOverlay').hidden=true;if(badgeLastFocus&&badgeLastFocus.isConnected)badgeLastFocus.focus({preventScroll:true});}
 $('badgeDialogX').onclick=closeBadgeDialog;$('badgeDialogClose').onclick=closeBadgeDialog;
 $('badgeOverlay').addEventListener('click',e=>{if(e.target===$('badgeOverlay'))closeBadgeDialog()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('badgeOverlay').hidden)closeBadgeDialog();if(e.key==='Tab'&&!$('badgeOverlay').hidden){const a=[$('badgeDialogX'),$('badgeDialogClose')];let i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a[1].focus()}else if(!e.shiftKey&&i===1){e.preventDefault();a[0].focus()}}});
