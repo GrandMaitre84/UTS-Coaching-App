@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V208</title>
+  <title>UTS Coaching App — V209</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -794,18 +794,13 @@
 .badge-medallion.session-medal[class*="tier-"]:not(.is-earned){filter:saturate(.64);opacity:.69}
 .badge-medallion.session-medal[class*="tier-"] .badge-glyph{display:block;width:100%;height:100%;filter:none}
 .badge-medallion.session-medal[class*="tier-"] .badge-glyph svg,.badge-grid .badge-item>.badge-medallion.session-medal .badge-glyph svg{display:block;width:100%;height:100%;fill:none;stroke:none;filter:none;overflow:visible}
-.badge-grid .badge-item>.badge-medallion.session-medal,.badge-dialog-medal .badge-medallion.session-medal{aspect-ratio:1/1}
+
 
 /* V196 — Médailles agrandies dans la grille, sans modifier la fenêtre de détail. */
 .badge-grid .badge-item>.badge-medallion{
  width:min(84px,100%);height:auto;aspect-ratio:55/57;flex:none;
 }
-.badge-grid .badge-item>.badge-medallion:not(.walk-medal) .badge-glyph{
- font-size:38px;
-}
-.badge-grid .badge-item>.badge-medallion:not(.walk-medal) .badge-glyph svg{
- width:42px;height:42px;
-}
+
 .badge-grid .badge-item.is-earned::after{z-index:3}
 .badge-empty{padding:23px;text-align:center;color:#849daa;background:#fff;border:1px dashed #d1e4e8;border-radius:15px;font-size:12px;line-height:1.6}
 .badge-demo-control{margin:16px 0 12px;padding:12px;border-radius:13px;border:1px dashed #cde1e8;background:#f7fbfc}
@@ -3818,6 +3813,27 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 /* V207 — Chiffres de la semaine et des vidéos, accents bleu et turquoise. */
 #academyScreen .academy-weekcard .v207-week-number{color:#247fbd;font-weight:850}
 #academyScreen .academy-weekcard .v207-video-number{color:#008d83;font-weight:850}
+/* V209 — Gabarit unique pour tous les badges, en grille et en détail.
+   La médaille SVG occupe toute sa boîte, sans règle spécifique aux anciennes icônes. */
+.badge-grid .badge-item{
+ align-items:center;justify-content:center;text-align:center;
+}
+.badge-grid .badge-item>.badge-medallion,
+.badge-dialog-medal>.badge-medallion{
+ display:block;position:relative;flex:none;height:auto;aspect-ratio:1/1;
+ align-self:center;margin-inline:auto;box-sizing:border-box;padding:0;
+}
+.badge-grid .badge-item>.badge-medallion{width:min(84px,100%)}
+.badge-dialog-medal>.badge-medallion{width:min(148px,100%)}
+.badge-grid .badge-item>.badge-medallion[class*="tier-"]>.badge-glyph,
+.badge-dialog-medal>.badge-medallion[class*="tier-"]>.badge-glyph{
+ position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;line-height:0;
+}
+.badge-grid .badge-item>.badge-medallion[class*="tier-"]>.badge-glyph>svg,
+.badge-dialog-medal>.badge-medallion[class*="tier-"]>.badge-glyph>svg{
+ display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;
+}
+.badge-grid .badge-item>.badge-item-name{width:100%;min-height:26px;justify-content:center;text-align:center}
 </style>
 </head>
 <body>
