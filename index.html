@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V189</title>
+  <title>UTS Coaching App — V190</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4068,8 +4068,8 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 <main class="screen tracking-extra-screen badge-screen" id="trackingBadgesScreen" hidden>
  <div class="tracking-extra-heading"><button type="button" class="tracking-extra-back" aria-label="Retour au suivi">‹</button><div><h1>Badges</h1><span></span></div><div></div></div>
  <section class="badge-level" aria-label="Progression des badges">
-  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 100 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
-  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
+  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 19 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
+  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
   <p>Débloque des succès en avançant dans ton coaching.</p>
  </section>
  <div class="badge-catalogue-head"><div><strong>Tes succès</strong><small>Appuie sur un badge pour découvrir son objectif</small></div></div>
@@ -5634,16 +5634,12 @@ function renderPerformanceChart(days){
 document.querySelectorAll('[data-performance-metric]').forEach(btn=>btn.onclick=()=>{performanceSelected=btn.dataset.performanceMetric;renderTrackingPerformances()});
 document.querySelectorAll('[data-performance-period]').forEach(btn=>btn.onclick=()=>{performancePeriod=btn.dataset.performancePeriod;renderTrackingPerformances()});
 
-/* V18 — 100 badges : succès visuels, état réel, détails interactifs. */
+/* V190 — Collection limitée aux badges nommés d’après une matière ou une pierre. */
 const BADGE_EARNED_KEY='coaching-prototype-badges-earned-v18';
 const BADGE_CHECKIN_KEY='coaching-prototype-daily-checkins-v18';
 const badgeCategories=[
  {id:'steps',name:'Marche',glyph:'👟'},
- {id:'training',name:'Entraînement',glyph:'🏋️'},
- {id:'academy',name:'Académie',glyph:'📖'},
- {id:'sleep',name:'Sommeil',glyph:'🌙'},
- {id:'energy',name:'Énergie',glyph:'⚡'},
- {id:'weight',name:'Poids',glyph:'⚖️'}
+ {id:'training',name:'Entraînement',glyph:'🏋️'}
 ];
 const badgeCatalogue=[];
 function addBadge(category,id,name,detail,rule,threshold,tier='bronze'){
@@ -5665,44 +5661,21 @@ const WALKER_GRADES=[
  [30000,'Marcheur de diamant','diamond']
 ];
 WALKER_GRADES.forEach(([n,title,tier])=>addBadge('steps','day-'+n,title,`${n.toLocaleString('fr-FR')} pas en un jour`,'dailySteps',n,tier));
-[10000,25000,50000,100000,250000].forEach((n,i)=>addBadge('steps','total-'+n,
- ['Cumul 10 000','Cumul 25 000','Cumul 50 000','Cumul 100 000','Cumul 250 000'][i],
- `Atteindre ${n.toLocaleString('fr-FR')} pas cumulés`,'totalSteps',n,i<2?'bronze':i<4?'silver':'gold'));
-[3,7,14,30].forEach((n,i)=>addBadge('steps','days5k-'+n,['Marche régulière I','Marche régulière II','Marche régulière III','Marche régulière IV'][i],
- `Atteindre 5 000 pas sur ${n} jours différents`,'days5k',n,i===0?'bronze':i===1?'silver':'gold'));
-[3,7,14,30].forEach((n,i)=>addBadge('steps','days10k-'+n,['Marche active I','Marche active II','Marche active III','Marche active IV'][i],
- `Atteindre 10 000 pas sur ${n} jours différents`,'days10k',n,i===0?'silver':i===1?'gold':'emerald'));
+// Conserver les identifiants, seuils et règles d'origine des huit badges d'entraînement nommés par matière.
+// Les grades affichés correspondent désormais exactement à la matière du nom.
 [
- [1,'Premier effort'],[2,'Double départ'],[3,'Trois séances'],[5,'En route'],[7,'Régularité'],[10,'Cap des 10'],[15,'Cap des 15'],[20,'Cap des 20'],[30,'Cap des 30'],[40,'Cap des 40'],[50,'Légende sportive']
-].forEach(([n,title],i)=>addBadge('training','sessions-'+n,title,`Terminer ${n} séance${n>1?'s':''} d’entraînement`,'sessions',n,i<3?'bronze':i<7?'silver':i<10?'gold':'diamond'));
-[10,25,50,100,150,200,300].forEach((n,i)=>addBadge('training','sets-'+n,['Séries bronze','Séries argent','Séries or','Séries platine','Séries expert','Séries maître','Séries légende'][i],
- `Valider ${n} séries au total`,'sets',n,i<1?'bronze':i<3?'silver':i<5?'gold':'emerald'));
-[50,100,200,500,1000].forEach((n,i)=>addBadge('training','reps-'+n,['Répétiteur I','Répétiteur II','Répétiteur III','Répétiteur IV','Répétiteur V'][i],
- `Réaliser ${n.toLocaleString('fr-FR')} répétitions cumulées`,'reps',n,i<1?'bronze':i<3?'silver':'gold'));
-[1000,5000,10000,20000,50000].forEach((n,i)=>addBadge('training','volume-'+n,['Force bronze','Force argent','Force or','Force platine','Force légendaire'][i],
- `Soulever ${n.toLocaleString('fr-FR')} kg de volume cumulé`,'volume',n,i===0?'bronze':i===1?'silver':i===2?'gold':'diamond'));
-[60,300].forEach((n,i)=>addBadge('training','minutes-'+n,i===0?'Une heure de force':'Cinq heures de force',
- `Cumuler ${n} minutes d’entraînement`,'minutes',n,i?'gold':'silver'));
-const acadTitles=['Premier savoir','Apprenti','Curieux','Explorateur','Initié','Savant','Érudit','Expert en herbe','Persévérant','Mentor','Maître des bases','Grand maître','Académie complète'];
-for(let n=1;n<=13;n++)addBadge('academy','videos-'+n,acadTitles[n-1],`Terminer ${n} vidéo${n>1?'s':''} de l’Académie`,'videos',n,n<=3?'bronze':n<=6?'silver':n<=10?'gold':'diamond');
+ [10,'Séries bronze','bronze'],
+ [25,'Séries argent','silver'],
+ [50,'Séries or','gold'],
+ [100,'Séries platine','platinum']
+].forEach(([n,title,tier])=>addBadge('training','sets-'+n,title,`Valider ${n} séries au total`,'sets',n,tier));
 [
- ['night7','Nuit réparatrice','Dormir au moins 7 h en une nuit','oneSleep7',1],
- ['night8','Belle nuit','Dormir au moins 8 h en une nuit','oneSleep8',1]
-].forEach(([id,title,detail,rule,n])=>addBadge('sleep',id,title,detail,rule,n));
-[3,7,14,30].forEach((n,i)=>addBadge('sleep','nights7-'+n,['Sommeil stable I','Sommeil stable II','Sommeil stable III','Sommeil stable IV'][i],
- `Enregistrer ${n} nuits d’au moins 7 h`,'nights7',n,i<1?'bronze':i<2?'silver':'gold'));
-[3,7,14,30].forEach((n,i)=>addBadge('sleep','nights8-'+n,['Nuits sereines I','Nuits sereines II','Nuits sereines III','Nuits sereines IV'][i],
- `Enregistrer ${n} nuits d’au moins 8 h`,'nights8',n,i<1?'silver':i<2?'gold':'emerald'));
-[1,7].forEach((n,i)=>addBadge('sleep','sleep-logs-'+n,i===0?'Premier sommeil':'Sept nuits suivies',
- `Enregistrer ${n} relevé${n>1?'s':''} de sommeil`,'sleepLogs',n,i?'silver':'bronze'));
-[1,3,7,14,30,60,90].forEach((n,i)=>addBadge('energy','energy-logs-'+n,['Premier ressenti','Trois ressentis','Énergie suivie I','Énergie suivie II','Énergie suivie III','Énergie suivie IV','Énergie suivie V'][i],
- `Renseigner son niveau d’énergie ${n} jour${n>1?'s':''}`,'energyLogs',n,i<2?'bronze':i<4?'silver':'gold'));
-[1,3,7,14].forEach((n,i)=>addBadge('energy','energy4-'+n,['Bonne énergie','Énergie régulière','Pleine forme','Énergie durable'][i],
- `Noter une énergie de 4/5 ou plus sur ${n} jour${n>1?'s':''}`,'energy4',n,i<1?'bronze':i<2?'silver':'gold'));
-[1,2,3,5,7,10,14,21,30,60].forEach((n,i)=>addBadge('weight','weight-logs-'+n,
- ['Premier relevé','Deux relevés','Suivi engagé','Suivi régulier I','Suivi régulier II','Suivi régulier III','Suivi régulier IV','Suivi régulier V','Suivi régulier VI','Suivi régulier VII'][i],
- `Enregistrer son poids sur ${n} jour${n>1?'s':''} différent${n>1?'s':''}`,'weightLogs',n,i<3?'bronze':i<6?'silver':i<9?'gold':'diamond'));
-if(badgeCatalogue.length!==100)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 100');
+ [1000,'Force bronze','bronze'],
+ [5000,'Force argent','silver'],
+ [10000,'Force or','gold'],
+ [20000,'Force platine','platinum']
+].forEach(([n,title,tier])=>addBadge('training','volume-'+n,title,`Soulever ${n.toLocaleString('fr-FR')} kg de volume cumulé`,'volume',n,tier));
+if(badgeCatalogue.length!==19)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 19');
 let badgeCategoryFilter='all',badgeDemoSteps=0,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
 try{const saved=JSON.parse(localStorage.getItem(BADGE_EARNED_KEY)||'[]');if(Array.isArray(saved))badgeEarnedSaved=new Set(saved.filter(x=>typeof x==='string'));}catch(e){}
@@ -5752,8 +5725,9 @@ function badgeStatuses(){
 }
 function renderTrackingBadges(){
  const statuses=badgeStatuses();const earned=badgeCatalogue.filter(b=>statuses.get(b.id).earned).length;
- $('trackingBadgesCounter').textContent=earned+' / 100 badges';$('trackingBadgesPercent').textContent=earned+' %';
- $('trackingBadgesFill').style.width=earned+'%';$('trackingBadgesProgress').setAttribute('aria-valuenow',String(earned));
+ const total=badgeCatalogue.length,percent=total?Math.round(100*earned/total):0;
+ $('trackingBadgesCounter').textContent=earned+' / '+total+' badges';$('trackingBadgesPercent').textContent=percent+' %';
+ $('trackingBadgesFill').style.width=(total?100*earned/total:0)+'%';$('trackingBadgesProgress').setAttribute('aria-valuemax',String(total));$('trackingBadgesProgress').setAttribute('aria-valuenow',String(earned));
  const filters=$('trackingBadgeFilters');filters.replaceChildren();
  const options=[{id:'all',name:'Tous'},{id:'earned',name:'Obtenus'},...badgeCategories];
  for(const filter of options){const b=document.createElement('button');b.type='button';b.className='badge-filter'+(badgeCategoryFilter===filter.id?' active':'');b.textContent=filter.name;b.setAttribute('aria-pressed',String(badgeCategoryFilter===filter.id));b.onclick=()=>{badgeCategoryFilter=filter.id;renderTrackingBadges()};filters.append(b)}
