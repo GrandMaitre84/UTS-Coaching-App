@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V211</title>
+  <title>UTS Coaching App — V212</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -4204,7 +4204,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  <div class="badge-catalogue-head"><div><strong>Tes succès</strong><small>Appuie sur un badge pour découvrir son objectif</small></div></div>
  <div class="badge-filters" id="trackingBadgeFilters" role="group" aria-label="Filtrer les badges"></div>
  <div id="trackingBadgeList" class="badge-catalogue"></div>
- <details class="badge-demo-control"><summary>Tester un déblocage (démo)</summary><label for="badgeDemoSteps">Nombre de pas simulé pour une journée</label><select id="badgeDemoSteps"><option value="0">Aucune simulation</option><option value="1000">1 000 pas</option><option value="2500">2 500 pas</option><option value="5000">5 000 pas</option><option value="8000">8 000 pas</option><option value="10000">10 000 pas</option><option value="12000">12 000 pas</option><option value="15000">15 000 pas</option><option value="18000">18 000 pas</option><option value="20000">20 000 pas</option><option value="25000">25 000 pas</option><option value="30000">30 000 pas</option><option value="35000">35 000 pas</option></select><p>Simulation temporaire, sans modifier le suivi réel du client.</p></details>
+ <details class="badge-demo-control"><summary>Tester un déblocage (démo)</summary><label for="badgeDemoSteps">Nombre de pas simulé pour une journée</label><select id="badgeDemoSteps"><option value="0">Aucune simulation</option><option value="1000">1 000 pas</option><option value="2500">2 500 pas</option><option value="5000">5 000 pas</option><option value="8000">8 000 pas</option><option value="10000">10 000 pas</option><option value="12000">12 000 pas</option><option value="15000">15 000 pas</option><option value="18000">18 000 pas</option><option value="20000">20 000 pas</option><option value="25000">25 000 pas</option><option value="30000">30 000 pas</option><option value="35000">35 000 pas</option></select><label for="badgeDemoSessions">Nombre cumulé de séances simulé</label><select id="badgeDemoSessions"><option value="0">Aucune simulation</option><option value="1">1 séance complétée</option><option value="5">5 séances complétées</option><option value="10">10 séances complétées</option><option value="20">20 séances complétées</option><option value="30">30 séances complétées</option><option value="40">40 séances complétées</option><option value="50">50 séances complétées</option><option value="60">60 séances complétées</option><option value="70">70 séances complétées</option><option value="80">80 séances complétées</option><option value="90">90 séances complétées</option><option value="100">100 séances complétées</option></select><p>Simulations indépendantes et temporaires : elles ne modifient ni les pas, ni les séances réelles, ni les badges obtenus du client. Seuls les paliers atteints en réalité ou simulés sont affichés comme débloqués.</p></details>
  <p class="badge-help">Les badges sont attribués à partir des données réellement enregistrées. Les données fictives des graphiques ne débloquent aucun succès.</p>
 </main>
 
@@ -5814,7 +5814,7 @@ const TRAINING_SESSION_GRADES=[
 // V211 — Seuils validés par le coach ; les identifiants restent liés au nombre de séances, indépendamment du matériau.
 TRAINING_SESSION_GRADES.forEach(([n,title,tier])=>addBadge('training','sessions-'+n,title,`Terminer ${n.toLocaleString('fr-FR')} séance${n>1?'s':''} d’entraînement au total`,'sessions',n,tier));
 if(badgeCatalogue.length!==24)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 24');
-let badgeCategoryFilter='all',badgeDemoSteps=0,badgeLastFocus=null;
+let badgeCategoryFilter='all',badgeDemoSteps=0,badgeDemoSessions=0,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
 try{
  const saved=JSON.parse(localStorage.getItem(BADGE_EARNED_KEY)||'[]');
@@ -5967,7 +5967,7 @@ function badgeCurrentMetrics(includeDemo){
  const energies=records.map(r=>Number(r.energy)).filter(v=>Number.isFinite(v)&&v>=1&&v<=5);
  const weights=records.map(r=>Number(r.weight)).filter(v=>Number.isFinite(v)&&v>0);
  const sessions=performanceHistory.filter(r=>r&&r.finishedAt&&Number.isFinite(new Date(r.finishedAt).getTime()));
- const sums={sessions:sessions.length,sets:0,reps:0,volume:0,minutes:0};
+ const sums={sessions:includeDemo?Math.max(sessions.length,badgeDemoSessions):sessions.length,sets:0,reps:0,volume:0,minutes:0};
  sessions.forEach(r=>{for(const key of ['sets','reps','volume','minutes'])sums[key]+=Math.max(0,Number(r[key])||0)});
  const possibleLessons=new Set(academyModules.flatMap(m=>m.lessons.map(l=>m.id+':'+l.week)));
  return {...sums,videos:[...watched].filter(x=>possibleLessons.has(x)).length,
@@ -6000,6 +6000,7 @@ function renderTrackingBadges(){
  const options=[{id:'all',name:'Tous'},{id:'earned',name:'Obtenus'},...badgeCategories];
  for(const filter of options){const b=document.createElement('button');b.type='button';b.className='badge-filter'+(badgeCategoryFilter===filter.id?' active':'');b.textContent=filter.name;b.setAttribute('aria-pressed',String(badgeCategoryFilter===filter.id));b.onclick=()=>{badgeCategoryFilter=filter.id;renderTrackingBadges()};filters.append(b)}
  $('badgeDemoSteps').value=String(badgeDemoSteps);
+ $('badgeDemoSessions').value=String(badgeDemoSessions);
  const container=$('trackingBadgeList');container.replaceChildren();
  for(const category of badgeCategories){
   const items=badgeCatalogue.filter(b=>b.category===category.id&& (badgeCategoryFilter==='all'||badgeCategoryFilter===category.id||badgeCategoryFilter==='earned'&&statuses.get(b.id).earned));
@@ -6034,6 +6035,8 @@ $('badgeDialogX').onclick=closeBadgeDialog;$('badgeDialogClose').onclick=closeBa
 $('badgeOverlay').addEventListener('click',e=>{if(e.target===$('badgeOverlay'))closeBadgeDialog()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('badgeOverlay').hidden)closeBadgeDialog();if(e.key==='Tab'&&!$('badgeOverlay').hidden){const a=[$('badgeDialogX'),$('badgeDialogClose')];let i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a[1].focus()}else if(!e.shiftKey&&i===1){e.preventDefault();a[0].focus()}}});
 $('badgeDemoSteps').addEventListener('change',e=>{badgeDemoSteps=Number(e.target.value)||0;renderTrackingBadges()});
+// V212 — Simulation indépendante des séances, jamais persistée.
+$('badgeDemoSessions').addEventListener('change',e=>{const n=Number(e.target.value);badgeDemoSessions=TRAINING_SESSION_GRADES.some(g=>g[0]===n)?n:0;renderTrackingBadges()});
 
 /* V28 — Journal menstruel : journal quotidien multi-symptômes, sans calcul prédictif. */
 const CYCLE_KEY='coaching-prototype-menstruations-v27'; // ancien format des jours seulement
