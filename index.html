@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V203</title>
+  <title>UTS Coaching App — V204</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2713,13 +2713,10 @@
 
 
 /* V202 — Hiérarchie Académie : identité, progression, contenus, outils de test. */
-#academyScreen .v180-academy-hero{justify-content:flex-start;gap:12px;padding:14px 16px;margin-bottom:16px;min-height:84px}
-#academyScreen .v180-academy-copy{justify-items:start;text-align:left;gap:4px;flex:1}
+#academyScreen .v180-academy-hero{justify-content:center;gap:0;padding:14px 16px;margin-bottom:16px;min-height:84px}
+#academyScreen .v180-academy-copy{justify-items:center;text-align:center;gap:4px;flex:1}
 #academyScreen .v180-academy-copy h1{font-size:27px;font-weight:850;color:#16364b}
 #academyScreen .v180-academy-copy p{font-size:12px;color:#365c71;line-height:1.35}
-#academyScreen .v202-hero-icon{display:grid;place-items:center;width:47px;height:47px;flex:0 0 47px;border-radius:13px;background:linear-gradient(135deg,#e5f4ff,#b9e8f4);color:#167da2;box-shadow:0 3px 8px #2b92ae18;position:relative;margin-right:5px}
-#academyScreen .v202-hero-icon::after{content:'';position:absolute;right:-9px;top:3px;bottom:3px;width:1px;background:#79b8d685}
-#academyScreen .v202-hero-icon svg{width:32px;height:32px}
 #academyScreen .academy-learning{margin:0 0 18px;padding:16px 14px 9px;border-radius:19px;background:linear-gradient(115deg,#eef8fc,#f1fafb 58%,#fff8ed)}
 #academyScreen .academy-learning-head{gap:8px;margin-bottom:14px}
 #academyScreen .academy-learning-head strong{font-size:14px;line-height:1.25;color:#163b50}
@@ -2751,7 +2748,6 @@
 #academyScreen .v185-academy-reset{margin-top:9px}
 @media(max-width:350px){
  #academyScreen .v180-academy-hero{padding-inline:10px;gap:10px}
- #academyScreen .v202-hero-icon{width:39px;height:39px;flex-basis:39px}
  #academyScreen .v180-academy-copy h1{font-size:24px}
  #academyScreen .v180-academy-copy p{font-size:11px}
  #academyScreen .academy-learning{padding-inline:10px}
@@ -4011,7 +4007,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 </main>
 
 <main class="screen academy-screen" id="academyScreen" aria-label="Académie" hidden>
-  <header class="v180-academy-hero"><span class="v202-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span><div class="v180-academy-copy"><h1>Académie</h1><p>Apprendre, comprendre et progresser</p></div></header>
+  <header class="v180-academy-hero"><div class="v180-academy-copy"><h1>Académie</h1><p>Apprendre, comprendre et progresser</p></div></header>
   <section class="academy-learning" id="academyLearningCard" aria-label="Progression de l’apprentissage">
     <div class="academy-learning-head"><strong><span class="aca130-learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg></span>Niveau d’apprentissage</strong><span id="academyLearningPercent" aria-live="polite">0 %</span></div>
     <div class="academy-learning-track" id="academyLearningProgress" role="progressbar" aria-label="Niveau d’apprentissage" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-valuetext="0 vidéo terminée sur 13"><span id="academyLearningFill"></span></div>
