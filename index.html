@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V191</title>
+  <title>UTS Coaching App — V192</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5661,8 +5661,8 @@ const WALKER_GRADES=[
  [10000,'Marcheur d’argent','silver'],
  [12000,'Marcheur d’or','gold'],
  [15000,'Marcheur de platine','platinum'],
- [17500,'Marcheur de rubis','ruby'],
- [20000,'Marcheur de saphir','sapphire'],
+ [17500,'Marcheur de saphir','sapphire'],
+ [20000,'Marcheur de rubis','ruby'],
  [22000,'Marcheur de topaze','topaz'],
  [23500,'Marcheur d’améthyste','amethyst'],
  [25000,'Marcheur d’émeraude','emerald'],
@@ -5750,7 +5750,7 @@ function renderTrackingBadges(){
   const number=document.createElement('small');number.textContent=items.filter(b=>statuses.get(b.id).earned).length+' / '+badgeCatalogue.filter(b=>b.category===category.id).length;
   heading.append(name,number);group.append(heading);
   if(category.id==='steps'){
-   const hint=document.createElement('p');hint.className='badge-grouphead-note';hint.textContent='Grades Marcheur : bois → fer → bronze → argent → or → platine → rubis → saphir → topaze → améthyste → émeraude → diamant';group.append(hint);
+   const hint=document.createElement('p');hint.className='badge-grouphead-note';hint.textContent='Grades Marcheur : bois → fer → bronze → argent → or → platine → saphir → rubis → topaze → améthyste → émeraude → diamant';group.append(hint);
   }
   const grid=document.createElement('div');grid.className='badge-grid';
   for(const b of items){const s=statuses.get(b.id);const btn=document.createElement('button');btn.type='button';btn.className='badge-item'+(s.earned?' is-earned':'');btn.setAttribute('aria-label',b.name+' — '+(s.earned?'Obtenu'+(s.demo?' (simulation)':''):'À débloquer'));
