@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V217</title>
+  <title>UTS Coaching App — V218</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -3836,16 +3836,24 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;
 }
 .badge-grid .badge-item>.badge-item-name{width:100%;min-height:26px;justify-content:center;text-align:center}
-/* V217 — Conserver strictement les proportions des illustrations originales.
-   Caler uniquement la hauteur visible (287/312 x 102.19 % = 94 % du gabarit).
-   La silhouette naturellement plus étroite reste intacte, sans étirement. */
+/* V218 — Agrandissement uniforme : largeur visible proche de la marche,
+   hauteur naturellement supérieure. Aucun étirement ni recadrage des images.
+   Un espace commun plus haut préserve les alignements et les légendes. */
+.badge-grid .badge-item>.badge-medallion,
+.badge-dialog-medal>.badge-medallion{aspect-ratio:1/1.20}
+.badge-grid .badge-item>.badge-medallion.walk-medal>.badge-glyph>svg,
+.badge-dialog-medal>.badge-medallion.walk-medal>.badge-glyph>svg{
+ position:absolute;left:50%;top:50%;width:100%;height:auto;aspect-ratio:1/1;
+ transform:translate(-50%,-50%)
+}
 .badge-medallion.session-medal .badge-glyph{overflow:visible}
 .badge-medallion.session-medal .badge-glyph>.session-medal-image{
  position:absolute;display:block;left:50%;top:50%;
- width:102.19%;height:102.19%;max-width:none;max-height:none;
+ width:126%;height:auto;aspect-ratio:1/1;max-width:none;max-height:none;
  transform:translate(-50%,-50%);object-fit:contain;object-position:center;
  margin:0;padding:0;pointer-events:none
 }
+.badge-grid .badge-item{min-height:136px}
 </style>
 </head>
 <body>
