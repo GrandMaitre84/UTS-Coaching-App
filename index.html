@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V222</title>
+  <title>UTS Coaching App — V223</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -3872,6 +3872,19 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 .badge-medallion.session-medal.tier-topaz .session-medal-image{
  filter:hue-rotate(-13deg) saturate(1.18) contrast(1.04)
 }
+/* V223 — Académie : 12 hexagones originaux détourés, sans recoloration. */
+.badge-medallion.academy-medal[class*="tier-"],.badge-medallion.academy-medal[class*="tier-"].is-earned{
+ clip-path:none;background:none;isolation:isolate
+}
+.badge-medallion.academy-medal[class*="tier-"]::before,.badge-medallion.academy-medal[class*="tier-"]::after{content:none}
+.badge-medallion.academy-medal[class*="tier-"]:not(.is-earned){filter:saturate(.64);opacity:.69}
+.badge-medallion.academy-medal .badge-glyph{overflow:visible;filter:none}
+.badge-medallion.academy-medal .badge-glyph>.academy-medal-image{
+ position:absolute;display:block;left:50%;top:50%;
+ width:116%;height:auto;aspect-ratio:1/1;max-width:none;max-height:none;
+ transform:translate(-50%,-50%);object-fit:contain;object-position:center;
+ margin:0;padding:0;pointer-events:none
+}
 </style>
 </head>
 <body>
@@ -4234,8 +4247,8 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 <main class="screen tracking-extra-screen badge-screen" id="trackingBadgesScreen" hidden>
  <div class="tracking-extra-heading"><button type="button" class="tracking-extra-back" aria-label="Retour au suivi">‹</button><div><h1>Badges</h1><span></span></div><div></div></div>
  <section class="badge-level" aria-label="Progression des badges">
-  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 24 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
-  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
+  <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 36 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
+  <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
   <p>Débloque des succès en avançant dans ton coaching.</p>
  </section>
  <div class="badge-catalogue-head"><div><strong>Tes succès</strong><small>Appuie sur un badge pour découvrir son objectif</small></div></div>
@@ -5416,12 +5429,13 @@ for(let i=1;i<=13;i++){const opt=document.createElement('option');opt.value=Stri
 $('academyDemoWeek').onchange=e=>{academyWeek=Number(e.target.value);academySave();academyRender()};
 /* V185 — Réinitialisation locale, volontaire et limitée aux validations de l'Académie. */
 $('v185ResetLearning').onclick=()=>{
- if(!window.confirm('Réinitialiser ton niveau d’apprentissage et toutes tes vidéos terminées ? Ta semaine actuelle, tes PDF et le reste de tes données seront conservés.'))return;
+ if(!window.confirm('Réinitialiser ton niveau d’apprentissage, tes vidéos terminées et tes badges Académie ? Ta semaine actuelle, tes PDF et le reste de tes données seront conservés.'))return;
  const status=$('v185ResetLearningStatus');
  try{
   localStorage.setItem(ACAD_KEY,JSON.stringify({week:academyWeek,watched:[]}));
  }catch(e){status.textContent='Impossible d’enregistrer la réinitialisation sur cet appareil.';status.hidden=false;return;}
  watched.clear();currentLesson=null;openCategory='';
+ resetAcademyBadges();
  $('academyLearningCard').classList.remove('is-rewarding');
  academyRender();
  status.textContent='Apprentissage réinitialisé : 0 / 13 vidéos terminées.';status.hidden=false;
@@ -5437,6 +5451,7 @@ $('academyMarkViewed').onclick=()=>{
  const beforeCount=watched.size;
  watched.add(lessonKey); // Validation idempotente : cliquer deux fois ne supprime jamais la coche.
  academySave();
+ badgeStatuses(); // Attribue immédiatement les grades Académie réellement atteints.
  openCategory=mod.id; // Afficher la vidéo validée dès le retour au catalogue.
  academyRender();
  showScreen('academyScreen');
@@ -5806,7 +5821,8 @@ const BADGE_EARNED_KEY='coaching-prototype-badges-earned-v18';
 const BADGE_CHECKIN_KEY='coaching-prototype-daily-checkins-v18';
 const badgeCategories=[
  {id:'steps',name:'Marche',glyph:'👟'},
- {id:'training',name:'Entraînement',glyph:'🏋️'}
+ {id:'training',name:'Entraînement',glyph:'🏋️'},
+ {id:'academy',name:'Académie',glyph:'📖'}
 ];
 const badgeCatalogue=[];
 function addBadge(category,id,name,detail,rule,threshold,tier='bronze'){
@@ -5850,7 +5866,24 @@ const TRAINING_SESSION_GRADES=[
 ];
 // V211 — Seuils validés par le coach ; les identifiants restent liés au nombre de séances, indépendamment du matériau.
 TRAINING_SESSION_GRADES.forEach(([n,title,tier])=>addBadge('training','sessions-'+n,title,`Terminer ${n.toLocaleString('fr-FR')} séance${n>1?'s':''} d’entraînement au total`,'sessions',n,tier));
-if(badgeCatalogue.length!==24)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 24');
+// V223 — Les vidéos réellement validées de l'Académie (13 leçons uniques).
+// Les grades restent stables par matière ; le diamant récompense le parcours complet.
+const ACADEMY_GRADES=[
+ [1,'Académicien de bois','wood'],
+ [2,'Académicien de fer','iron'],
+ [3,'Académicien de bronze','bronze'],
+ [4,'Académicien d’argent','silver'],
+ [5,'Académicien d’or','gold'],
+ [6,'Académicien de platine','platinum'],
+ [7,'Académicien de saphir','sapphire'],
+ [8,'Académicien de rubis','ruby'],
+ [9,'Académicien de topaze','topaz'],
+ [10,'Académicien d’améthyste','amethyst'],
+ [12,'Académicien d’émeraude','emerald'],
+ [13,'Académicien de diamant','diamond']
+];
+ACADEMY_GRADES.forEach(([n,title,tier])=>addBadge('academy','grade-'+tier,title,`Terminer ${n} vidéo${n>1?'s':''} de l’Académie`,'videos',n,tier));
+if(badgeCatalogue.length!==36)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 36');
 let badgeCategoryFilter='all',badgeDemoAll=false,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
 try{
@@ -5965,11 +5998,22 @@ function sessionMedalImage(b){
  img.src='./assets/session-badges-v215/'+b.tier+'.webp';
  return img;
 }
+function academyMedalImage(b){
+ const img=document.createElement('img');
+ img.className='academy-medal-image';
+ img.alt='';
+ img.width=312;img.height=312;
+ img.draggable=false;
+ img.decoding='async';
+ img.src='./assets/academy-badges-v223/'+b.tier+'.webp';
+ return img;
+}
 function badgeMedal(b,earned){
- const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':b.category==='training'?' session-medal':'');wrap.setAttribute('aria-hidden','true');
+ const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':b.category==='training'?' session-medal':b.category==='academy'?' academy-medal':'');wrap.setAttribute('aria-hidden','true');
  const glyph=document.createElement('span');glyph.className='badge-glyph';
  if(b.category==='steps'){glyph.innerHTML=walkingMedalSvg(b)}
  else if(b.category==='training'){glyph.append(sessionMedalImage(b))}
+ else if(b.category==='academy'){glyph.append(academyMedalImage(b))}
  else{glyph.textContent=badgeCategories.find(c=>c.id===b.category)?.glyph||'✦'}
  wrap.append(glyph);return wrap;
 }
@@ -5991,6 +6035,10 @@ function badgeCurrentMetrics(includeDemo){
  sleepLogs:nights.length,energyLogs:energies.length,energy4:energies.filter(v=>v>=4).length,weightLogs:weights.length};
 }
 function badgeIsQualified(b,metrics){return (metrics[b.rule]||0)>=b.threshold}
+function resetAcademyBadges(){
+ for(const b of badgeCatalogue){if(b.category==='academy')badgeEarnedSaved.delete(b.id)}
+ try{localStorage.setItem(BADGE_EARNED_KEY,JSON.stringify([...badgeEarnedSaved]))}catch(e){}
+}
 function badgeStatuses(){
  const actual=badgeCurrentMetrics(false);
  let changed=false;
@@ -6004,6 +6052,7 @@ function badgeDisplayName(b){
  if(prof50Data.sex!=='female')return b.name;
  if(b.category==='steps')return b.name.replace(/^Marcheur\b/,'Marcheuse');
  if(b.category==='training')return b.name.replace(/^Sportif\b/,'Sportive');
+ if(b.category==='academy')return b.name.replace(/^Académicien\b/,'Académicienne');
  return b.name;
 }
 function renderTrackingBadges(){
