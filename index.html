@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V239</title>
+  <title>UTS Coaching App — V240</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -3207,11 +3207,8 @@ html:not(.uts-premium) #homeScreen .home-hero{
 #suiviScreen #trackingCards .tracking-card-steps,#trackingDetailScreen[data-health-metric="steps"]{
  --v151-light:#f5fbfe;--v151-end:#e5f4fc;--v151-border:#cce5f3;--v151-wave:#c6e8fa80;--v151-wave2:#d6eefb95;
 }
-#suiviScreen #trackingCards .tracking-card-sleep{
+#suiviScreen #trackingCards .tracking-card-sleep,#trackingDetailScreen[data-health-metric="sleep"]{
  --v151-light:#fafcfd;--v151-end:#e0e6eb;--v151-border:#b9c7d2;--v151-wave:#b8c5d059;--v151-wave2:#d1dbe477;
-}
-#trackingDetailScreen[data-health-metric="sleep"]{
- --v151-light:#f8f7ff;--v151-end:#eeebfc;--v151-border:#ddd9f3;--v151-wave:#d9d3f780;--v151-wave2:#e4dff995;
 }
 #suiviScreen #trackingCards .tracking-card-weight,#trackingDetailScreen[data-health-metric="weight"]{
  --v151-light:#f4fcfa;--v151-end:#e1f7f1;--v151-border:#c8ebe3;--v151-wave:#b7ecde70;--v151-wave2:#d0f2e990;
@@ -3608,13 +3605,6 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 @media(max-width:350px){#trackingDetailScreen .v175-health-hero{min-height:84px;padding:15px 43px}#trackingDetailScreen .v175-health-hero h1{font-size:21px}}
 /* V176 — Fonds glacier communs, accents lavande et dorés plus discrets. */
 /* Les palettes des cartes de navigation, des Pas et du Poids restent intactes. */
-#trackingDetailScreen[data-health-metric="sleep"]{
- --v151-light:#f7fbfe;
- --v151-end:#edf1fb;
- --v151-border:#d5e2ef;
- --v151-wave:#d9d3f755;
- --v151-wave2:#dce7f765;
-}
 #trackingDetailScreen[data-health-metric="energy"]{
  --v151-light:#fafdfe;
  --v151-end:#f0f7fa;
@@ -3624,10 +3614,6 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 }
 #trackingDetailScreen:is([data-health-metric="sleep"],[data-health-metric="energy"]) .tracking-chart-card::before{opacity:.30}
 #trackingDetailScreen:is([data-health-metric="sleep"],[data-health-metric="energy"]) .tracking-avg-card::before{opacity:.40}
-#trackingDetailScreen[data-health-metric="sleep"] .tracking-avg-icon,
-#trackingDetailScreen[data-health-metric="sleep"] .tracking-records{
- background:#f0eef9;border-color:#e0dcef;
-}
 #trackingDetailScreen[data-health-metric="energy"] .tracking-avg-icon,
 #trackingDetailScreen[data-health-metric="energy"] .tracking-records{
  background:#fcf8e9;border-color:#efe7ce;
@@ -5820,7 +5806,7 @@ function renderTrackingCards(){
 function trackingSubset(){return trackingPeriod==='all'?trackingData:trackingData.slice(-Number(trackingPeriod));}
 function openTrackingDetail(id){trackingSelected=id;trackingPeriod='7';renderTrackingDetail();showScreen('trackingDetailScreen')}
 /* V174 — Teintes de courbe assorties aux quatre cartes santé. */
-const tracking174Colors={steps:'#3685b4',sleep:'#7c68bd',weight:'#218e80',energy:'#907616'};
+const tracking174Colors={steps:'#3685b4',sleep:'#526b7c',weight:'#218e80',energy:'#907616'};
 function renderTrackingDetail(){
  const metric=trackingMetric(trackingSelected),data=trackingSubset(),vals=data.map(d=>d[metric.id]);
  const screen=$('trackingDetailScreen'),ink=tracking174Colors[metric.id],curve=metric.id==='energy'?'#ad912a':ink;
