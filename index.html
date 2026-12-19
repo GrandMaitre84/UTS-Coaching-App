@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V224</title>
+  <title>UTS Coaching App — V225</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -6095,9 +6095,6 @@ function renderTrackingBadges(){
   const name=document.createElement('strong');name.textContent=category.name;
   const number=document.createElement('small');number.textContent=items.filter(b=>statuses.get(b.id).earned).length+' / '+badgeCatalogue.filter(b=>b.category===category.id).length;
   heading.append(name,number);group.append(heading);
-  if(category.id==='steps'){
-   const hint=document.createElement('p');hint.className='badge-grouphead-note';hint.textContent='Grades '+(prof50Data.sex==='female'?'Marcheuse':'Marcheur')+' : bois → fer → bronze → argent → or → platine → saphir → rubis → topaze → améthyste → émeraude → diamant';group.append(hint);
-  }
   const grid=document.createElement('div');grid.className='badge-grid';
   for(const b of items){const s=statuses.get(b.id);const btn=document.createElement('button');btn.type='button';btn.className='badge-item'+(s.earned?' is-earned':'');btn.setAttribute('aria-label',badgeDisplayName(b)+' — '+(s.earned?'Obtenu'+(s.demo?' (simulation)':''):'À débloquer'));
    const medal=badgeMedal(b,s.earned);const detailMedal=badgeMedal(b,s.earned);const label=document.createElement('span');label.className='badge-item-name';label.textContent=badgeDisplayName(b);btn.append(medal,label);btn.onclick=()=>showBadgeDialog(b,s,detailMedal,btn);grid.append(btn)}
