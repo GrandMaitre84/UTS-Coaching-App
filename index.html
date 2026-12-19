@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V233</title>
+  <title>UTS Coaching App — V234</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -3979,6 +3979,40 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 #suiviScreen .tracking-group-head::before,
 #academyScreen .v181-academy-group>summary::before{
  content:none;display:none;
+}
+/* V234 — Les rubriques Académie suivent les mêmes dimensions et espacements que Suivi. */
+#academyScreen{padding-inline:16px}
+#academyScreen .v180-academy-hero{margin-inline:0}
+#academyScreen .academy-learning{margin-bottom:19px}
+#academyScreen .v181-academy-group{margin:0 0 20px}
+#academyScreen #v205Quiz{margin-bottom:0}
+#academyScreen .v181-academy-group>summary{
+ min-height:48px;padding:10px 14px 10px 18px;gap:7px;
+ font-size:15px;line-height:1.3;font-weight:800;letter-spacing:-.25px;border-radius:13px;
+}
+#academyScreen .v202-section-icon{width:34px;flex-basis:34px;padding-right:7px}
+#academyScreen .v202-section-icon svg{width:26px;height:26px}
+#academyScreen .v181-formation>summary{
+ border-color:#dbe7d5;background:linear-gradient(100deg,#edf5e9 0%,#f7fbf5 76%,#fcfefa 100%);
+}
+#academyScreen .v181-resources>summary{
+ border-color:#eed9d1;background:linear-gradient(100deg,#fbedE7 0%,#fdf6f3 72%,#fffaf8 100%);
+}
+#academyScreen #v205Quiz>summary{
+ border-color:#e4dcef;background:linear-gradient(100deg,#f1eafa 0%,#f9f6fc 76%,#fdfbff 100%);
+}
+#academyScreen .v181-formation .v181-academy-chevron{border-color:#dbe7d5}
+#academyScreen .v181-resources .v181-academy-chevron{border-color:#eed9d1}
+#academyScreen .v205-quiz .v181-academy-chevron{border-color:#e4dcef}
+@media(max-width:390px){
+ #academyScreen .v202-section-icon{width:31px;flex-basis:31px;padding-right:6px}
+ #academyScreen .v202-section-icon svg{width:24px;height:24px}
+}
+@media(max-width:350px){
+ #academyScreen{padding-inline:12px}
+ #academyScreen .v180-academy-hero{margin-inline:4px}
+ #academyScreen .v181-academy-group>summary{min-height:48px;padding:9px 10px 9px 15px;font-size:14px}
+ #academyScreen .v202-section-icon svg{width:22px;height:22px}
 }
 </style>
 </head>
