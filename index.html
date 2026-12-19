@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V234</title>
+  <title>UTS Coaching App — V235</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -2743,7 +2743,6 @@
 #academyScreen .v202-section-icon svg{width:27px;height:27px}
 #academyScreen .v202-section-label{flex:1;min-width:0}
 #academyScreen .v181-formation .v181-academy-chevron{color:#47864d}
-#academyScreen .v185-academy-reset{margin-top:9px}
 @media(max-width:350px){
  #academyScreen .v180-academy-hero{padding-inline:10px;gap:10px}
  #academyScreen .v180-academy-copy h1{font-size:24px}
@@ -3773,16 +3772,14 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #academyScreen #academyResourcesButton .res-entry-copy strong{font-size:13px}
  #academyScreen #academyResourcesButton .res-entry-copy small{font-size:10px}
 }
-/* V185 — Action de remise à zéro discrète de l’apprentissage. */
-#academyScreen .v185-academy-reset{margin:10px 0 0}
-#academyScreen #v185ResetLearning{
- display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;
- padding:8px 12px;border:1px solid #d5e5ea;border-radius:12px;background:#f7fbfc;
- color:#567b8b;font-size:12px;font-weight:720;cursor:pointer;-webkit-tap-highlight-color:transparent;
+/* V235 — Réinitialisation de l’apprentissage accessible uniquement dans les paramètres. */
+#profileSettingsScreen #v185ResetLearning{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;
+ padding:5px 0;border:0;background:transparent;text-align:left;cursor:pointer;
 }
-#academyScreen #v185ResetLearning svg{width:16px;height:16px;flex:none}
-#academyScreen #v185ResetLearning:focus-visible{outline:2px solid #3096ba;outline-offset:3px}
-#academyScreen #v185ResetLearningStatus{margin:7px 3px 0;font-size:11px;line-height:1.4;color:#527b8b;text-align:center}
+#profileSettingsScreen #v185ResetLearning svg{width:24px;height:24px;flex:none;color:#ad6d60}
+#profileSettingsScreen #v185ResetLearning:focus-visible{outline:2px solid #3096ba;outline-offset:3px;border-radius:8px}
+#profileSettingsScreen #v185ResetLearningStatus{margin:8px 0 0;font-size:11px;line-height:1.4;color:#527b8b}
 /* V199 — Interactions tactiles : couvre aussi les cartes dépliables et les liens. */
 .device :is(button,summary,a[href],[role="button"],label[for]),
 .device :is(button,summary,a[href],[role="button"],label[for]) *{
@@ -4127,6 +4124,10 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  <header class="uts164-settings-hero"><button type="button" class="prof50-back" id="uts164SettingsBack" aria-label="Retour au profil">‹</button><div class="uts164-settings-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.7 3-.5 2.1-1.7 1L5.4 5.5 3 9.6l1.6 1.5v1.8L3 14.4l2.4 4.1 2.1-.6 1.7 1 .5 2.1h4.6l.5-2.1 1.7-1 2.1.6 2.4-4.1-1.6-1.5v-1.8L21 9.6l-2.4-4.1-2.1.6-1.7-1-.5-2.1Z"/><circle cx="12" cy="12" r="3"/></svg></div><h1>Paramètres</h1><p>Personnalise ton expérience UTS</p></header>
  <section class="prof50-card uts120-card" aria-label="Mode Premium de test"><label class="uts120-toggle" for="uts120Premium"><span class="uts120-copy"><strong>Mode Premium</strong><small>Accès aux outils de création · Version test</small></span><input type="checkbox" role="switch" id="uts120Premium"></label><p id="uts120PremiumStatus" role="status" aria-live="polite"></p></section>
  <section class="prof50-card uts120-card" aria-label="Réglage des répétitions en réserve"><label class="uts120-toggle" for="uts166Rir"><span class="uts120-copy"><strong>Activer le RIR</strong><small>Répétitions en réserve (0 à 5) pendant tes séances</small></span><input type="checkbox" role="switch" id="uts166Rir" checked></label><p id="uts166RirStatus" role="status" aria-live="polite"></p></section>
+ <section class="prof50-card uts120-card v185-academy-reset" aria-label="Gestion de l’apprentissage">
+  <button type="button" class="uts120-toggle" id="v185ResetLearning" aria-label="Réinitialiser l’apprentissage" aria-describedby="v235ResetLearningDescription"><span class="uts120-copy"><strong>Réinitialiser l’apprentissage</strong><small id="v235ResetLearningDescription">Remet à zéro les vidéos validées et les badges Académie.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 4v8h8"/></svg></button>
+  <p id="v185ResetLearningStatus" role="status" aria-live="polite" hidden></p>
+ </section>
 </main>
 
 <main class="screen training-screen" id="trainingScreen" hidden>
@@ -4247,10 +4248,6 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
    <summary><span class="v202-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 3v3h6V3M9 11l1.5 1.5L13 10M15 12h1M9 16l1.5 1.5L13 15M15 17h1"/></svg></span><span class="v202-section-label">Quiz</span><span class="v181-academy-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
    <div class="v205-quiz-empty" id="v205QuizList"><strong>Quiz notés</strong><p>Aucun quiz disponible pour le moment.</p></div>
   </details>
-  <div class="v185-academy-reset">
-   <button type="button" id="v185ResetLearning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 4v8h8"/></svg>Réinitialiser l’apprentissage</button>
-   <p id="v185ResetLearningStatus" role="status" aria-live="polite" hidden></p>
-  </div>
 </main>
 <main class="screen academy-resources-screen" id="academyResourcesScreen" hidden>
  <header class="acad43-top v172-resources-hero"><button type="button" id="acad43Back" class="acad43-back" aria-label="Retour à l’Académie">‹</button><div class="v172-resources-copy"><h1>Ressources</h1><p class="acad43-lead">Toutes les fiches visuelles de tes vidéos, à consulter ou à garder sur ton téléphone.</p></div></header>
