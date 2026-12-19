@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V240</title>
+  <title>UTS Coaching App — V241</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -4035,6 +4035,46 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #academyScreen .academy-category-head .cat-chevron{width:23px;height:23px}
  #academyScreen .academy-category-head strong{font-size:13px}
  #academyScreen .academy-category-head small{font-size:10px}
+}
+
+/* V241 — Grille commune pour les quatre cartes secondaires de l’Académie. */
+#academyScreen{
+ --aca-entry-inset:6px;--aca-entry-height:72px;--aca-entry-icon:46px;
+ --aca-entry-arrow:25px;--aca-entry-gap:10px;--aca-entry-pad:10px;
+}
+#academyScreen .v181-formation #academyCategories{margin-inline:var(--aca-entry-inset)}
+#academyScreen .academy-category-head,
+#academyScreen #academyResourcesButton{
+ display:grid;grid-template-columns:var(--aca-entry-icon) minmax(0,1fr) var(--aca-entry-arrow);
+ align-items:center;gap:var(--aca-entry-gap);padding:8px var(--aca-entry-pad);box-sizing:border-box;
+}
+#academyScreen .academy-category-head{
+ height:calc(var(--aca-entry-height) - 2px);min-height:calc(var(--aca-entry-height) - 2px);
+}
+#academyScreen #academyResourcesButton{
+ width:calc(100% - var(--aca-entry-inset) - var(--aca-entry-inset));
+ height:var(--aca-entry-height);min-height:var(--aca-entry-height);
+ margin:0 var(--aca-entry-inset);border-radius:15px;box-shadow:0 6px 14px #214c6210;
+}
+#academyScreen .academy-category-head .aca236-tile,
+#academyScreen #academyResourcesButton .res-entry-icon{
+ width:var(--aca-entry-icon);height:var(--aca-entry-icon);border-radius:12px;
+}
+#academyScreen .academy-category-head .cat-chevron,
+#academyScreen #academyResourcesButton .res-entry-arrow{
+ width:var(--aca-entry-arrow);height:var(--aca-entry-arrow);border-radius:50%;
+ background:#ffffffbb;box-shadow:0 2px 6px #173a4d0b;
+}
+#academyScreen #academyResourcesButton .res-entry-arrow{font-size:17px}
+#academyScreen #academyResourcesButton .res-entry-copy small{margin-top:3px}
+#academyScreen #academyResourcesButton:focus-visible{outline:2px solid #386c94;outline-offset:-3px}
+@media(max-width:350px){
+ #academyScreen{
+  --aca-entry-inset:4px;--aca-entry-icon:40px;--aca-entry-arrow:23px;
+  --aca-entry-gap:8px;--aca-entry-pad:8px;
+ }
+ #academyScreen .academy-category-head .aca236-tile,
+ #academyScreen #academyResourcesButton .res-entry-icon{border-radius:11px}
 }
 </style>
 </head>
