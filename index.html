@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V230</title>
+  <title>UTS Coaching App — V231</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -3024,24 +3024,24 @@ html:not(.uts-premium) #homeScreen .home-hero{
 @media(max-width:350px){#nutritionScreen .nutrition-header.v135-nutrition-hero{min-height:94px;padding:16px 43px}#nutritionScreen .v135-nutrition-content span{font-size:11px}}
 
 /* V136 — Bandeau Entraînement assorti à Nutrition et Mon suivi. */
-:is(#trainingScreen,#trackingTrainingScreen) .v136-training-hero{
+:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-hero{
  position:relative;isolation:isolate;min-height:101px;overflow:hidden;
  border-radius:20px;display:flex;align-items:center;justify-content:center;
  padding:40px 14px 15px;border:1px solid #ccecf2;
  background:linear-gradient(116deg,#e5e5fa 0%,#e0f6ff 46%,#c9f5e7 100%);
  box-shadow:0 8px 19px rgba(34,100,122,.10);
 }
-:is(#trainingScreen,#trackingTrainingScreen) .v136-training-hero::before,:is(#trainingScreen,#trackingTrainingScreen) .v136-training-hero::after{
+:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-hero::before,:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-hero::after{
  content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
  right:-20%;bottom:-88px;width:95%;height:145px;background:#76dcca24;transform:rotate(-8deg);
 }
-:is(#trainingScreen,#trackingTrainingScreen) .v136-training-hero::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb1a;transform:none}
-:is(#trainingScreen,#trackingTrainingScreen) .v136-training-content{display:grid;gap:4px;justify-items:center;text-align:center;min-width:0}
-:is(#trainingScreen,#trackingTrainingScreen) .v136-training-content h1{margin:0;font-size:23px;line-height:1.15;font-weight:790;letter-spacing:-.7px;color:#193e57}
-:is(#trainingScreen,#trackingTrainingScreen) .v136-training-content>span{font-size:12px;color:#5a8296;line-height:1.4}
+:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-hero::after{right:-15%;bottom:-108px;width:72%;background:#57c7bb1a;transform:none}
+:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-content{display:grid;gap:4px;justify-items:center;text-align:center;min-width:0}
+:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-content h1{margin:0;font-size:23px;line-height:1.15;font-weight:790;letter-spacing:-.7px;color:#193e57}
+:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-content>span{font-size:12px;color:#5a8296;line-height:1.4}
 #trainingScreen .v136-training-hero #trainingBack{position:absolute;top:8px;left:8px;z-index:2;width:32px;height:32px;background:#ffffffd9;border-color:#d3e5ea}
 #trainingScreen .v136-training-hero #calendarToggle{position:absolute;top:8px;right:8px;z-index:2;min-height:32px;background:#ffffffd9;border-color:#d3e5ea}
-@media(max-width:350px){:is(#trainingScreen,#trackingTrainingScreen) .v136-training-hero{padding-inline:9px}:is(#trainingScreen,#trackingTrainingScreen) .v136-training-content>span{font-size:11px}}
+@media(max-width:350px){:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-hero{padding-inline:9px}:is(#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-content>span{font-size:11px}}
 
 /* V139 — Catégories Académie : mêmes dimensions que les cartes Accueil. */
 #academyScreen #academyCategories,#academyResourcesScreen #acad43Categories{margin-inline:3px}
@@ -3899,12 +3899,14 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 /* V228 — Un gabarit commun pour les bandeaux de titre principaux.
    Les marges compensent les différences de padding historiques des écrans,
    sans modifier la largeur des cartes suivantes. */
-#suiviScreen,#academyScreen,#nutritionScreen,#trainingScreen,#trackingTrainingScreen{padding-top:17px}
+#suiviScreen,#academyScreen,#nutritionScreen,#trainingScreen,#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen{padding-top:17px}
 #suiviScreen .v85-hero,
 #academyScreen .v180-academy-hero,
 #nutritionScreen .nutrition-header.v135-nutrition-hero,
 #trainingScreen .v136-training-hero,
-#trackingTrainingScreen .v136-training-hero{
+#trackingTrainingScreen .v136-training-hero,
+#trackingBadgesScreen .v136-training-hero,
+#cycleScreen .v136-training-hero{
  box-sizing:border-box;height:83px;min-height:83px;max-height:83px;
  padding:8px 15px;display:flex;align-items:center;justify-content:center;
  border-radius:20px;gap:0
@@ -3915,14 +3917,18 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 #academyScreen .v180-academy-copy h1,
 #nutritionScreen .v135-nutrition-content h1,
 #trainingScreen .v136-training-content h1,
-#trackingTrainingScreen .v136-training-content h1{
+#trackingTrainingScreen .v136-training-content h1,
+#trackingBadgesScreen .v136-training-content h1,
+#cycleScreen .v136-training-content h1{
  margin:0;font-size:23px;line-height:1.15;font-weight:790;letter-spacing:-.7px
 }
 #suiviScreen .v85-hero span,
 #academyScreen .v180-academy-copy p,
 #nutritionScreen .v135-nutrition-content span,
 #trainingScreen .v136-training-content>span,
-#trackingTrainingScreen .v136-training-content>span{
+#trackingTrainingScreen .v136-training-content>span,
+#trackingBadgesScreen .v136-training-content>span,
+#cycleScreen .v136-training-content>span{
  margin:0;font-size:12px;line-height:1.4
 }
 #nutritionScreen .v135-nutrition-hero .nutrition-back,
@@ -3942,25 +3948,45 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #academyScreen .v180-academy-hero,
  #nutritionScreen .nutrition-header.v135-nutrition-hero,
  #trainingScreen .v136-training-hero,
- #trackingTrainingScreen .v136-training-hero{height:77px;min-height:77px;max-height:77px;padding-block:6px}
+ #trackingTrainingScreen .v136-training-hero,
+ #trackingBadgesScreen .v136-training-hero,
+ #cycleScreen .v136-training-hero{height:77px;min-height:77px;max-height:77px;padding-block:6px}
  #suiviScreen .v85-hero{margin-inline:4px}
  #suiviScreen .v85-hero strong,#academyScreen .v180-academy-copy h1,
  #nutritionScreen .v135-nutrition-content h1,#trainingScreen .v136-training-content h1,
- #trackingTrainingScreen .v136-training-content h1{font-size:21px}
+ #trackingTrainingScreen .v136-training-content h1,
+ #trackingBadgesScreen .v136-training-content h1,#cycleScreen .v136-training-content h1{font-size:21px}
  #suiviScreen .v85-hero span,#academyScreen .v180-academy-copy p,
  #nutritionScreen .v135-nutrition-content span,#trainingScreen .v136-training-content>span,
- #trackingTrainingScreen .v136-training-content>span{font-size:11px}
+ #trackingTrainingScreen .v136-training-content>span,
+ #trackingBadgesScreen .v136-training-content>span,#cycleScreen .v136-training-content>span{font-size:11px}
  #trainingScreen .v136-training-hero{padding-inline:68px}
  #trainingScreen .v136-training-hero #calendarToggle{max-width:60px;font-size:10px;padding-inline:4px}
 }
 /* V230 — Bandeau Entraînement dans Suivi, identique au gabarit V228. */
-#trackingTrainingScreen .v136-training-hero{padding-inline:48px;margin:0 0 12px}
-#trackingTrainingScreen .v136-training-hero .tracking-extra-back{
+:is(#trackingTrainingScreen,#trackingBadgesScreen,#cycleScreen) .v136-training-hero{padding-inline:48px;margin:0 0 12px}
+:is(#trackingTrainingScreen,#trackingBadgesScreen) .v136-training-hero .tracking-extra-back,
+#cycleScreen .v136-training-hero #cycleBack{
  position:absolute;top:50%;left:8px;transform:translateY(-50%);z-index:2;
  width:32px;height:32px;display:grid;place-items:center;padding:0;
  border:1px solid #d3e5ea;border-radius:11px;background:#ffffffd9;
  color:#527a8c;font-size:22px;font-weight:750;line-height:1;
 }
+/* V231 — Les bandeaux Badges et Mon cycle reprennent le gabarit commun. */
+#trackingBadgesScreen .v136-training-hero{
+ background:linear-gradient(116deg,#f6ead1 0%,#fff8e9 46%,#e8dfc7 100%);
+ border-color:#e6d9bb
+}
+#trackingBadgesScreen .v136-training-hero::before{background:#c6a36324}
+#trackingBadgesScreen .v136-training-hero::after{background:#b7954c1c}
+#trackingBadgesScreen .v136-training-content>span{color:#7d6a49}
+#cycleScreen .v136-training-hero{
+ background:linear-gradient(116deg,#f5ddeb 0%,#f8eef9 46%,#e0f5ed 100%);
+ border-color:#e9d8e6
+}
+#cycleScreen .v136-training-hero::before{background:#dca5c52b}
+#cycleScreen .v136-training-hero::after{background:#8acbc525}
+#cycleScreen .v136-training-content>span{color:#806780}
 </style>
 </head>
 <body>
@@ -4321,7 +4347,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  <p class="tracking-detail-note">Une journée sans séance apparaît à 0 sur le graphique, mais n’entre pas dans la moyenne par séance. « Poids soulevé » correspond au volume total : charge × répétitions validées.</p>
 </main>
 <main class="screen tracking-extra-screen badge-screen" id="trackingBadgesScreen" hidden>
- <div class="tracking-extra-heading"><button type="button" class="tracking-extra-back" aria-label="Retour au suivi">‹</button><div><h1>Badges</h1><span></span></div><div></div></div>
+ <header class="v136-training-hero"><button type="button" class="tracking-extra-back" aria-label="Retour au suivi">‹</button><div class="v136-training-content"><h1>Badges</h1><span>Tes succès et récompenses</span></div></header>
  <section class="badge-level" aria-label="Progression des badges">
   <div class="badge-level-top"><div><span class="badge-kicker">MA COLLECTION</span><strong id="trackingBadgesCounter">0 / 36 badges</strong></div><div class="badge-level-round" id="trackingBadgesPercent">0 %</div></div>
   <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
@@ -4335,7 +4361,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
 </main>
 
 <main class="screen cycle-screen" id="cycleScreen" hidden>
- <div class="tracking-extra-heading"><button type="button" id="cycleBack" aria-label="Retour au suivi">‹</button><div><h1>Mon cycle</h1><span></span></div><div></div></div>
+ <header class="v136-training-hero"><button type="button" id="cycleBack" aria-label="Retour au suivi">‹</button><div class="v136-training-content"><h1>Mon cycle</h1><span>Calendrier et suivi menstruel</span></div></header>
  <p class="cycle-lead">Un calendrier pour suivre tes menstruations, à ton rythme.</p>
  <section class="cycle-calendar-card" aria-label="Calendrier des menstruations">
   <div class="cycle-month-nav">
