@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V231</title>
+  <title>UTS Coaching App — V232</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -418,9 +418,6 @@
 .academy-lesson:disabled .lesson-action{height:auto;min-width:auto;max-width:86px;background:#e3ebef;color:#798b99;padding:6px 7px;font-size:9px;border-radius:999px;white-space:nowrap}
 .academy-lesson.locked .lesson-text{font-weight:650}
 .academy-lesson.watched .lesson-action{background:#e1f7ef;color:#159e83}
-.academy-demo{padding:13px;background:#f8fbfc;border:1px dashed #d4e4eb;border-radius:13px;margin:15px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.academy-demo span{font-size:10px;color:#758e9c;line-height:1.4}
-.academy-demo select{width:100px;border:1px solid #d6e5ec;border-radius:9px;background:#fff;color:#20465a;padding:8px;font-size:11px;font-weight:700}
 .academy-footnote{color:#96a7b1;font-size:10px;line-height:1.55;margin:12px 4px}
 .academy-player-back{border:0;background:none;color:#61899a;font-size:12px;font-weight:700;padding:8px 0 19px}
 .academy-player-eyebrow{color:#12a68f;font-size:10px;font-weight:800;letter-spacing:.9px}
@@ -2746,13 +2743,6 @@
 #academyScreen .v202-section-icon svg{width:27px;height:27px}
 #academyScreen .v202-section-label{flex:1;min-width:0}
 #academyScreen .v181-formation .v181-academy-chevron{color:#47864d}
-#academyScreen .academy-demo{margin:20px 0 0;gap:10px;padding:12px 13px;background:#f7fbfd}
-#academyScreen .v202-demo-icon{width:36px;flex:0 0 36px;border-right:1px solid #c1d5df;display:grid;place-items:center;padding-right:8px;color:#64899b}
-#academyScreen .v202-demo-icon svg{width:24px;height:24px}
-#academyScreen .v202-demo-copy{flex:1;min-width:0}
-#academyScreen .v202-demo-copy strong{display:block;color:#3b596c;font-size:11px;font-weight:800;line-height:1.25}
-#academyScreen .v202-demo-copy small{display:block;color:#57778b;font-size:10px;line-height:1.35;margin-top:2px}
-#academyScreen .academy-demo select{flex:0 0 94px;max-width:36%;font-size:13px}
 #academyScreen .v185-academy-reset{margin-top:9px}
 @media(max-width:350px){
  #academyScreen .v180-academy-hero{padding-inline:10px;gap:10px}
@@ -2763,8 +2753,6 @@
  #academyScreen .v181-academy-group>summary{font-size:13px;gap:7px;padding-inline:9px}
  #academyScreen .v202-section-icon{width:31px;flex-basis:31px;padding-right:7px}
  #academyScreen .v202-section-icon svg{width:22px;height:22px}
- #academyScreen .academy-demo{gap:7px;padding-inline:9px}
- #academyScreen .v202-demo-icon{width:29px;flex-basis:29px}
 }
 
 </style>
@@ -3785,7 +3773,7 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #academyScreen #academyResourcesButton .res-entry-copy strong{font-size:13px}
  #academyScreen #academyResourcesButton .res-entry-copy small{font-size:10px}
 }
-/* V185 — Action de remise à zéro discrète, sous le mode démo. */
+/* V185 — Action de remise à zéro discrète de l’apprentissage. */
 #academyScreen .v185-academy-reset{margin:10px 0 0}
 #academyScreen #v185ResetLearning{
  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;
@@ -4220,7 +4208,6 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
    <summary><span class="v202-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 3v3h6V3M9 11l1.5 1.5L13 10M15 12h1M9 16l1.5 1.5L13 15M15 17h1"/></svg></span><span class="v202-section-label">Quiz</span><span class="v181-academy-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
    <div class="v205-quiz-empty" id="v205QuizList"><strong>Quiz notés</strong><p>Aucun quiz disponible pour le moment.</p></div>
   </details>
-  <div class="academy-demo"><span class="v202-demo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 19a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2l-6-9V3M7 15h10"/></svg></span><span class="v202-demo-copy"><strong>MODE DÉMO</strong><small>Tester le déblocage hebdomadaire</small></span><select id="academyDemoWeek" aria-label="Simuler une semaine de coaching"></select></div>
   <div class="v185-academy-reset">
    <button type="button" id="v185ResetLearning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 4v8h8"/></svg>Réinitialiser l’apprentissage</button>
    <p id="v185ResetLearningStatus" role="status" aria-live="polite" hidden></p>
@@ -5501,7 +5488,6 @@ function academyRender(){
  const unlocked=academyModules.flatMap(m=>m.lessons).filter(l=>l.week<=academyWeek).length;
  $('academyUnlockedCount').querySelector('.v207-video-number').textContent=String(unlocked);
  $('academyUnlockedCount').querySelector('.v207-video-label').textContent='vidéo'+(unlocked>1?'s':'')+' débloquée'+(unlocked>1?'s':'');
- $('academyDemoWeek').value=String(academyWeek);
  const box=$('academyCategories');box.replaceChildren();
  academyModules.forEach(mod=>{
   const sect=document.createElement('section');sect.className='academy-category';sect.dataset.theme=mod.id;
@@ -5527,8 +5513,6 @@ function academyRender(){
   });sect.append(list)}box.append(sect);
  });
 }
-for(let i=1;i<=13;i++){const opt=document.createElement('option');opt.value=String(i);opt.textContent='Semaine '+i;$('academyDemoWeek').append(opt)}
-$('academyDemoWeek').onchange=e=>{academyWeek=Number(e.target.value);academySave();academyRender()};
 /* V185 — Réinitialisation locale, volontaire et limitée aux validations de l'Académie. */
 $('v185ResetLearning').onclick=()=>{
  if(!window.confirm('Réinitialiser ton niveau d’apprentissage, tes vidéos terminées et tes badges Académie ? Ta semaine actuelle, tes PDF et le reste de tes données seront conservés.'))return;
