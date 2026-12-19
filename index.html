@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V242</title>
+  <title>UTS Coaching App — V243</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -620,12 +620,8 @@
 .badge-track{margin-top:15px;height:10px;border-radius:99px;background:#dae9ec;overflow:hidden;border:1px solid #cce2e8}
 .badge-track>span{height:100%;width:0;display:block;border-radius:99px;background:linear-gradient(90deg,#47b4ee 0%,#53d8c2 58%,#e2bd68 100%);transition:width .7s cubic-bezier(.22,.7,.28,1)}
 .badge-level p{font-size:10.5px;color:#728d9c;margin:11px 0 0;line-height:1.5}
-.badge-catalogue-head{margin:0 2px 11px}
-.badge-catalogue-head strong{display:block;font-size:15px;color:#16394c}
-.badge-catalogue-head small{display:block;font-size:10.5px;margin-top:5px;color:#849baa}
-.badge-filters{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 15px;padding:2px 16px 5px;scroll-snap-type:x proximity}
-.badge-filters::-webkit-scrollbar{display:none}
-.badge-filter{flex:none;border:1px solid #deeaee;background:#fff;border-radius:99px;font-size:10.5px;font-weight:750;color:#6b8798;white-space:nowrap;min-height:35px;padding:0 12px;scroll-snap-align:start}
+.badge-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:7px;margin:0 0 15px;padding:2px 0 5px}
+.badge-filter{min-width:0;border:1px solid #deeaee;background:#fff;border-radius:99px;font-size:10.5px;font-weight:750;color:#6b8798;white-space:nowrap;min-height:35px;padding:0 6px}
 .badge-filter.active{background:#1b4d5b;border-color:#1b4d5b;color:#fff;box-shadow:0 3px 9px #24596724}
 .badge-group{margin-bottom:16px}
 .badge-group-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 10px;gap:10px}
@@ -858,7 +854,7 @@
 .tracking-detail-title h1,.tracking-extra-heading h1{text-align:center}
 /* Intertitres gardés à gauche pour la lecture des sections et la hiérarchie. */
 .section-heading h2,.training-daylabel h2,.tracking-group-head h2,
-.wsummaryhead strong,.wstriphead strong,.badge-catalogue-head strong{text-align:left}
+.wsummaryhead strong,.wstriphead strong{text-align:left}
 /* L'accueil reste compact, sa salutation garde son alignement à gauche. */
 .home-screen .intro,.home-screen .intro h1{text-align:left}
 
@@ -4447,7 +4443,6 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
   <div class="badge-track" id="trackingBadgesProgress" role="progressbar" aria-label="Badges obtenus" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><span id="trackingBadgesFill"></span></div>
   <p>Débloque des succès en avançant dans ton coaching.</p>
  </section>
- <div class="badge-catalogue-head"><div><strong>Tes succès</strong><small>Appuie sur un badge pour découvrir son objectif</small></div></div>
  <div class="badge-filters" id="trackingBadgeFilters" role="group" aria-label="Filtrer les badges"></div>
  <div id="trackingBadgeList" class="badge-catalogue"></div>
  <details class="badge-demo-control"><summary>Tester un déblocage (démo)</summary><label class="badge-demo-all" for="badgeDemoAll"><input type="checkbox" id="badgeDemoAll"> <span>Débloquer tous les badges</span></label><p>Simulation temporaire, sans modifier les badges ni le suivi réel du client.</p></details>
@@ -6072,7 +6067,7 @@ const ACADEMY_GRADES=[
 ];
 ACADEMY_GRADES.forEach(([n,title,tier])=>addBadge('academy','grade-'+tier,title,`Terminer ${n} vidéo${n>1?'s':''} de l’Académie`,'videos',n,tier));
 if(badgeCatalogue.length!==36)throw Error('Catalogue badges: '+badgeCatalogue.length+' au lieu de 36');
-let badgeCategoryFilter='all',badgeDemoAll=false,badgeLastFocus=null;
+let badgeCategoryFilter='steps',badgeDemoAll=false,badgeLastFocus=null;
 let badgeEarnedSaved=new Set();
 try{
  const saved=JSON.parse(localStorage.getItem(BADGE_EARNED_KEY)||'[]');
@@ -6262,12 +6257,12 @@ function renderTrackingBadges(){
  $('trackingBadgesCounter').textContent=earned+' / '+total+' badges';$('trackingBadgesPercent').textContent=percent+' %';
  $('trackingBadgesFill').style.width=(total?100*earned/total:0)+'%';$('trackingBadgesProgress').setAttribute('aria-valuemax',String(total));$('trackingBadgesProgress').setAttribute('aria-valuenow',String(earned));
  const filters=$('trackingBadgeFilters');filters.replaceChildren();
- const options=[{id:'all',name:'Tous'},{id:'earned',name:'Obtenus'},...badgeCategories];
+ const options=badgeCategories;
  for(const filter of options){const b=document.createElement('button');b.type='button';b.className='badge-filter'+(badgeCategoryFilter===filter.id?' active':'');b.textContent=filter.name;b.setAttribute('aria-pressed',String(badgeCategoryFilter===filter.id));b.onclick=()=>{badgeCategoryFilter=filter.id;renderTrackingBadges()};filters.append(b)}
  $('badgeDemoAll').checked=badgeDemoAll;
  const container=$('trackingBadgeList');container.replaceChildren();
  for(const category of badgeCategories){
-  const items=badgeCatalogue.filter(b=>b.category===category.id&& (badgeCategoryFilter==='all'||badgeCategoryFilter===category.id||badgeCategoryFilter==='earned'&&statuses.get(b.id).earned));
+  const items=badgeCategoryFilter===category.id?badgeCatalogue.filter(b=>b.category===category.id):[];
   if(!items.length)continue;
   const group=document.createElement('section');group.className='badge-group';
   const heading=document.createElement('div');heading.className='badge-group-head';
@@ -6674,7 +6669,7 @@ $('tr68PrevWeek').onclick=()=>{tr68WeekStart=addDays(tr68WeekStart||tr68Monday(n
 $('tr68NextWeek').onclick=()=>{const candidate=addDays(tr68WeekStart||tr68Monday(new Date()),7);if(tr68ISO(candidate)>tr68ISO(tr68Monday(new Date())))return;tr68WeekStart=candidate;tr68Render()};
 
 $('trackingPerformances').onclick=()=>{performanceSelected='volume';performancePeriod='7';renderTrackingPerformances();showScreen('trackingPerformancesScreen')};
-$('trackingBadges').onclick=()=>{badgeCategoryFilter='all';renderTrackingBadges();showScreen('trackingBadgesScreen')};
+$('trackingBadges').onclick=()=>{badgeCategoryFilter='steps';renderTrackingBadges();showScreen('trackingBadgesScreen')};
 document.querySelectorAll('.tracking-extra-back').forEach(btn=>btn.onclick=()=>{renderTrackingCards();showScreen('suiviScreen')});
 $('trackingBack').onclick=()=>{renderTrackingCards();showScreen('suiviScreen')};
 document.querySelectorAll('[data-period]').forEach(btn=>btn.onclick=()=>{trackingPeriod=btn.dataset.period;renderTrackingDetail()});
