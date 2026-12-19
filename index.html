@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V223</title>
+  <title>UTS Coaching App — V224</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -3885,6 +3885,15 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  transform:translate(-50%,-50%);object-fit:contain;object-position:center;
  margin:0;padding:0;pointer-events:none
 }
+/* V224 — Collection Marche Bastion : 24 illustrations WebP originales,
+   mêmes dimensions en grille/détail, variante selon le profil. */
+.badge-medallion.walk-medal .badge-glyph{overflow:visible}
+.badge-medallion.walk-medal .badge-glyph>.walk-medal-image{
+ position:absolute;display:block;left:50%;top:50%;
+ width:116%;height:auto;aspect-ratio:1/1;max-width:none;max-height:none;
+ transform:translate(-50%,-50%);object-fit:contain;object-position:center;
+ margin:0;padding:0;pointer-events:none
+}
 </style>
 </head>
 <body>
@@ -6008,10 +6017,23 @@ function academyMedalImage(b){
  img.src='./assets/academy-badges-v223/'+b.tier+'.webp';
  return img;
 }
+function walkingMedalImage(b){
+ const img=document.createElement('img');
+ const variant=prof50Data.sex==='female'?'female':'male';
+ img.className='walk-medal-image';
+ img.alt='';
+ img.width=312;img.height=312;
+ img.draggable=false;
+ img.decoding='async';
+ img.src='./assets/walk-badges-v224/'+variant+'/'+b.tier+'.webp';
+ // Illustration vectorielle antérieure en secours si l'image ne peut pas être chargée.
+ img.onerror=()=>{if(img.parentElement)img.parentElement.innerHTML=walkingMedalSvg(b)};
+ return img;
+}
 function badgeMedal(b,earned){
  const wrap=document.createElement('span');wrap.className='badge-medallion tier-'+b.tier+(earned?' is-earned':'')+(b.category==='steps'?' walk-medal':b.category==='training'?' session-medal':b.category==='academy'?' academy-medal':'');wrap.setAttribute('aria-hidden','true');
  const glyph=document.createElement('span');glyph.className='badge-glyph';
- if(b.category==='steps'){glyph.innerHTML=walkingMedalSvg(b)}
+ if(b.category==='steps'){glyph.append(walkingMedalImage(b))}
  else if(b.category==='training'){glyph.append(sessionMedalImage(b))}
  else if(b.category==='academy'){glyph.append(academyMedalImage(b))}
  else{glyph.textContent=badgeCategories.find(c=>c.id===b.category)?.glyph||'✦'}
