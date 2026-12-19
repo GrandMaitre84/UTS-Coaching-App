@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4fafc" />
-  <title>UTS Coaching App — V235</title>
+  <title>UTS Coaching App — V236</title>
   <!-- Relance de la publication GitHub Pages V209, sans changement fonctionnel. -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./uts-icon.svg" type="image/svg+xml">
@@ -4011,6 +4011,41 @@ html.uts166-rir-off #workoutScreen .wsetrow label{grid-row:1;align-self:center}
  #academyScreen .v181-academy-group>summary{min-height:48px;padding:9px 10px 9px 15px;font-size:14px}
  #academyScreen .v202-section-icon svg{width:22px;height:22px}
 }
+
+/* V236 — Cartes de formation distinctes des rubriques, icônes 3D et palette pastel. */
+#academyScreen .v181-formation #academyCategories{margin-inline:6px}
+#academyScreen .academy-category[data-theme="training"]{--accent:#c77991;--ink:#a35b73;--soft:#eacbd5;--wash:#f7e8ec;--tile:#f2d1dc;--sprite-x:0%}
+#academyScreen .academy-category[data-theme="nutrition"]{--accent:#85b762;--ink:#56864d;--soft:#dbe8ca;--wash:#f0f6e8;--tile:#e2f0c9;--sprite-x:50%}
+#academyScreen .academy-category[data-theme="mental"]{--accent:#a48acf;--ink:#8269b1;--soft:#e2d5f1;--wash:#f3edf9;--tile:#e9e0f5;--sprite-x:100%}
+#academyScreen .academy-category{
+ border-radius:15px;margin-bottom:12px;
+ background:linear-gradient(112deg,#ffffff 0%,var(--wash) 100%);
+ border:1px solid var(--soft);box-shadow:0 6px 14px #214c6210;
+}
+#academyScreen .academy-category-head{
+ display:grid;grid-template-columns:46px minmax(0,1fr) 25px;align-items:center;
+ gap:10px;height:auto;min-height:70px;padding:8px 10px;box-sizing:border-box;
+}
+#academyScreen .academy-category-head::before{content:none;display:none}
+#academyScreen .academy-category-head .aca236-tile{
+ display:block;width:46px;height:46px;border-radius:12px;
+ background-color:var(--tile);background-image:url("data:image/webp;base64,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");
+ background-repeat:no-repeat;background-size:300% 100%;background-position:var(--sprite-x) center;
+ box-shadow:inset 0 0 0 1px #ffffff42;flex:none;
+}
+#academyScreen .academy-category-head .cat-text{min-width:0}
+#academyScreen .academy-category-head strong{font-size:14px;line-height:1.25;color:#11273b}
+#academyScreen .academy-category-head small{font-size:11px;line-height:1.3;margin-top:3px;color:#527589}
+#academyScreen .academy-category-head .cat-chevron{width:25px;height:25px;background:#ffffffbb;color:var(--ink);box-shadow:0 2px 6px #173a4d0b}
+#academyScreen .academy-category-head:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:14px}
+@media(max-width:350px){
+ #academyScreen .v181-formation #academyCategories{margin-inline:4px}
+ #academyScreen .academy-category-head{grid-template-columns:40px minmax(0,1fr) 23px;min-height:70px;gap:8px;padding-inline:8px}
+ #academyScreen .academy-category-head .aca236-tile{width:40px;height:40px;border-radius:11px}
+ #academyScreen .academy-category-head .cat-chevron{width:23px;height:23px}
+ #academyScreen .academy-category-head strong{font-size:13px}
+ #academyScreen .academy-category-head small{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -5499,11 +5534,6 @@ function academyOpenVideo(mod,lesson){
  showScreen('academyPlayerScreen');
 }
 const aca130Icons={training:'<path d="M13 2 4 13h7l-1 9 10-12h-7l1-8Z"/>',nutrition:'<path d="M20 4C7 3 3 9 5 15s12 6 15-11Z"/><path d="M4 21 15 10"/>',mental:'<path d="M12 20C5 20 2 15 3 8c5 0 8 4 9 12Zm0 0c7 0 10-5 9-12-5 0-8 4-9 12Zm0 0C7 12 8 6 12 3c4 3 5 9 0 17Z"/>'};
-const aca130Art={
- training:'<defs><linearGradient id="aca130T" x2=".25" y2="1"><stop stop-color="#a8f5ec"/><stop offset="1" stop-color="#23b6bd"/></linearGradient></defs><ellipse cx="44" cy="61" rx="32" ry="5" fill="#39aab2" opacity=".14"/><g transform="rotate(-23 44 32)" fill="url(#aca130T)" stroke="#37bcc5" stroke-width=".7"><rect x="15" y="26" width="58" height="13" rx="6"/><rect x="9" y="14" width="19" height="37" rx="9"/><rect x="60" y="14" width="19" height="37" rx="9"/><ellipse cx="11" cy="32" rx="5" ry="16" fill="#8ae7e2"/><ellipse cx="62" cy="32" rx="5" ry="16" fill="#a8f4ed"/></g>',
- nutrition:'<defs><linearGradient id="aca130N" x2="0" y2="1"><stop stop-color="#f6fffc"/><stop offset="1" stop-color="#80d5b5"/></linearGradient></defs><ellipse cx="44" cy="61" rx="29" ry="5" fill="#48ad68" opacity=".13"/><g fill="#79ce79" stroke="#5ab96b" stroke-width=".6"><path d="M42 39C22 40 9 25 13 13c15 0 29 7 29 26Z"/><path d="M43 41C25 25 31 8 42 5c11 10 13 25 1 36Z" fill="#a0de88"/><path d="M44 41C47 16 59 8 72 12c0 15-10 26-28 29Z" fill="#8cd881"/><path d="M42 42C52 28 67 24 78 28c-5 13-19 17-36 14Z"/></g><path d="M10 34Q44 46 78 34c-2 18-14 27-34 27S12 52 10 34Z" fill="url(#aca130N)" stroke="#a1dfc6" stroke-width=".7"/><path d="M10 34Q44 45 78 34" stroke="#effdf7" stroke-width="2" fill="none"/>',
- mental:'<defs><linearGradient id="aca130M" x2=".3" y2="1"><stop stop-color="#e1dcfa"/><stop offset="1" stop-color="#a098d8"/></linearGradient></defs><ellipse cx="44" cy="62" rx="32" ry="5" fill="#887dc0" opacity=".15"/><g fill="url(#aca130M)" stroke="#c7bfe9" stroke-width=".7"><ellipse cx="44" cy="53" rx="32" ry="12"/><ellipse cx="44" cy="36" rx="24" ry="11"/><ellipse cx="44" cy="21" rx="17" ry="9"/></g>'
-};
 function academyRender(){
  // La progression mesure les leçons validées sur l'ensemble du parcours de 13 vidéos,
  // indépendamment du nombre de leçons actuellement débloquées.
@@ -5529,9 +5559,9 @@ function academyRender(){
   const sect=document.createElement('section');sect.className='academy-category';sect.dataset.theme=mod.id;
   const head=document.createElement('button');head.className='academy-category-head';head.type='button';const expanded=openCategory===mod.id;
   head.setAttribute('aria-expanded',String(expanded));head.setAttribute('aria-label',mod.title+(expanded?' : replier':' : développer'));
-  const icon=document.createElement('span');icon.className='cat-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24">'+aca130Icons[mod.id]+'</svg>';
+  const icon=document.createElement('span');icon.className='cat-icon aca236-tile';icon.setAttribute('aria-hidden','true');
   const title=document.createElement('span');title.className='cat-text';const strong=document.createElement('strong');strong.textContent=mod.title;const subtitle=document.createElement('small');subtitle.textContent=mod.subtitle;title.append(strong,subtitle);
-  const arrow=document.createElement('span');arrow.className='cat-chevron';arrow.textContent=expanded?'⌃':'⌄';const art=document.createElement("span");art.className="aca130-art";art.setAttribute("aria-hidden","true");art.innerHTML='<svg viewBox="0 0 88 68" focusable="false">'+aca130Art[mod.id]+'</svg>';head.append(icon,title,art,arrow);
+  const arrow=document.createElement('span');arrow.className='cat-chevron';arrow.setAttribute('aria-hidden','true');arrow.textContent=expanded?'⌃':'⌄';head.append(icon,title,arrow);
   head.onclick=()=>{openCategory=expanded?'':mod.id;academyRender()};sect.append(head);
   if(expanded){const list=document.createElement('div');list.className='academy-list';mod.lessons.forEach((lesson,index)=>{
    const isLocked=lesson.week>academyWeek;
